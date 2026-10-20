@@ -253,14 +253,15 @@ try {
     await bookPage.getByRole('button', { name: 'Open passage' }).click();
     await bookPage.waitForTimeout(400);
     const bookLayout = await bookPage.evaluate(() => {
-      const main = document.querySelector('.game-screen-main').getBoundingClientRect();
+      // The passage is now a modal over the full game shell, including the HUD.
+      const main = document.querySelector('.game-screen-layout').getBoundingClientRect();
       const overlay = document.querySelector('.reading-book-overlay').getBoundingClientRect();
       const paper = document.querySelector('.lexcoria-book-paper').getBoundingClientRect();
       const scrollPanel = document.querySelector('.reading-scroll-panel');
       return { main, overlay, paper, readingHeight: scrollPanel.clientHeight };
     });
     assert.ok(bookLayout.overlay.top >= bookLayout.main.top - 1 && bookLayout.overlay.bottom <= bookLayout.main.bottom + 1,
-      `${viewport.width}×${viewport.height}: Reading Room escapes the playfield`);
+      `${viewport.width}×${viewport.height}: Reading Room escapes the game shell`);
     assert.equal(await bookPage.locator('.lexcoria-book-controls').count(), 1, 'Long reading passages should support turning pages');
     if (viewport.width === 667) assert.ok(bookLayout.readingHeight >= 80, 'Landscape passage needs a usable scroll area');
     await bookPage.locator('.english-passage-line').first().click();
