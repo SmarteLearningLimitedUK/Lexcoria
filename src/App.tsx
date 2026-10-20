@@ -597,7 +597,7 @@ const App: React.FC = () => {
       const isTabletViewport = Math.min(viewportWidth, viewportHeight) >= 700;
       const isDesktopViewport = Math.min(viewportWidth, viewportHeight) >= 1100;
       const shouldUseUnboundedStage = !isTabletViewport && !isDesktopViewport
-        || screen === 'gameplay' || screen === 'world_map' || screen === 'island_levels';
+        || screen === 'splash' || screen === 'gameplay' || screen === 'world_map' || screen === 'island_levels';
       const renderMultiplier = isDesktopViewport ? 1.25 : isTabletViewport ? 1.12 : 1;
       const rawScale = Math.min(
         viewportWidth / (baseWidth * renderMultiplier),

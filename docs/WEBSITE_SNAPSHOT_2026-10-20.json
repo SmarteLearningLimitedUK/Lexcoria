@@ -1,8 +1,17 @@
 {
-  "source": "Owner-authorized local working tree snapshot",
+  "source": "Owner-authorized latest local source for website testing",
   "capturedAt": "2026-10-20",
   "baseCommit": "595c840c29c56d1f87f375e6c068f7bc1ce06f76",
-  "snapshotSha256": "dd086796f0f5b6cc6ab174808cfd3ecf8db7e4def7ae9781e719cfb3c01a1c62",
-  "fileCount": 1576,
-  "developmentFolderModified": false
+  "snapshotSha256": "1479ff1abe7ef04db73a25dd9fe9ec769d980ab5e0d43f565492faf97c2905f5",
+  "fileCount": 1580,
+  "developmentFolderModified": false,
+  "changedSincePreviousSnapshot": [
+    "docs/RESPONSIVE_WELCOME.md",
+    "qa/verify-welcome-screen.ts",
+    "src/App.tsx",
+    "src/app/AppRouter.tsx",
+    "src/screens/WelcomeScreen.tsx",
+    "src/screens/welcome-screen.css"
+  ],
+  "retainedReleaseFix": "First-time login requires a real pending request and saved row before acknowledgement"
 }

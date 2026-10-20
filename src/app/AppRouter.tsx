@@ -23,7 +23,7 @@ import {
 import { getMiniGame, MiniGameRegistryKey } from '../games';
 import { GameScreen, IslandData, LevelData, PlayerData } from '../types';
 import { getLevelGameTitle } from '../utils/gameNames';
-import splashPoster from '../assets/casual_ui/splashrep1.png';
+import WelcomeScreen from '../screens/WelcomeScreen';
 import { LEVEL_TIMERS_DISABLED } from './testingFlags';
 import { GameExperienceContext, getGameExperience } from '../components/game-ui/GameExperienceContext';
 import {
@@ -313,29 +313,7 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   switch (screen) {
     case 'splash':
       return (
-        <div className="relative h-full w-full overflow-hidden">
-          <motion.img
-            initial={{ opacity: 0, scale: 0.985 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            src={splashPoster}
-            alt="SATs Legends splash screen"
-            className="absolute inset-0 h-full w-full object-cover"
-            style={{ objectPosition: '50% 0%' }}
-            draggable={false}
-          />
-
-          <div className="absolute bottom-[7.5%] left-1/2 h-14 w-56 -translate-x-1/2 sm:h-16 sm:w-64">
-            <button
-              type="button"
-              onClick={onStartAdventure}
-              aria-label="Start"
-              className="ui-button-primary flex h-full w-full items-center justify-center border-0 bg-transparent px-4 py-0 text-lg font-black uppercase tracking-[0.12em] text-[#16233d] sm:text-xl"
-            >
-              Start
-            </button>
-          </div>
-        </div>
+        <WelcomeScreen playerName={player.playerName} onStart={onStartAdventure} />
       );
     case 'profile_setup':
     case 'avatar_selection':
