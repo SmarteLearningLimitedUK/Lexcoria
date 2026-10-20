@@ -4,6 +4,7 @@ import { GameQuestionCard, FeedbackStrip } from '../../components/game-ui/GameUi
 import { PrimaryActionButton, SecondaryActionButton } from '../../layout/ScreenPrimitives';
 import { emitMiniGameSessionEvent } from '../../app/gameplaySessionContract';
 import type { GameplaySessionEventHandlers, GameplaySessionState } from '../../app/gameplaySessionContract';
+import { shuffle } from '../../utils/questionShuffle';
 
 export type EnglishSelectTwoQuestion = {
   id: string;
@@ -53,7 +54,11 @@ const EnglishSelectTwoShell: React.FC<EnglishSelectTwoShellProps> = ({
   const [score, setScore] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
 
-  const activeQuestion = questions[Math.min(questionIndex, Math.max(0, questions.length - 1))];
+  const sessionQuestions = useMemo(() => shuffle<EnglishSelectTwoQuestion>(questions).map(question => {
+    const order = shuffle(question.choices.map((_, index) => index));
+    return { ...question, choices: order.map(index => question.choices[index]), answerIndices: question.answerIndices.map(index => order.indexOf(index)) as [number, number] };
+  }), [questions]);
+  const activeQuestion = sessionQuestions[Math.min(questionIndex, Math.max(0, sessionQuestions.length - 1))];
   const lives = sessionState?.lives ?? localLives;
   const timeLeft = sessionState?.timeLeft;
 
@@ -169,6 +174,9 @@ const EnglishSelectTwoShell: React.FC<EnglishSelectTwoShellProps> = ({
 
   return (
     <GameScreenLayout
+      quest={{ current: questionIndex, total: questions.length, correct: correctCount }}
+      onCast={handleCheck}
+      castReady={canSubmit}
       top={(
         <GameQuestionCard title={title} subtitle={headerSubtitle}>
           <div className="space-y-2">

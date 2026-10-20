@@ -217,9 +217,9 @@ export const PrimaryActionCTA: React.FC<ActionButtonProps> = ({
 }) => (
   <button
     type={type}
-    onClick={() => {
+    onClick={(event) => {
       if (disabled) return;
-      playGameSound('tap');
+      playGameSound(event.currentTarget.closest('.screen-gameplay') ? 'cast' : 'tap');
       onClick?.();
     }}
     disabled={disabled}
@@ -255,6 +255,7 @@ export const SecondaryUtilityButton: React.FC<ActionButtonProps> = ({
 }) => (
   <button
     type={type}
+    data-shell-back={typeof children === 'string' && children.trim() === 'Exit' ? 'true' : undefined}
     onClick={() => {
       if (disabled) return;
       playGameSound('tap');

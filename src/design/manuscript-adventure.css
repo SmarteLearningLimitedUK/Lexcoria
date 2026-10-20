@@ -1,0 +1,210 @@
+#root .screen-gameplay .manuscript-game-layout {
+  display: flex !important;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1100px;
+  gap: 8px !important;
+  padding-left: max(0px, var(--shell-safe-left));
+  padding-right: max(0px, var(--shell-safe-right));
+}
+#root .screen-gameplay .manuscript-game-layout > .game-screen-top { flex: 0 0 auto; width: 100%; padding: 0 !important; }
+#root .screen-gameplay .manuscript-game-layout > .game-screen-main { flex: 1; min-height: 0; width: 100%; }
+#root .screen-gameplay .manuscript-game-layout > .game-screen-bottom { flex: 0 0 auto; width: 100%; }
+#root .screen-gameplay .manuscript-game-layout .game-question-card { padding: 8px 14px !important; }
+#root .screen-gameplay .manuscript-game-layout .game-question-card-title-strip { display: none; }
+#root .screen-gameplay .manuscript-game-layout .question-subtitle { font-size: 12px !important; }
+.manuscript-mission { margin: 0; font-size: clamp(13px, 2vh, 18px); line-height: 1.3; text-wrap: balance; hyphens: none !important; overflow-wrap: normal !important; }
+.lexcoria-encounter-actors { position: absolute; inset: 0; }
+.lexcoria-encounter-scene[data-has-objective='true'] .lexcoria-encounter-actors { bottom: 48px; }
+.lexcoria-scene-objective { position: absolute; inset: auto 5% 0; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 40px; padding: 5px 10px; border: 1px solid #8bd9f2; border-radius: 10px; background: #0b294de8; color: #eff8ff; }
+.lexcoria-scene-objective > span { max-width: 65%; font-size: 11px; line-height: 1.2; text-align: center; }
+.lexcoria-scene-objective > div { display: flex; gap: 5px; }
+.lexcoria-scene-objective i { display: grid; place-items: center; width: 24px; height: 26px; border: 1px solid #7399ba; border-radius: 5px; background: #0a2244; color: #6184a7; transition: transform .2s, background .2s; }
+.lexcoria-scene-objective i svg { width: 16px; height: 16px; }
+.lexcoria-scene-objective i[data-earned='true'] { border-color: #ffe990; background: #197b87; color: #ffea81; transform: translateY(-2px); }
+.lexcoria-encounter-scene[data-cleared='true'] .lexcoria-encounter-foe { opacity: 0; transition: opacity .5s; }
+#root .screen-gameplay .grammar-adventure-main { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 0; gap: 8px; }
+.manuscript-story-stage { display: grid; grid-template-columns: minmax(65px, .18fr) minmax(0, 1fr) minmax(65px, .18fr); align-items: end; flex: 1; min-height: 0; gap: 12px; padding-bottom: 12px; }
+.manuscript-ink-imp { align-self: center; transition: opacity .4s; }
+.manuscript-ink-imp img { width: 100%; max-height: 140px; object-fit: contain; filter: drop-shadow(0 5px 7px #12324c88); }
+.manuscript-ink-imp[data-scattered='true'] img { animation: manuscript-ink-shake .4s ease; }
+.manuscript-book { width: 100%; }
+#root .screen-gameplay .manuscript-book { animation: none; transform: none; }
+.manuscript-book::before { content: ''; pointer-events: none; position: absolute; top: 7%; bottom: 7%; left: 50%; width: 2px; background: #b28d5233; box-shadow: 5px 0 8px #b28d5222; animation: manuscript-page-seam .45s ease-out; }
+.manuscript-guide { align-self: stretch; min-height: 60px; background: var(--lexcoria-character-art) center bottom / contain no-repeat; filter: drop-shadow(0 7px 5px #04234e88); }
+.manuscript-book { position: relative; min-width: 0; border: 3px solid #c38a37; border-bottom: 8px solid #75462b; border-radius: 10px 20px 15px 10px; padding: clamp(12px, 2vw, 26px); color: #382d22; background: linear-gradient(90deg, #e3c591 0, #fff0c9 3%, #fff8de 50%, #e4cfa6 51%, #fff9e3 54%, #fff0d0 100%); box-shadow: inset 0 2px #fffcdf, 0 3px 0 #d4ad68, 0 10px 20px #031e3c55; animation: manuscript-page-enter .4s ease-out; }
+.manuscript-book::after { content: ''; pointer-events: none; position: absolute; left: 3%; right: 3%; bottom: -5px; height: 2px; background: #f6dba6; }
+.manuscript-book-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 9px; border-bottom: 1px solid #bf94518c; color: #8a5a21; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+.manuscript-book-heading svg { width: 20px; height: 20px; }
+.manuscript-instruction { margin: 10px 0; color: #60462a; font-size: clamp(12px, 1.8vh, 16px); line-height: 1.3; text-align: center; }
+#root .screen-gameplay .manuscript-sentence { justify-content: center; border: 0; padding: 8px 0; gap: 6px; background: none; box-shadow: none; }
+.manuscript-challenge { margin: 12px 0; color: #382d22; font-size: clamp(16px, 2.7vh, 25px); font-weight: 500; line-height: 1.35; text-align: center; text-wrap: balance; }
+.manuscript-feedback { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 24px; margin-top: 10px; color: #6b4922; font-size: clamp(11px, 1.6vh, 14px); line-height: 1.3; text-align: center; }
+.manuscript-feedback svg { flex-shrink: 0; width: 18px; height: 18px; }
+.manuscript-book[data-outcome='success'] .manuscript-feedback, .manuscript-book[data-outcome='miss'] .manuscript-feedback { display: none; }
+.manuscript-book[data-outcome='success'] { border-color: #28b96f; box-shadow: 0 0 24px #49e4a678, 0 8px 0 #267b50; }
+.manuscript-book[data-outcome='miss'] { border-color: #cf534b; animation: manuscript-ink-shake .35s ease; }
+.manuscript-earned-seal { position: absolute; right: 15px; bottom: 12px; display: grid; place-items: center; width: 42px; height: 42px; border: 3px solid #ffe18c; border-radius: 50%; background: #13995b; color: #fff5b4; box-shadow: 0 3px #73431d; animation: manuscript-seal-stamp .45s both; }
+.manuscript-earned-seal svg { width: 25px; height: 25px; }
+.manuscript-ink-imp .manuscript-earned-seal { position: static; margin: auto; animation: manuscript-seal-reward .4s both; }
+.manuscript-page-collection { display: flex; align-items: center; justify-content: center; gap: 10px; flex: 0 0 auto; padding: 5px 8px; border-radius: 9px; background: #082849eb; color: #ffe7a1; font-size: 12px; }
+.manuscript-page-collection > div { display: flex; gap: 4px; }
+.manuscript-page-collection i { width: 10px; height: 14px; border: 1px solid #9cb6cc; border-radius: 2px; background: #304866; transition: background .2s, transform .2s; }
+.manuscript-page-collection i[data-restored='true'] { border-color: #fff8bb; background: #ffca43; transform: translateY(-2px); }
+#root .screen-gameplay .manuscript-game-layout .manuscript-choices { flex: 0 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(56px, auto); gap: 8px; margin: 0; }
+#root .screen-gameplay .manuscript-choices .sats-answer-btn { min-height: 56px !important; height: auto !important; padding: 10px 14px !important; font-size: clamp(14px, 2vh, 20px) !important; line-height: 1.2 !important; text-align: center; }
+#root .screen-gameplay .manuscript-choices .sats-answer-btn:disabled { opacity: 1 !important; filter: none !important; transform: none !important; }
+#root .screen-gameplay .manuscript-choices .sats-answer-btn > span { width: 100%; color: inherit !important; font: inherit !important; text-align: center; }
+#root .screen-gameplay .manuscript-choices .sats-answer-btn::before { display: none !important; }
+#root .screen-gameplay .manuscript-sentence .lexcoria-word-stone { font-size: clamp(16px, 2.8vh, 25px); }
+.manuscript-actions { display: flex; width: 100%; gap: 8px; }
+.manuscript-actions > button { flex: 1; min-height: 48px; }
+#root .screen-gameplay .punctuation-adventure-layout .english-punctuation-playfield { position: relative; display: flex; flex-direction: column; align-items: stretch; justify-content: center; height: 100%; min-height: 0; gap: 12px; padding: 0; }
+.punctuation-story-duel { display: grid; grid-template-columns: minmax(60px, .65fr) minmax(0, 1fr); align-items: center; gap: 18px; flex: 1 1 45%; min-height: 0; max-height: 320px; width: min(100%, 660px); margin-inline: auto; }
+#root .screen-gameplay .punctuation-adventure-layout .english-phantom-encounter { display: flex; flex-direction: column; justify-content: center; align-items: center; flex: none; width: 100%; height: 100%; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; gap: 5px; overflow: visible; }
+#root .screen-gameplay .punctuation-adventure-layout .english-phantom-portrait { width: clamp(70px, 19vh, 170px); height: clamp(70px, 19vh, 170px); min-height: 48px; padding: 0; border: 0; background: none; box-shadow: none; }
+.punctuation-adventure-layout .english-phantom-details { width: min(100%, 240px); padding: 7px 10px; border: 1px solid #8ad6fa; border-radius: 10px; background: #092952ed; }
+.punctuation-adventure-layout .english-phantom-caption { min-height: 0; font-size: 11px; line-height: 1.2; }
+#root .screen-gameplay .punctuation-adventure-layout .english-punctuation-sentence { display: flex; flex-direction: column; align-items: stretch; justify-content: center; flex: 0 1 auto; min-height: 110px; width: min(100%, 900px); margin-inline: auto; }
+.punctuation-adventure-layout .english-punctuation-instruction { position: static; color: #775425; font-size: 12px; text-align: center; }
+#root .screen-gameplay .punctuation-adventure-layout .english-punctuation-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 14px; color: #382d22; font-size: clamp(19px, 3vh, 28px) !important; font-weight: 600; line-height: 1.4; }
+#root .screen-gameplay .punctuation-adventure-layout .english-punctuation-line > span { color: #382d22; font-size: inherit !important; line-height: inherit; }
+#root .app-viewport.sat-theme-bluegold .punctuation-adventure-layout .english-punctuation-line .sats-answer-btn { min-width: 48px !important; min-height: 48px !important; height: 48px !important; }
+.punctuation-adventure-layout .english-punctuation-playfield > .feedback-strip { flex-shrink: 0; }
+.royal-mail-scene { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: end; width: min(100%, 700px); flex: 1; min-height: 80px; max-height: 210px; margin-inline: auto; padding-bottom: 30px; }
+.royal-mail-scene .manuscript-guide { min-height: 70px; }
+.royal-mail-outbox { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; justify-self: center; gap: 5px; width: min(95%, 190px); height: 110px; border: 4px solid #e5b754; border-radius: 18px 18px 7px 7px; background: linear-gradient(135deg, #207dbe, #0c2c68); box-shadow: inset 0 3px #b2f6ff66, 0 8px #73411c, 0 12px 16px #06214588; color: #ffe49a; }
+.royal-mail-slot { position: absolute; inset: 9px 15px auto; height: 9px; border: 2px solid #edbd60; border-radius: 7px; background: #04182d; }
+.royal-mail-outbox > svg { width: 30px; height: 30px; }
+.royal-mail-outbox > span { font-size: 14px; }
+.royal-mail-deliveries { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 6px; padding: 5px; border-radius: 8px; background: #082a51eb; color: #ffeb9c; font-size: 12px; }
+.royal-mail-deliveries svg { width: 16px; height: 16px; }
+.royal-mail-parcel { position: absolute; z-index: 2; left: 40%; top: 38%; width: 80px; height: 55px; border: 2px solid #ce9d4f; border-radius: 5px; background: #fff4d2; box-shadow: 0 5px 10px #09234266; color: #b58539; opacity: .45; transform: rotate(-8deg); }
+.royal-mail-parcel > svg { width: 100%; height: 100%; stroke-width: 1; }
+.royal-mail-parcel > span { position: absolute; bottom: 7px; left: 30px; width: 21px; height: 21px; padding: 3px; border-radius: 50%; background: #b63845; color: #ffe6a0; }
+.royal-mail-parcel > span svg { width: 100%; height: 100%; }
+.royal-mail-scene[data-ready='true'] .royal-mail-parcel { opacity: 1; box-shadow: 0 0 18px #ffdf6266; }
+.royal-mail-scene[data-outcome='sent'] .royal-mail-parcel { animation: royal-letter-deliver .9s ease-in-out both; }
+.royal-mail-scene[data-outcome='sent'] .royal-mail-outbox { border-color: #88ffbf; box-shadow: 0 0 24px #3eecae66, 0 8px #73411c; }
+.royal-mail-scene[data-outcome='returned'] .royal-mail-parcel { opacity: 1; animation: manuscript-ink-shake .4s ease; }
+#root .screen-gameplay .royal-letter-layout .adventure-main { display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; height: 100%; gap: 10px; padding: 0; }
+#root .screen-gameplay .royal-letter-layout .adventure-workbench { flex: 0 0 auto; width: 100%; max-width: none; padding: 12px; border: 2px solid #c58c3d; background: #112c52f2; }
+.royal-letter-layout .adventure-workbench-heading { display: none; }
+#root .screen-gameplay .royal-letter-layout .adventure-letter-preview { min-height: 80px; padding: 12px 40px 12px 14px; border: 1px solid #d5af63; border-radius: 6px; background: linear-gradient(135deg, #fff7df, #f6dfb1); color: #382d22; box-shadow: 0 4px #98602a; }
+#root .screen-gameplay .royal-letter-layout .adventure-letter-preview small { color: #7b5427; }
+#root .screen-gameplay .royal-letter-layout .adventure-letter-preview p { color: #382d22; font-size: clamp(15px, 2.6vh, 23px); }
+#root .screen-gameplay .royal-letter-layout .adventure-letter-preview > span { color: #167e5c; }
+#root .screen-gameplay .royal-letter-layout .adventure-token-bank { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#root .screen-gameplay .royal-letter-layout .adventure-token { min-height: 48px; padding: 7px 10px; font-size: clamp(14px, 2vh, 19px); }
+.royal-letter-layout .adventure-board-status { min-height: 24px; margin-top: 8px; font-size: 12px; }
+#root .screen-gameplay .royal-letter-layout .adventure-main { justify-content: flex-end; }
+#root .royal-mail-scene > img.royal-mail-outbox { object-fit: contain; width: min(100%, 200px); height: 150px; padding: 0; border: 0; background: none; box-shadow: none; filter: drop-shadow(0 6px 5px #08203c66); }
+#root .royal-mail-scene[data-outcome='sent'] > img.royal-mail-outbox { filter: drop-shadow(0 0 10px #83ffb9); }
+#root .screen-gameplay .royal-letter-layout .revision-footer { display: grid; grid-template-columns: minmax(0, 1fr) 48px; gap: 8px; }
+#root .screen-gameplay .royal-letter-layout .adventure-reset-action { width: 48px; max-width: 48px; min-width: 48px; }
+@media (max-width: 600px) {
+  .manuscript-story-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) auto; gap: 6px; padding-bottom: 0; }
+  .grammar-adventure-layout .manuscript-guide { grid-column: 1; grid-row: 1; height: 65px; width: 65px; justify-self: center; align-self: end; min-height: 0; }
+  .grammar-adventure-layout .manuscript-ink-imp { grid-column: 2; grid-row: 1; height: 65px; width: 65px; justify-self: center; align-self: end; }
+  .grammar-adventure-layout .manuscript-ink-imp img { height: 100%; }
+  .grammar-adventure-layout .manuscript-book { grid-column: 1 / -1; grid-row: 2; }
+  .manuscript-book { padding: 12px; }
+  .manuscript-page-collection { gap: 5px; font-size: 10px; }
+  .manuscript-page-collection > div { gap: 3px; }
+  .manuscript-page-collection i { width: 8px; height: 12px; }
+  .manuscript-earned-seal { width: 30px; height: 30px; right: 6px; bottom: 6px; }
+  .manuscript-earned-seal svg { width: 18px; height: 18px; }
+}
+@media (max-height: 650px) and (orientation: portrait) {
+  #root .screen-gameplay .manuscript-game-layout { gap: 5px !important; }
+  #root .screen-gameplay .manuscript-game-layout .game-question-card { padding: 5px 8px !important; }
+  .manuscript-mission { font-size: 12px; }
+  .manuscript-book-heading, .manuscript-instruction { display: none; }
+  .grammar-adventure-layout .manuscript-guide, .grammar-adventure-layout .manuscript-ink-imp { display: none; }
+  .manuscript-story-stage { display: flex; align-items: center; }
+  .manuscript-book { padding: 6px; }
+  #root .screen-gameplay .manuscript-sentence { padding: 0 !important; gap: 4px; }
+  .manuscript-feedback { min-height: 14px; margin-top: 3px; font-size: 10px; }
+  .manuscript-page-collection { padding: 0; line-height: 14px; background: none; }
+  .manuscript-page-collection > div { display: none; }
+  .manuscript-challenge { margin: 4px 0; font-size: 15px; }
+  #root .screen-gameplay .manuscript-game-layout .manuscript-choices { gap: 6px; grid-auto-rows: minmax(48px, auto); }
+  #root .screen-gameplay .manuscript-choices .sats-answer-btn { min-height: 48px !important; padding: 6px !important; font-size: 13px !important; }
+  #root .screen-gameplay .punctuation-adventure-layout .english-phantom-portrait { width: 70px; height: 70px; }
+  .punctuation-story-duel { max-height: 150px; gap: 8px; }
+  .punctuation-adventure-layout .english-phantom-caption { font-size: 9px; }
+  .punctuation-story-duel { grid-template-columns: minmax(0, 1fr); flex: 0 0 90px; min-height: 80px; max-height: 90px; }
+  .punctuation-story-duel > .manuscript-guide { display: none; }
+  #root .screen-gameplay .punctuation-adventure-layout .english-phantom-encounter { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 8px; }
+  .punctuation-adventure-layout .english-phantom-details { width: 100%; }
+  .royal-mail-scene { flex: 0 0 28px; min-height: 28px; max-height: 28px; padding-bottom: 0; }
+  .royal-mail-outbox { width: 70px; height: 34px; border-width: 2px; border-radius: 7px; }
+  .royal-mail-slot { top: 3px; height: 5px; }
+  .royal-mail-outbox > svg { width: 15px; height: 15px; }
+  .royal-mail-outbox > span { display: none; }
+  .royal-mail-parcel { width: 40px; height: 28px; top: 3px; }
+  .royal-mail-parcel > span { display: none; }
+  .royal-mail-scene .manuscript-guide { min-height: 35px; }
+  .royal-mail-deliveries { font-size: 10px; padding: 2px; }
+  .royal-mail-scene > :not(.royal-mail-deliveries) { display: none; }
+  #root .screen-gameplay .royal-letter-layout .adventure-workbench { padding: 7px; }
+  #root .screen-gameplay .royal-letter-layout .adventure-letter-preview { min-height: 58px; padding: 5px 22px 5px 8px; }
+  #root .screen-gameplay .royal-letter-layout .adventure-letter-preview p { font-size: 14px; }
+  #root .screen-gameplay .royal-letter-layout .adventure-token-bank { gap: 6px; }
+  .royal-letter-layout .adventure-board-status { font-size: 10px; line-height: 1.2; min-height: 12px; margin-top: 4px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .adventure-game-layout .game-question-card { padding: 4px 8px !important; }
+  #root .screen-gameplay .adventure-game-layout .game-question-card-inner { gap: 2px; }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .adventure-game-layout .game-question-copy { font-size: 14px; }
+  .adventure-game-layout .adventure-landscape-source { margin-top: 4px; }
+  .adventure-game-layout .game-question-copy:has(.adventure-landscape-explanation) > p:not(.adventure-landscape-explanation) { display: none; }
+  .adventure-game-layout .adventure-landscape-explanation { margin-top: 0; }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .english-reading-layout .game-question-card { padding: 4px 8px !important; }
+  #root .screen-gameplay .english-reading-layout .game-question-card-inner { gap: 2px; }
+  #root .screen-gameplay .manuscript-game-layout { gap: 4px !important; padding-bottom: 0 !important; }
+  #root .screen-gameplay .manuscript-game-layout .game-question-card { padding: 4px 8px !important; }
+  #root .screen-gameplay .manuscript-game-layout .game-question-card-inner { gap: 2px !important; }
+  .manuscript-mission { font-size: 12px; }
+  #root .screen-gameplay .grammar-adventure-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 10px; }
+  .manuscript-story-stage { display: flex; min-width: 0; padding-bottom: 0; align-items: center; }
+  .grammar-adventure-layout .manuscript-guide, .grammar-adventure-layout .manuscript-ink-imp, .manuscript-page-collection, .manuscript-book-heading, .manuscript-instruction { display: none; }
+  .manuscript-book { width: 100%; padding: 2px 4px; }
+  #root .screen-gameplay .manuscript-sentence { padding: 0 !important; gap: 2px; }
+  #root .screen-gameplay .manuscript-sentence .lexcoria-word-stone { padding: 4px 6px; font-size: 13px; }
+  .manuscript-challenge { margin: 4px 0; font-size: 15px; line-height: 1.2; }
+  .manuscript-feedback { display: none; }
+  #root .screen-gameplay .manuscript-game-layout .manuscript-choices { align-self: center; grid-auto-rows: minmax(48px, auto); gap: 6px; }
+  #root .screen-gameplay .manuscript-choices .sats-answer-btn { min-height: 48px !important; padding: 5px 8px !important; font-size: 13px !important; }
+  #root .screen-gameplay .punctuation-adventure-layout .english-punctuation-playfield { display: grid; grid-template-columns: minmax(140px, .6fr) minmax(0, 1.4fr); grid-template-rows: minmax(0, 1fr); align-items: center; gap: 10px; }
+  #root .screen-gameplay .punctuation-adventure-layout .punctuation-story-duel { grid-column: 1; grid-row: 1; min-height: 0; max-height: 100%; }
+  #root .screen-gameplay .punctuation-adventure-layout .english-punctuation-sentence { grid-column: 2; grid-row: 1; align-self: center; }
+  #root .screen-gameplay .punctuation-adventure-layout .english-phantom-encounter { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 5px; }
+  .punctuation-story-duel { grid-template-columns: minmax(0, 1fr); max-height: none; height: 100%; gap: 0; }
+  .punctuation-story-duel > .manuscript-guide { display: none; }
+  #root .screen-gameplay .punctuation-adventure-layout .english-phantom-portrait { width: 56px; height: 56px; min-height: 56px; }
+  .punctuation-adventure-layout .english-phantom-heading { font-size: 10px; }
+  .punctuation-adventure-layout .english-phantom-caption { font-size: 9px; }
+  #root .screen-gameplay .punctuation-adventure-layout .english-punctuation-sentence { min-height: 88px; padding: 8px; }
+  #root .screen-gameplay .punctuation-adventure-layout .english-punctuation-line { font-size: 18px !important; margin-top: 6px; gap: 3px; }
+  .punctuation-adventure-layout .english-punctuation-instruction { font-size: 10px; }
+  #root .screen-gameplay .royal-letter-layout .adventure-main { display: block; }
+  .royal-letter-layout .royal-mail-scene { display: none; }
+  #root .screen-gameplay .royal-letter-layout .adventure-workbench { display: grid; height: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 4px; padding: 0 3px; }
+  #root .screen-gameplay .royal-letter-layout .adventure-letter-preview { grid-column: 1; grid-row: 1; min-height: 0; align-self: center; padding: 6px 22px 6px 6px; }
+  #root .screen-gameplay .royal-letter-layout .adventure-letter-preview small { font-size: 10px; }
+  #root .screen-gameplay .royal-letter-layout .adventure-letter-preview p { font-size: 14px; }
+  #root .screen-gameplay .royal-letter-layout .adventure-token-bank { grid-column: 2; grid-row: 1; align-self: center; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; margin: 0; }
+  #root .screen-gameplay .royal-letter-layout .adventure-token { min-height: 48px; padding: 4px 6px; font-size: 12px; }
+  .royal-letter-layout .adventure-board-status { display: none; }
+  .royal-letter-layout .adventure-feedback-explanation { display: inline !important; }
+}
+@keyframes manuscript-page-enter { from { opacity: .3; transform: perspective(900px) rotateY(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes manuscript-seal-stamp { from { opacity: 0; transform: scale(2) rotate(-30deg); } to { opacity: 1; transform: scale(1) rotate(-8deg); } }
+@keyframes manuscript-ink-shake { 25% { transform: translateX(-4px); } 65% { transform: translateX(4px); } }
+@keyframes royal-letter-deliver { 0% { opacity: 1; transform: translate(0, 0) rotate(-8deg); } 70% { opacity: 1; transform: translate(190%, -30px) scale(.65) rotate(8deg); } 100% { opacity: 0; transform: translate(260%, -35px) scale(.15); } }
+@keyframes manuscript-page-seam { from { left: 5%; box-shadow: 14px 0 10px #b28d5244; } to { left: 50%; box-shadow: 5px 0 8px #b28d5222; } }
+@keyframes manuscript-seal-reward { from { opacity: 0; transform: scale(1.3) rotate(-20deg); } to { opacity: 1; transform: scale(1) rotate(-8deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .manuscript-game-layout *, .manuscript-game-layout *::before, .manuscript-game-layout *::after { animation: none !important; transition: none !important; }
+}

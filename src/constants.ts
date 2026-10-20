@@ -11,8 +11,9 @@ import {
 } from './types';
 import { CHARACTER_AVATARS } from './assets/characters';
 import world01Map from './assets/maps/forect.jpg';
-import world02Map from './assets/maps/reef2.jpg';
+import readingMap from './assets/maps/backgroundsforgames/forestbackground.png';
 import world03Map from './assets/maps/backgroundsforgames/castle.jpg';
+import moonMap from './assets/maps/backgroundsforgames/crystal core.jpg';
 
 const mergeIslandLevels = (...groups: LevelData[][]): LevelData[] => {
   const flattened = groups.flat().map((level, index) => ({
@@ -37,6 +38,13 @@ export const INITIAL_DAILY_QUESTS: DailyQuest[] = [
 
 export const AVATARS: AvatarData[] = CHARACTER_AVATARS;
 
+export const ISLAND_FOCUS: Record<number, { paper: string; skills: string }> = {
+  1: { paper: 'GPS · Foundations', skills: 'Grammar, tenses, sentence repair, cohesion and punctuation' },
+  2: { paper: 'Reading paper', skills: 'Retrieval, inference, vocabulary and author choices' },
+  3: { paper: 'GPS · Wordcraft', skills: 'Clauses, spelling, word classes and formal writing' },
+  4: { paper: 'Practice papers', skills: 'Reading warm-ups and full Reading and GPS trials' },
+};
+
 export const ISLANDS: IslandData[] = [
   {
     id: 1,
@@ -47,13 +55,15 @@ export const ISLANDS: IslandData[] = [
     themeName: 'GPS Grounds',
     bgGradient: 'from-sky-900 to-slate-950',
     groundColor: 'bg-sky-950',
-    mapImage: world02Map,
+    mapImage: world01Map,
     decorations: [],
     levels: mergeIslandLevels([
       { id: 1, stars: 0, isLocked: false, blueprintKey: 'grammar_gauntlet', displayName: 'Grammar Gauntlet', gameType: 'GRAMMAR_GAUNTLET' },
       { id: 2, stars: 0, isLocked: false, blueprintKey: 'tense_trials', displayName: 'Tense Trials', gameType: 'TENSE_TOWER' },
       { id: 3, stars: 0, isLocked: false, blueprintKey: 'punctuation_panic', displayName: 'Punctuation Panic', gameType: 'PUNCTUATION_PATROL' },
       { id: 4, stars: 0, isLocked: false, blueprintKey: 'sentence_surgery', displayName: 'Sentence Surgery', gameType: 'SENTENCE_SMITH' },
+      { id: 5, stars: 0, isLocked: false, blueprintKey: 'cohesion_connector', displayName: 'Cohesion Connector', gameType: 'COHESION_CONNECTOR' },
+      { id: 6, stars: 0, isLocked: false, blueprintKey: 'punctuation_mastery', displayName: 'Punctuation Mastery', gameType: 'PUNCTUATION_MASTERY' },
     ]),
   },
   {
@@ -65,7 +75,7 @@ export const ISLANDS: IslandData[] = [
     themeName: 'Reading Realm',
     bgGradient: 'from-emerald-900 to-slate-950',
     groundColor: 'bg-emerald-950',
-    mapImage: world01Map,
+    mapImage: readingMap,
     decorations: [],
     levels: mergeIslandLevels([
       { id: 1, stars: 0, isLocked: false, blueprintKey: 'inference_island', displayName: 'Inference Island', gameType: 'INFERENCE_ISLE' },
@@ -74,21 +84,18 @@ export const ISLANDS: IslandData[] = [
       { id: 4, stars: 0, isLocked: false, blueprintKey: 'summit_summariser', displayName: 'Summit Summariser', gameType: 'SUMMARY_SELECT' },
       { id: 5, stars: 0, isLocked: false, blueprintKey: 'author_intent_arena', displayName: "Author’s Intent Arena", gameType: 'AUTHOR_INTENT' },
       { id: 6, stars: 0, isLocked: false, blueprintKey: 'text_detective', displayName: 'Text Detective', gameType: 'TEXT_DETECTIVE' },
-      { id: 7, stars: 0, isLocked: false, blueprintKey: 'story_sequencer', displayName: 'Story Sequencer', gameType: 'STORY_SEQUENCER' },
-      { id: 8, stars: 0, isLocked: false, blueprintKey: 'fact_or_fiction_forge', displayName: 'Fact or Fiction Forge', gameType: 'FACT_OR_FICTION_FORGE' },
-      { id: 9, stars: 0, isLocked: false, blueprintKey: 'compare_contrast_canyon', displayName: 'Compare & Contrast Canyon', gameType: 'COMPARE_CONTRAST_CANYON' },
     ]),
   },
   {
     id: 3,
-    name: 'GPS Stronghold',
+    name: 'Wordcraft Stronghold',
     category: 'GPS',
     isLocked: false,
     color: 'bg-[#5C7CFA]',
-    themeName: 'GPS Stronghold',
+    themeName: 'Wordcraft Stronghold',
     bgGradient: 'from-indigo-900 to-slate-950',
     groundColor: 'bg-indigo-950',
-    mapImage: world02Map,
+    mapImage: world03Map,
     decorations: [],
     levels: mergeIslandLevels([
       { id: 1, stars: 0, isLocked: false, blueprintKey: 'clause_crusher', displayName: 'Clause Crusher', gameType: 'CLAUSE_KEEP' },
@@ -97,24 +104,25 @@ export const ISLANDS: IslandData[] = [
       { id: 4, stars: 0, isLocked: false, blueprintKey: 'noun_phrase_builder', displayName: 'Noun Phrase Builder', gameType: 'NOUN_PHRASE_BUILDER' },
       { id: 5, stars: 0, isLocked: false, blueprintKey: 'voice_switch_vault', displayName: 'Voice Switch Vault', gameType: 'VOICE_SWITCH_VAULT' },
       { id: 6, stars: 0, isLocked: false, blueprintKey: 'formal_fixer', displayName: 'Formal Fixer', gameType: 'FORMAL_FIXER' },
-      { id: 7, stars: 0, isLocked: false, blueprintKey: 'cohesion_connector', displayName: 'Cohesion Connector', gameType: 'COHESION_CONNECTOR' },
-      { id: 8, stars: 0, isLocked: false, blueprintKey: 'punctuation_mastery', displayName: 'Punctuation Mastery', gameType: 'PUNCTUATION_MASTERY' },
     ]),
   },
   {
     id: 4,
     name: 'Practice SATs Papers',
-    category: 'Boss',
+    category: 'Practice',
     isLocked: false,
     color: 'bg-[#F5A623]',
     themeName: 'Practice SATs Papers',
     bgGradient: 'from-amber-900 to-slate-950',
     groundColor: 'bg-amber-950',
-    mapImage: world03Map,
+    mapImage: moonMap,
     decorations: [],
     levels: mergeIslandLevels([
       { id: 1, stars: 0, isLocked: false, blueprintKey: 'trial_of_reading', displayName: 'Trial of Reading', gameType: 'READING_RESCUE', isBoss: true },
       { id: 2, stars: 0, isLocked: false, blueprintKey: 'trial_of_gps', displayName: 'Trial of GPS', gameType: 'WORDSMITH_TRIALS', isBoss: true },
+      { id: 3, stars: 0, isLocked: false, blueprintKey: 'story_sequencer', displayName: 'Story Sequencer', gameType: 'STORY_SEQUENCER' },
+      { id: 4, stars: 0, isLocked: false, blueprintKey: 'fact_or_fiction_forge', displayName: 'Fact or Fiction Forge', gameType: 'FACT_OR_FICTION_FORGE' },
+      { id: 5, stars: 0, isLocked: false, blueprintKey: 'compare_contrast_canyon', displayName: 'Compare & Contrast Canyon', gameType: 'COMPARE_CONTRAST_CANYON' },
     ]),
   },
 ];

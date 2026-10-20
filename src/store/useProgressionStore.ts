@@ -10,6 +10,7 @@ import {
 } from '../lib/progression/types';
 import { completeLevel } from '../lib/progression/completeLevel';
 import { applyXpGain } from '../lib/progression/applyXpGain';
+import { remapStoredLevelProgress } from '../utils/islandLevelMigration';
 
 const STORAGE_KEY = 'sats-legends-save';
 
@@ -140,7 +141,7 @@ export const useProgressionStore = create<ProgressionState>()(
     }),
     {
       name: STORAGE_KEY,
-      version: 2,
+      version: 3,
       migrate: (persistedState: any) => {
         if (!persistedState || typeof persistedState !== 'object') return persistedState;
         const nextState = { ...persistedState };
@@ -149,6 +150,10 @@ export const useProgressionStore = create<ProgressionState>()(
             ...nextState.player,
             avatarId: sanitizeAvatarId(nextState.player.avatarId),
           };
+        }
+        if (nextState.levels) {
+          nextState.levels = remapStoredLevelProgress(nextState.levels);
+          nextState.totalStars = sumStars(nextState.levels);
         }
         return nextState;
       },

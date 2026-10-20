@@ -1,58 +1,11 @@
-import React, { useMemo } from 'react';
-import EnglishGameShell, { EnglishMcqQuestion } from './EnglishGameShell';
-import { getSentenceSmithRunQuestions } from '../../systems/content/english/sentenceSmith';
-import type { GameplaySessionEventHandlers, GameplaySessionState } from '../../app/gameplaySessionContract';
+import React, { useState } from 'react';
+import CurriculumQuestGame from './CurriculumQuestGame';
+import type { RevisionGameProps } from '../../systems/content/english/assessment';
+import VarietyMissionGame from './VarietyMissionGame';
 
-type SentenceSmithGameProps = {
-  levelId: number;
-  avatarId: string;
-  useSharedTopHud?: boolean;
-  isPractice?: boolean;
-  gameTitle?: string;
-  onVictory: (stars: number, xpGained: number) => void;
-  onGameOver: (xpGained: number) => void;
-  onBack: () => void;
-  sessionState?: GameplaySessionState;
-  sessionEvents?: GameplaySessionEventHandlers;
+const SentenceSmithGame: React.FC<RevisionGameProps> = props => {
+  const [revision, setRevision] = useState(false);
+  return revision ? <CurriculumQuestGame {...props} title="Sentence Surgery" blueprint="sentence_surgery" alternateMode={{ label: 'Adventure', onClick: () => setRevision(false) }} />
+    : <VarietyMissionGame {...props} mode="surgery" onRevision={() => setRevision(true)} />;
 };
-
-const SentenceSmithGame: React.FC<SentenceSmithGameProps> = ({
-  levelId,
-  onVictory,
-  onGameOver,
-  onBack,
-  sessionState,
-  sessionEvents,
-}) => {
-  const questions = useMemo<EnglishMcqQuestion[]>(() => {
-    const raw = getSentenceSmithRunQuestions(levelId, 10);
-    return raw.map((q) => ({
-      id: q.id,
-      prompt: q.prompt,
-      stem: (
-        <span className="whitespace-pre-line">
-          {q.sentence}
-        </span>
-      ),
-      choices: q.choices,
-      answerIndex: q.answerIndex,
-    }));
-  }, [levelId]);
-
-  return (
-    <EnglishGameShell
-      title="Sentence Surgery"
-      levelId={levelId}
-      questions={questions}
-      onVictory={onVictory}
-      onGameOver={onGameOver}
-      onBack={onBack}
-      sessionState={sessionState}
-      sessionEvents={sessionEvents}
-      feedbackCorrect="Stronger sentence."
-      feedbackPrefixIncorrect="Not quite."
-    />
-  );
-};
-
 export default SentenceSmithGame;

@@ -6,6 +6,8 @@ import { emitMiniGameSessionEvent } from '../../app/gameplaySessionContract';
 import type { GameplaySessionEventHandlers, GameplaySessionState } from '../../app/gameplaySessionContract';
 import { shuffle, shuffleOptionsWithAnswerIndex } from '../../utils/questionShuffle';
 import ReadingBookOverlay from '../../components/game-ui/ReadingBookOverlay';
+import { paginatePassage } from '../../utils/paginatePassage';
+import { useDragCast } from '../../components/game-ui/useDragCast';
 
 export type EnglishReadingQuestion = {
   id: string;
@@ -127,11 +129,12 @@ const EnglishReadingShell: React.FC<EnglishReadingShellProps> = ({
     }, 1200);
   }, [onVictory, questions.length, resetForNext, sessionEvents]);
 
-  const handleSubmit = useCallback(() => {
-    if (!activeQuestion || locked || selectedIndex === null) return;
+  const handleSubmit = useCallback((submittedIndex?: number) => {
+    const answerIndex = submittedIndex ?? selectedIndex;
+    if (!activeQuestion || locked || isBookOpen || answerIndex === null) return;
     setLocked(true);
 
-    const isCorrect = selectedIndex === activeQuestion.answerIndex;
+    const isCorrect = answerIndex === activeQuestion.answerIndex;
     const nextScore = score + (isCorrect ? 140 : 0);
     setScore(nextScore);
 
@@ -164,7 +167,7 @@ const EnglishReadingShell: React.FC<EnglishReadingShellProps> = ({
 
     setStatus('resolved');
     queueAdvance(nextQuestionIndex, nextCorrect, nextScore, nextLives);
-  }, [activeQuestion, correctCount, lives, locked, questionIndex, queueAdvance, score, selectedIndex, sessionEvents, sessionState]);
+  }, [activeQuestion, correctCount, isBookOpen, lives, locked, questionIndex, queueAdvance, score, selectedIndex, sessionEvents, sessionState]);
 
   const headerSubtitle = useMemo(() => (
     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -179,34 +182,54 @@ const EnglishReadingShell: React.FC<EnglishReadingShellProps> = ({
 
   const isResolved = status === 'resolved' || status === 'complete' || status === 'gameover';
   const canSubmit = status === 'playing' && selectedIndex !== null && !locked;
+  const passagePages = storyPages.flatMap((page) => paginatePassage(page));
+  const { bindChoice, dragToken } = useDragCast({
+    targetSelector: '.lexcoria-scene-book',
+    disabled: status !== 'playing' || locked || isBookOpen,
+    onSelect: setSelectedIndex,
+    onCast: (index) => {
+      setSelectedIndex(index);
+      handleSubmit(index);
+    },
+  });
 
   return (
     <GameScreenLayout
       className="english-game-layout english-reading-layout"
+      quest={{ current: questionIndex, total: sessionQuestions.length, correct: correctCount }}
+      onCast={() => handleSubmit()}
+      castReady={canSubmit && !isBookOpen}
       main={(
-        <div className="relative flex h-full min-h-0 flex-col gap-3 overflow-hidden pb-1 md:gap-4">
+        <div data-drag-stage className="relative flex h-full min-h-0 flex-col gap-3 overflow-hidden pb-1 md:gap-4">
           <ReadingBookOverlay
             title={storyTitle}
             isOpen={isBookOpen}
             onOpen={() => setIsBookOpen(true)}
             onClose={() => setIsBookOpen(false)}
-          >
-            <p className="english-passage-guide">Tap lines to mark evidence. Marks stay when you close the book.</p>
-            {storyPages.join('\n\n').split('\n').map((line, index) => line.trim() ? (
-              <button
-                key={`${index}-${line}`}
-                type="button"
-                data-button-skin="none"
-                className={`english-passage-line ${highlightedLines.includes(index) ? 'english-passage-line--marked' : ''}`}
-                aria-pressed={highlightedLines.includes(index)}
-                onClick={() => setHighlightedLines((previous) => (
-                  previous.includes(index) ? previous.filter((entry) => entry !== index) : [...previous, index]
-                ))}
-              >
-                {line}
-              </button>
-            ) : <div key={`break-${index}`} className="english-passage-break" aria-hidden="true" />)}
-          </ReadingBookOverlay>
+            markedCount={highlightedLines.length}
+            pages={passagePages.map((page, pageIndex) => (
+              <div key={`${storyTitle}-${pageIndex}`}>
+                <p className="english-passage-guide">Tap a line to mark evidence. Your marks stay as you turn pages.</p>
+                {page.split('\n').map((line, lineIndex) => {
+                  const markIndex = pageIndex * 1000 + lineIndex;
+                  return line.trim() ? (
+                    <button
+                      key={markIndex}
+                      type="button"
+                      data-button-skin="none"
+                      className={`english-passage-line ${highlightedLines.includes(markIndex) ? 'english-passage-line--marked' : ''}`}
+                      aria-pressed={highlightedLines.includes(markIndex)}
+                      onClick={() => setHighlightedLines((previous) => (
+                        previous.includes(markIndex) ? previous.filter((entry) => entry !== markIndex) : [...previous, markIndex]
+                      ))}
+                    >
+                      {line}
+                    </button>
+                  ) : <div key={markIndex} className="english-passage-break" aria-hidden="true" />;
+                })}
+              </div>
+            ))}
+          />
 
           <GameQuestionCard title={title} subtitle={headerSubtitle}>
             <div className="space-y-2">
@@ -239,12 +262,10 @@ const EnglishReadingShell: React.FC<EnglishReadingShellProps> = ({
                   key={`${activeQuestion?.id ?? 'q'}-${choice}`}
                   type="button"
                   disabled={locked || status !== 'playing'}
-                  onClick={() => {
-                    if (locked || status !== 'playing') return;
-                    setSelectedIndex(index);
-                  }}
+                  {...bindChoice(index, choice)}
                   className={[
                     'sats-answer-btn',
+                    'lexcoria-draggable-choice',
                     'transition-[transform,filter] duration-150',
                     'disabled:cursor-not-allowed disabled:opacity-70',
                     surfaceClass,
@@ -260,6 +281,7 @@ const EnglishReadingShell: React.FC<EnglishReadingShellProps> = ({
               );
             })}
           </div>
+          {dragToken}
 
           {feedback ? (
             <FeedbackStrip tone={status === 'resolved' && selectedIndex === activeQuestion?.answerIndex ? 'success' : 'neutral'}>

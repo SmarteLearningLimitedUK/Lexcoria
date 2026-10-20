@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  --font-fredoka: "Fredoka", sans-serif;
-  --font-display: "Baloo 2", "Fredoka", sans-serif;
+  --font-fredoka: "Fredoka Variable", "Fredoka", sans-serif;
+  --font-ui: "Fredoka Variable", "Fredoka", sans-serif;
+  --font-sans: "Fredoka Variable", "Fredoka", sans-serif;
+  --font-display: "Baloo 2", "Fredoka Variable", "Fredoka", sans-serif;
 }
 
 @layer utilities {

@@ -5,6 +5,7 @@ export interface GameRuleSet {
   title: string;
   summary: string;
   bullets: string[];
+  literalInstructions?: boolean;
 }
 
 export interface GameMeta {

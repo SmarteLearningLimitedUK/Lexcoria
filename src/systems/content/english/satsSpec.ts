@@ -437,7 +437,7 @@ export const SENTENCE_SURGERY_QUESTIONS: McqQuestion[] = [
     id: 'ss-002',
     prompt: 'Sentence surgery',
     question: '“I went home I was tired” is missing punctuation. What should you do?',
-    choices: ['Add conjunction/comma', 'Remove word', 'Change tense', 'Leave it'],
+    choices: ['Join with “because”', 'Remove word', 'Change tense', 'Leave it'],
     answerIndex: 0,
     difficulty: 2,
   },
@@ -542,7 +542,7 @@ export const SPELLBOUND_FORGE_QUESTIONS: McqQuestion[] = [
   { id: 'sf-spec-006', prompt: 'Spelling', question: 'Choose the correct spelling.', choices: ['environment', 'enviroment', 'envirenment', 'environmant'], answerIndex: 0, difficulty: 3 },
   { id: 'sf-spec-007', prompt: 'Spelling', question: 'Choose the correct spelling.', choices: ['rhythm', 'rythm', 'rhythym', 'rhythem'], answerIndex: 0, difficulty: 3 },
   { id: 'sf-spec-008', prompt: 'Spelling', question: 'Choose the correct spelling.', choices: ['physical', 'phisical', 'physicle', 'fysical'], answerIndex: 0, difficulty: 3 },
-  { id: 'sf-spec-009', prompt: 'Homophones', question: 'Which word completes “Please put the pencils in their ___”?', choices: ['stationery', 'stationary', 'stationaries', 'station'], answerIndex: 0, difficulty: 3 },
+  { id: 'sf-spec-009', prompt: 'Homophones', question: 'Which word completes “Pencils and paper are types of ___”?', choices: ['stationery', 'stationary', 'stationaries', 'station'], answerIndex: 0, difficulty: 3 },
   { id: 'sf-spec-010', prompt: 'Suffixes', question: 'Which is the correct spelling of happy with the suffix -ly?', choices: ['happily', 'happyly', 'hapily', 'happiley'], answerIndex: 0, difficulty: 2 },
 ];
 
@@ -630,7 +630,7 @@ export const TEXT_DETECTIVE_LEVELS: TextDetectiveLevel[] = [
     passageText: passage.text,
     questions: READING_PAPER_QUESTIONS.filter((question): question is Extract<ReadingPaperQuestion, { type: 'mcq' }> => question.type === 'mcq'
       && question.passageIndex === passageIndex
-      && !['inference', 'summary', 'author-choice'].includes(question.skillTag))
+      && ['retrieval', 'sequence', 'vocabulary-in-context', 'literal-comprehension'].includes(question.skillTag))
       .map(question => ({
         id: `td-${question.id}`,
         questionText: question.question,

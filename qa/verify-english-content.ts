@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { TENSE_MATCHING_ROUNDS, STATEMENT_TABLE_ROUNDS } from '../src/systems/content/english/paperPuzzles';
 import {
   AUTHOR_INTENT_QUESTIONS, CLAUSE_CRUSHER_QUESTIONS, COHESION_CONNECTOR_QUESTIONS,
   COMPARE_CONTRAST_CANYON_QUESTIONS, EVIDENCE_HUNTER_QUESTIONS, FACT_OR_FICTION_FORGE_QUESTIONS,
@@ -77,7 +78,8 @@ for (const level of TEXT_DETECTIVE_LEVELS) {
   for (const question of level.questions) oneAnswer(question.id, question.options, question.correctAnswerIndex);
 }
 assert.equal(READING_PAPER_PASSAGES.length, 3);
-assert.ok(READING_PAPER_QUESTIONS.length >= 15 && READING_PAPER_QUESTIONS.length <= 20);
+assert.equal(READING_PAPER_QUESTIONS.length, 40);
+assert.equal(READING_PAPER_QUESTIONS.reduce((total, question) => total + question.marks, 0), 50);
 for (const question of READING_PAPER_QUESTIONS) {
   uniqueId(question.id);
   assert.ok(READING_PAPER_PASSAGES[question.passageIndex]?.text);
@@ -86,6 +88,22 @@ for (const question of READING_PAPER_QUESTIONS) {
     assert.ok(question.answerIndex >= 0 && question.answerIndex < 4);
   } else if (question.type === 'evidence') {
     assert.ok(question.answerIndices.length > 0 && question.answerIndices.every(index => index >= 0 && index < question.sentences.length));
-  } else assert.ok(question.answers.length > 0);
+  } else assert.ok(question.answers.length > 0 || question.marking?.points?.length);
+}
+for (const round of TENSE_MATCHING_ROUNDS) {
+  uniqueId(round.id);
+  assert.equal(round.pairs.length, 3);
+  assert.equal(new Set(round.pairs.map(pair => pair.id)).size, 3);
+  assert.equal(new Set(round.pairs.map(pair => pair.sentence)).size, 3);
+  assert.equal(new Set(round.pairs.map(pair => pair.description)).size, 3);
+  assert.ok(round.pairs.every(pair => pair.sentence.trim() && pair.description.trim()));
+}
+for (const round of STATEMENT_TABLE_ROUNDS) {
+  uniqueId(round.id);
+  assert.equal(round.options.length, 2);
+  assert.equal(round.statements.length, 3);
+  assert.equal(new Set(round.statements.map(statement => statement.id)).size, 3);
+  assert.ok(round.statements.every(statement => statement.correctAnswerIndex === 0 || statement.correctAnswerIndex === 1));
+  if (round.options[0] === 'True') assert.ok(round.context?.trim());
 }
 console.log(`PASS ${seenIds.size} English questions, three reading passages and valid answer data`);

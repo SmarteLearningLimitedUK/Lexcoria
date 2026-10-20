@@ -1,0 +1,77 @@
+#root .app-viewport.sat-theme-bluegold.screen-gameplay {
+  --legend-surface: linear-gradient(145deg, #432079, #29124e 75%);
+  --legend-edge: #b79bdf;
+  --legend-cyan: #e1d1ff;
+  --legend-gold: #ffe178;
+  --legend-sheen: inset 0 1px 0 #ffffff30;
+  --lexcoria-play-surface: linear-gradient(145deg, #124453, #092a39);
+  --lexcoria-play-edge: #75b7c5;
+}
+
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .legend-hud-bar,
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-question-card {
+  background: var(--legend-surface) !important;
+  border-color: var(--legend-edge) !important;
+  border-radius: 10px;
+  box-shadow: var(--legend-sheen), 0 3px 0 #140a27 !important;
+  backdrop-filter: none;
+}
+
+#root .screen-gameplay .legend-hud-avatar {
+  background: #201039;
+  border-color: #f1d47c;
+}
+
+#root .screen-gameplay .legend-dock-base { background: #160a2a; }
+#root .screen-gameplay .legend-dock-surface {
+  background: linear-gradient(#48257a, #28133f);
+  border-color: #b79bdf;
+  border-radius: 10px;
+  box-shadow: inset 0 1px #e6d5ff40, 0 3px #0e061e;
+}
+
+#root .app-viewport.sat-theme-bluegold.screen-gameplay :is(.legend-dock-button, .ui-button-secondary, .ui-icon-button, .ui-close-button) {
+  background: linear-gradient(155deg, #7141ad, #44206f 70%, #321852) !important;
+  border-color: #b79bdf !important;
+  box-shadow: inset 0 1px #edddff40, 0 3px #180b2b !important;
+  color: #fff6ff !important;
+  border-radius: 9px;
+}
+
+#root .screen-gameplay :is(.variety-main > [data-workbench], .adventure-workbench, .revision-dictation-bench, .lexcoria-connection-workspace, .lexcoria-statement-table) {
+  background: var(--lexcoria-play-surface) !important;
+  border-color: #c5a765 !important;
+  border-radius: 10px;
+  box-shadow: inset 0 1px #cef9ff30, 0 3px #061b27 !important;
+}
+
+#root .screen-gameplay :is(.mission-circuit-node, .mission-opening, .adventure-source-sentence) {
+  background: #0a3040;
+  border-color: var(--lexcoria-play-edge);
+}
+
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .sats-answer-btn:not(.sats-answer-btn--selected):not(.sats-answer-btn--correct):not(.sats-answer-btn--incorrect) {
+  background: linear-gradient(155deg, #287f9e, #14516c 75%) !important;
+  border-color: #8bd7e5 !important;
+  box-shadow: inset 0 1px #d2f9ff40, 0 3px #072539 !important;
+  color: #f5fcff !important;
+}
+
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .ui-button-primary:not(:disabled) {
+  background: linear-gradient(#ffe993, #efb83c) !important;
+  border-color: #fff1bf !important;
+  box-shadow: inset 0 1px #fff9db, 0 3px #75501d !important;
+  color: #302143 !important;
+}
+
+#root .screen-gameplay .variety-objective > span,
+#root .screen-gameplay .variety-relics {
+  background: #24113eeF;
+  border-color: #b79bdf;
+  color: #ffe59a;
+}
+
+#root .screen-gameplay .mission-memory-card:not(.sats-answer-btn--selected):not(.sats-answer-btn--correct):not(.sats-answer-btn--incorrect) {
+  background: linear-gradient(145deg, #246b87, #12374e);
+  border-color: #8bd7e5;
+}

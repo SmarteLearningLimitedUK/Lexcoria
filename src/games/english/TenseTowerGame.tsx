@@ -1,7 +1,10 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import EnglishGameShell, { EnglishMcqQuestion } from './EnglishGameShell';
 import { getTenseTowerRunQuestions } from '../../systems/content/english/tenseTower';
 import type { GameplaySessionEventHandlers, GameplaySessionState } from '../../app/gameplaySessionContract';
+import EnglishPaperPuzzleGame from './EnglishPaperPuzzleGame';
+import { TENSE_MATCHING_ROUNDS } from '../../systems/content/english/paperPuzzles';
+import CurriculumQuestGame from './CurriculumQuestGame';
 
 type TenseTowerGameProps = {
   levelId: number;
@@ -40,6 +43,7 @@ const TenseTowerGame: React.FC<TenseTowerGameProps> = ({
   sessionState,
   sessionEvents,
 }) => {
+  const [mode, setMode] = useState<'connections' | 'verbs'>('connections');
   const questions = useMemo<EnglishMcqQuestion[]>(() => {
     const raw = getTenseTowerRunQuestions(levelId, 10);
     return raw.map((q) => ({
@@ -55,18 +59,29 @@ const TenseTowerGame: React.FC<TenseTowerGameProps> = ({
     }));
   }, [levelId]);
 
+  if (mode === 'connections') return <EnglishPaperPuzzleGame
+    title="Tense Trials"
+    rounds={TENSE_MATCHING_ROUNDS}
+    onVictory={onVictory}
+    onGameOver={onGameOver}
+    onBack={onBack}
+    sessionState={sessionState}
+    sessionEvents={sessionEvents}
+    alternateMode={{ label: 'Verb quiz', onClick: () => setMode('verbs') }}
+  />;
+
   return (
-    <EnglishGameShell
+    <CurriculumQuestGame
+      blueprint="tense_trials"
+      avatarId=""
       title="Tense Trials"
       levelId={levelId}
-      questions={questions}
       onVictory={onVictory}
       onGameOver={onGameOver}
       onBack={onBack}
       sessionState={sessionState}
       sessionEvents={sessionEvents}
-      feedbackCorrect="Correct tense."
-      feedbackPrefixIncorrect="Not quite."
+      alternateMode={{ label: 'Connect', onClick: () => setMode('connections') }}
     />
   );
 };

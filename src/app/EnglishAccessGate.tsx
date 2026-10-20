@@ -6,6 +6,7 @@ import { useProgressionStore } from '../store/useProgressionStore';
 import type { PlayerData } from '../types';
 import { createDefaultPlayer, PLAYER_STORAGE_KEY } from './usePlayerProgression';
 import { EnglishSaveContext } from './EnglishSaveContext';
+import { remapStoredLevelProgress } from '../utils/islandLevelMigration';
 
 const url = import.meta.env.VITE_SUPABASE_URL?.trim();
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();
@@ -180,9 +181,10 @@ function SavedEnglishGame({ child, saved, pending, children }: { child: Child; s
   useLayoutEffect(() => {
     useProgressionStore.persist.setOptions({ name: `sats-legends-save:english:${child.id}` });
     const progression = initialProgression.current;
+    const levels = remapStoredLevelProgress(progression?.levels ?? {});
     useProgressionStore.setState({
       player: progression?.player ?? { avatarId: initialPlayer.current.avatarId || DEFAULT_AVATAR_ID, level: initialPlayer.current.level, currentXp: initialPlayer.current.xp, totalXpEarned: 0 },
-      levels: progression?.levels ?? {}, totalStars: progression?.totalStars ?? 0,
+      levels, totalStars: Object.values(levels).reduce((total, level) => total + level.bestStars, 0),
     });
     setReady(true);
   }, [child.id]);

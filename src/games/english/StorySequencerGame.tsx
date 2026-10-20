@@ -1,12 +1,14 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import GameScreenLayout from '../../components/game-ui/GameScreenLayout';
-import { GameQuestionCard, FeedbackStrip } from '../../components/game-ui/GameUiKit';
+import { GameQuestionCard } from '../../components/game-ui/GameUiKit';
 import { PrimaryActionButton, SecondaryActionButton } from '../../layout/ScreenPrimitives';
 import { emitMiniGameSessionEvent } from '../../app/gameplaySessionContract';
 import type { GameplaySessionEventHandlers, GameplaySessionState } from '../../app/gameplaySessionContract';
-import { shuffle } from '../../utils/questionShuffle';
+import { shuffle, shuffleAvoidingOrder } from '../../utils/questionShuffle';
 import { STORY_SEQUENCER_QUESTIONS } from '../../systems/content/english/satsSpec';
 import ReadingBookOverlay from '../../components/game-ui/ReadingBookOverlay';
+import { paginatePassage } from '../../utils/paginatePassage';
+import { useDragCast } from '../../components/game-ui/useDragCast';
 
 type StorySequencerGameProps = {
   levelId: number;
@@ -51,7 +53,7 @@ const StorySequencerGame: React.FC<StorySequencerGameProps> = ({
   const sessionQuestions = useMemo<SessionSequencerQuestion[]>(() => (
     shuffle(STORY_SEQUENCER_QUESTIONS).map((q) => {
       const ids = [0, 1, 2, 3];
-      const shuffledIds = shuffle(ids);
+      const shuffledIds = shuffleAvoidingOrder(ids, q.correctOrder);
       const events = shuffledIds.map((id) => q.events[id]);
       const correctOrderByEventId = q.correctOrder.map((id) => shuffledIds.indexOf(id));
       return {
@@ -76,6 +78,8 @@ const StorySequencerGame: React.FC<StorySequencerGameProps> = ({
   const [score, setScore] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
   const [isBookOpen, setIsBookOpen] = useState(false);
+  const advanceRef = useRef<number | null>(null);
+  useEffect(() => () => { if (advanceRef.current !== null) window.clearTimeout(advanceRef.current); }, []);
 
   const activeQuestion = sessionQuestions[Math.min(questionIndex, Math.max(0, sessionQuestions.length - 1))];
   const lives = sessionState?.lives ?? localLives;
@@ -114,7 +118,7 @@ const StorySequencerGame: React.FC<StorySequencerGameProps> = ({
   }, []);
 
   const queueAdvance = useCallback((nextQuestionIndex: number, nextCorrect: number, nextScore: number, nextLives: number) => {
-    window.setTimeout(() => {
+    advanceRef.current = window.setTimeout(() => {
       if (nextLives <= 0) return;
 
       if (nextQuestionIndex >= sessionQuestions.length) {
@@ -162,10 +166,13 @@ const StorySequencerGame: React.FC<StorySequencerGameProps> = ({
     const nextLives = sessionState ? lives : Math.max(0, lives - (isCorrect ? 0 : 1));
     if (!sessionState && !isCorrect) setLocalLives(nextLives);
 
-    const correctEvents = activeQuestion.correctOrderByEventId.map((id) => activeQuestion.events[id]).join(' → ');
-    setFeedback(isCorrect ? 'Correct order!' : `Incorrect. Correct order: ${correctEvents}`);
+    setFeedback(isCorrect ? 'Correct order!' : 'Not quite. See the correct positions on the cards.');
     setStatus('resolved');
 
+    emitMiniGameSessionEvent(sessionEvents, isCorrect ? 'correct_answer' : 'incorrect_answer', {
+      score: nextScore,
+      metadata: { questionId: activeQuestion.id, questionIndex },
+    });
     emitMiniGameSessionEvent(sessionEvents, 'puzzle_complete', {
       score: nextScore,
       metadata: { questionId: activeQuestion.id, questionIndex, correct: isCorrect },
@@ -184,35 +191,63 @@ const StorySequencerGame: React.FC<StorySequencerGameProps> = ({
       </span>
     </div>
   ), [lives, questionIndex, sessionQuestions.length]);
+  const { bindChoice, dragToken } = useDragCast({
+    targetSelector: '.lexcoria-sequence-rail',
+    disabled: locked || status !== 'playing' || isBookOpen,
+    onSelect: handleToggleEvent,
+    onCast: index => {
+      if (!selectedOrder.includes(index)) handleToggleEvent(index);
+    },
+    selectOnDrag: false,
+  });
 
   return (
     <GameScreenLayout
+      quest={{ current: questionIndex, total: sessionQuestions.length, correct: correctCount }}
       mainClassName="h-full"
       main={(
-        <div className="relative flex h-full min-h-0 flex-col gap-3 overflow-hidden pb-1 md:gap-4">
+        <div data-drag-stage className="relative flex h-full min-h-0 flex-col gap-3 overflow-hidden pb-1 md:gap-4">
           <ReadingBookOverlay
             title={activeQuestion?.passageTitle ?? 'Passage'}
             isOpen={isBookOpen}
             onOpen={() => setIsBookOpen(true)}
             onClose={() => setIsBookOpen(false)}
-          >
-            {(activeQuestion?.passageText ?? '').split('\n').map((line) => (
-              <p key={line} className="m-0 mb-3 last:mb-0">
-                {line}
-              </p>
+            pages={paginatePassage(activeQuestion?.passageText ?? '', 45).map((page, index) => (
+              <p key={index} className="whitespace-pre-line">{page}</p>
             ))}
-          </ReadingBookOverlay>
+          />
 
           <GameQuestionCard title="Story Sequencer" subtitle={headerSubtitle}>
             <div className="space-y-2">
               <div className="text-[10px] font-black uppercase tracking-[0.22em] text-cyan-100/75">
                 {activeQuestion?.prompt}
               </div>
-              <div className="text-base font-semibold text-white md:text-lg">
-                {activeQuestion?.questionText}
+              <div role={feedback ? 'status' : undefined} className={`text-base font-semibold text-white md:text-lg ${feedback ? 'lexcoria-workbench-feedback' : ''}`}>
+                {feedback || activeQuestion?.questionText}
               </div>
             </div>
           </GameQuestionCard>
+
+          <div data-workbench className="lexcoria-sequence-rail" role="group" aria-label="Story timeline">
+            {Array.from({ length: 4 }, (_, position) => {
+              const eventIndex = selectedOrder[position];
+              const event = isResolved ? activeQuestion?.events[activeQuestion.correctOrderByEventId[position]] : eventIndex === undefined ? null : activeQuestion?.events[eventIndex];
+              return (
+                <button
+                  key={position}
+                  type="button"
+                  data-button-skin="none"
+                  disabled={!event || locked || status !== 'playing'}
+                  onClick={() => handleToggleEvent(eventIndex)}
+                  className={`lexcoria-sequence-slot ${event ? isResolved ? 'sats-answer-btn--correct' : 'lexcoria-sequence-slot--filled' : ''}`}
+                  aria-label={event ? `Remove ${event} from position ${position + 1}` : `Position ${position + 1} empty`}
+                >
+                  <span>{position + 1}</span>
+                  <small>{event ?? 'Next'}</small>
+                </button>
+              );
+            })}
+          </div>
 
           <div className="grid grid-cols-2 gap-2 md:gap-3">
             {(activeQuestion?.events ?? []).map((event, index) => {
@@ -234,9 +269,9 @@ const StorySequencerGame: React.FC<StorySequencerGameProps> = ({
                   key={`${activeQuestion?.id ?? 'q'}-${event}`}
                   type="button"
                   disabled={locked || status !== 'playing'}
-                  onClick={() => handleToggleEvent(index)}
+                  {...bindChoice(index, event)}
                   className={[
-                    'sats-answer-btn',
+                    'sats-answer-btn lexcoria-draggable-choice',
                     'min-h-[64px]',
                     'transition-[transform,filter] duration-150',
                     'disabled:cursor-not-allowed disabled:opacity-70',
@@ -245,7 +280,7 @@ const StorySequencerGame: React.FC<StorySequencerGameProps> = ({
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="text-xs font-black uppercase tracking-[0.18em] text-cyan-100/70">
-                      {isSelected ? `Position ${position + 1}` : 'Tap to add'}
+                      {isResolved ? `Correct #${activeQuestion.correctOrderByEventId.indexOf(index) + 1}` : isSelected ? `Position ${position + 1}` : 'Drag or tap'}
                     </div>
                     <div className="text-xs font-black text-amber-100/80">
                       {isSelected ? `#${position + 1}` : ''}
@@ -258,12 +293,8 @@ const StorySequencerGame: React.FC<StorySequencerGameProps> = ({
               );
             })}
           </div>
+          {dragToken}
 
-          {feedback ? (
-            <FeedbackStrip tone={status === 'resolved' && selectedOrder.join(',') === activeQuestion?.correctOrderByEventId.join(',') ? 'success' : 'neutral'}>
-              {feedback}
-            </FeedbackStrip>
-          ) : null}
         </div>
       )}
       bottom={(

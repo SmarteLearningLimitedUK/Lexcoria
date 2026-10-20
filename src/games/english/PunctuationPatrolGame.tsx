@@ -1,12 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import GameScreenLayout from '../../components/game-ui/GameScreenLayout';
-import { GameQuestionCard, FeedbackStrip } from '../../components/game-ui/GameUiKit';
+import { GameQuestionCard } from '../../components/game-ui/GameUiKit';
 import { PrimaryActionButton, SecondaryActionButton } from '../../layout/ScreenPrimitives';
 import { emitMiniGameSessionEvent } from '../../app/gameplaySessionContract';
 import type { GameplaySessionEventHandlers, GameplaySessionState } from '../../app/gameplaySessionContract';
 import { shuffle } from '../../utils/questionShuffle';
 import { PUNCTUATION_PANIC_QUESTIONS, PunctuationSlot } from '../../systems/content/english/satsSpec';
 import punctuationPhantom from '../../assets/english/punctuation-phantom.png';
+import LegendActionHero from '../../components/game-ui/LegendActionHero';
 
 type PunctuationPatrolGameProps = {
   levelId: number;
@@ -55,6 +56,7 @@ const PunctuationPatrolGame: React.FC<PunctuationPatrolGameProps> = ({
   const [impact, setImpact] = useState<'hit' | 'miss' | null>(null);
   const [impactDamage, setImpactDamage] = useState(0);
   const [showEnemyTip, setShowEnemyTip] = useState(false);
+  const [touchedSlots, setTouchedSlots] = useState<Record<string, boolean>>({});
 
   const activeQuestion = sessionQuestions[Math.min(questionIndex, Math.max(0, sessionQuestions.length - 1))];
   const lives = sessionState?.lives ?? localLives;
@@ -100,6 +102,7 @@ const PunctuationPatrolGame: React.FC<PunctuationPatrolGameProps> = ({
   }, [activeQuestion?.id, lives, onGameOver, questionIndex, score, sessionEvents, sessionState]);
 
   const resetForNext = useCallback(() => {
+    setTouchedSlots({});
     setLocked(false);
     setFeedback('');
     setImpact(null);
@@ -200,20 +203,16 @@ const PunctuationPatrolGame: React.FC<PunctuationPatrolGameProps> = ({
   ), [enemyHealth, maxEnemyHealth]);
 
   return (
-    <GameScreenLayout
+    <GameScreenLayout className="manuscript-game-layout punctuation-adventure-layout" showEncounter={false}
+      top={(
+        <GameQuestionCard title="The Stolen Punctuation" subtitle={`Page ${questionIndex + 1}/${sessionQuestions.length}`}>
+          <p className="manuscript-mission" role={feedback ? 'status' : undefined}>{feedback || 'The phantom stole the capitals and punctuation. Restore the sentence to weaken it.'}</p>
+        </GameQuestionCard>
+      )}
       main={(
         <div className="english-punctuation-playfield flex h-full min-h-0 flex-col gap-3 overflow-hidden pb-1 md:gap-4" data-question-id={activeQuestion?.id}>
-          <GameQuestionCard title="Punctuation Panic" subtitle={headerSubtitle}>
-            <div className="space-y-2">
-              <div className="text-[10px] font-black uppercase tracking-[0.22em] text-cyan-100/75">
-                {activeQuestion?.prompt}
-              </div>
-              <div className="text-base font-semibold text-white md:text-lg">
-                Insert the missing punctuation and capital letters.
-              </div>
-            </div>
-          </GameQuestionCard>
-
+          <div className="punctuation-story-duel">
+          <div className="manuscript-guide" aria-hidden="true"><LegendActionHero /></div>
           <div className={`english-phantom-encounter ${impact ? `english-phantom-encounter--${impact}` : ''}`}>
             <button
               type="button"
@@ -247,14 +246,15 @@ const PunctuationPatrolGame: React.FC<PunctuationPatrolGameProps> = ({
                     ? `−${impactDamage} HP · ${combo} hit chain`
                     : impact === 'miss'
                       ? 'Attack blocked · chain reset'
-                      : 'Tap the phantom for battle rules'}
+                      : 'Every correct sentence weakens the phantom.'}
               </div>
             </div>
           </div>
+          </div>
 
-          <div className="english-punctuation-sentence rounded-[1.4rem] border border-white/15 bg-white/8 p-4 shadow-[0_18px_34px_rgba(2,6,23,0.35)]">
-            <div className="english-punctuation-instruction">Repair the sentence</div>
-            <div className="english-punctuation-line text-sm font-semibold leading-relaxed text-white/95 md:text-base">
+          <div className="english-punctuation-sentence manuscript-book" data-workbench>
+            <div className="english-punctuation-instruction">Restore page {questionIndex + 1} · Tap a tile to change it</div>
+            <div className="english-punctuation-line">
               {(activeQuestion?.parts ?? []).map((part) => {
                 if (!isSlot(part)) return <span key={part}>{part}</span>;
                 const value = slotValues[part.id] ?? part.options[0] ?? '';
@@ -269,6 +269,7 @@ const PunctuationPatrolGame: React.FC<PunctuationPatrolGameProps> = ({
                     disabled={locked || status !== 'playing'}
                     onClick={() => {
                       if (locked || status !== 'playing') return;
+                      setTouchedSlots(previous => ({ ...previous, [part.id]: true }));
                       setSlotValues((prev) => {
                         const current = prev[part.id] ?? part.options[0] ?? '';
                         const idx = Math.max(0, part.options.indexOf(current));
@@ -280,7 +281,7 @@ const PunctuationPatrolGame: React.FC<PunctuationPatrolGameProps> = ({
                       'sats-answer-btn mx-0.5 inline-flex !min-h-[48px] !w-auto items-center justify-center !rounded-xl !px-3 !py-2 !text-base !font-black !text-center',
                       isResolved
                         ? (showCorrect ? 'sats-answer-btn--correct' : (showIncorrect ? 'sats-answer-btn--incorrect' : ''))
-                        : 'sats-answer-btn--selected',
+                        : touchedSlots[part.id] ? 'sats-answer-btn--selected' : '',
                       'disabled:cursor-not-allowed disabled:opacity-70',
                     ].join(' ')}
                   >
@@ -291,11 +292,6 @@ const PunctuationPatrolGame: React.FC<PunctuationPatrolGameProps> = ({
             </div>
           </div>
 
-          {feedback ? (
-            <FeedbackStrip tone={status === 'resolved' && slotsCorrect ? 'success' : 'neutral'}>
-              {feedback}
-            </FeedbackStrip>
-          ) : null}
         </div>
       )}
       bottom={(

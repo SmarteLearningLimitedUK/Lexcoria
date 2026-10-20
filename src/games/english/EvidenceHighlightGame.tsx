@@ -172,12 +172,13 @@ const EvidenceHighlightGame: React.FC<EvidenceHighlightGameProps> = ({
             isOpen={isBookOpen}
             onOpen={() => setIsBookOpen(true)}
             onClose={() => setIsBookOpen(false)}
-          >
-            <div className="text-xs font-black uppercase tracking-[0.18em] text-white/70">
-              Tap the sentence(s) that prove the answer.
-            </div>
-            <div className="mt-3 space-y-2">
-              {(activeQuestion?.sentences ?? []).map((sentence, index) => {
+            markedCount={selected.length}
+            pages={Array.from({ length: Math.max(1, Math.ceil((activeQuestion?.sentences.length ?? 0) / 2)) }, (_, pageIndex) => (
+              <div key={`${activeQuestion?.id ?? 'q'}-${pageIndex}`}>
+                <p className="english-passage-guide">Tap the sentence(s) that prove the answer. Turn pages to see more.</p>
+                <div className="space-y-2">
+              {(activeQuestion?.sentences ?? []).slice(pageIndex * 2, pageIndex * 2 + 2).map((sentence, localIndex) => {
+                const index = pageIndex * 2 + localIndex;
                 const isSelected = selected.includes(index);
                 const isCorrect = activeQuestion ? activeQuestion.answerIndices.includes(index) : false;
                 const showCorrect = isResolved && isCorrect;
@@ -208,8 +209,10 @@ const EvidenceHighlightGame: React.FC<EvidenceHighlightGameProps> = ({
                   </button>
                 );
               })}
-            </div>
-          </ReadingBookOverlay>
+                </div>
+              </div>
+            ))}
+          />
 
           <GameQuestionCard title="Evidence Hunter" subtitle={headerSubtitle}>
             <div className="space-y-2">

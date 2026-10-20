@@ -1,0 +1,54 @@
+#root .app-viewport.screen-gameplay:has(.game-screen-layout[data-game='voice_switch_vault']) {
+  --legend-label-size: max(17px, calc(17px / var(--game-stage-scale, 1)));
+  --legend-body-size: max(19px, calc(19px / var(--game-stage-scale, 1)));
+  --legend-question-size: max(22px, calc(22px / var(--game-stage-scale, 1)));
+  font-family: 'Fredoka Variable', 'Fredoka', sans-serif;
+}
+.adventure-voice-instruction-short { display: none; }
+#root .screen-gameplay .game-screen-layout[data-game='voice_switch_vault'] :is(button, input, textarea, .game-question-copy, .game-question-copy p, .question-title, .question-subtitle) {
+  font-family: 'Fredoka Variable', 'Fredoka', sans-serif !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+}
+#root .app-viewport.screen-gameplay .game-screen-layout[data-game='voice_switch_vault'] .game-question-card .game-question-copy,
+#root .app-viewport.screen-gameplay .game-screen-layout[data-game='voice_switch_vault'] .game-question-card .game-question-copy > p:not(.adventure-landscape-source):not(.adventure-landscape-explanation) {
+  font-size: var(--legend-question-size) !important;
+  line-height: 1.35;
+}
+#root .app-viewport.screen-gameplay .game-screen-layout[data-game='voice_switch_vault'] .game-question-card :is(.question-title, .question-subtitle),
+#root .screen-gameplay:has(.game-screen-layout[data-game='voice_switch_vault']) :is(.legend-hud-label, .legend-hud-streak, .legend-dock-button span) {
+  font-size: var(--legend-label-size) !important;
+}
+#root .screen-gameplay:has(.game-screen-layout[data-game='voice_switch_vault']) .legend-hud-title { font-size: var(--legend-body-size); }
+#root .app-viewport.screen-gameplay .game-screen-layout[data-game='voice_switch_vault'] .adventure-token {
+  font-size: var(--legend-question-size) !important;
+  line-height: 1.25 !important;
+  flex-direction: row;
+}
+#root .screen-gameplay .game-screen-layout[data-game='voice_switch_vault'] :is(.adventure-source-sentence, .adventure-landscape-source, .adventure-landscape-explanation, .adventure-order-slot) {
+  font-size: var(--legend-body-size) !important;
+  line-height: 1.35;
+}
+#root .screen-gameplay .game-screen-layout[data-game='voice_switch_vault'] :is(.adventure-board-status, .adventure-workbench-heading > span, .lexcoria-scene-objective > span, .adventure-order-slot small) {
+  font-size: var(--legend-label-size);
+  line-height: 1.3;
+}
+@media (max-width: 600px) {
+  #root .screen-gameplay .game-screen-layout[data-game='voice_switch_vault'] :is(.adventure-workbench-heading, .adventure-board-status:not(:has(.adventure-feedback-explanation)), .adventure-feedback-explanation) { display: none; }
+}
+@media (orientation: portrait) and (max-height: 650px) {
+  #root .screen-gameplay .game-screen-layout[data-game='voice_switch_vault'] :is(.game-question-card-title-strip, .question-subtitle, .adventure-source-sentence, .adventure-board-status) { display: none; }
+  #root .screen-gameplay .game-screen-layout[data-game='voice_switch_vault'] .adventure-landscape-source { display: block; margin-top: 5px; }
+  #root .screen-gameplay .game-screen-layout[data-game='voice_switch_vault'] .adventure-token-bank { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  #root .screen-gameplay .game-screen-layout[data-game='voice_switch_vault'] .adventure-token { padding: 4px !important; }
+  #root .screen-gameplay .game-screen-layout[data-game='voice_switch_vault'] .adventure-workbench { padding: 4px; }
+  #root .screen-gameplay .game-screen-layout[data-game='voice_switch_vault'] .adventure-quest-progress { height: 4px; margin-top: 3px; }
+  #root .screen-gameplay .game-screen-layout[data-game='voice_switch_vault'] .adventure-order-track { padding: 2px 0 4px; }
+  #root .screen-gameplay .game-screen-layout[data-game='voice_switch_vault'] .adventure-order-slot { padding: 2px; line-height: 1.25; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #root .screen-gameplay .game-screen-layout[data-game='voice_switch_vault'] :is(.game-question-card-title-strip, .question-subtitle, .adventure-landscape-explanation) { display: none; }
+  #root .screen-gameplay .game-screen-layout[data-game='voice_switch_vault'] .adventure-voice-instruction-full { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #root .screen-gameplay .game-screen-layout[data-game='voice_switch_vault'] .adventure-voice-instruction-short { display: inline; }
+  #root .screen-gameplay .game-screen-layout[data-game='voice_switch_vault'] .adventure-token { padding: 4px 2px !important; flex: var(--phrase-weight, 12) 1 0; }
+}

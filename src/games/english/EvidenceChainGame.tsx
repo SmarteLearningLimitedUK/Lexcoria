@@ -203,15 +203,10 @@ const EvidenceChainGame: React.FC<EvidenceChainGameProps> = ({
             isOpen={isBookOpen}
             onOpen={() => setIsBookOpen(true)}
             onClose={() => setIsBookOpen(false)}
-          >
-            <div className="space-y-3 text-white/95">
-              {run.passage.pages.map((page, index) => (
-                <p key={`page-${index}`} className="whitespace-pre-wrap leading-relaxed">
-                  {page}
-                </p>
-              ))}
-            </div>
-          </ReadingBookOverlay>
+            pages={run.passage.pages.map((page, index) => (
+              <p key={index} className="whitespace-pre-wrap leading-relaxed">{page}</p>
+            ))}
+          />
 
           <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-3">
             {options.map((choice, index) => {

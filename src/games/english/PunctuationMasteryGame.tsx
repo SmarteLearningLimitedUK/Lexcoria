@@ -6,6 +6,7 @@ import { emitMiniGameSessionEvent } from '../../app/gameplaySessionContract';
 import type { GameplaySessionEventHandlers, GameplaySessionState } from '../../app/gameplaySessionContract';
 import { shuffle } from '../../utils/questionShuffle';
 import { PUNCTUATION_MASTERY_QUESTIONS, PunctuationSlot } from '../../systems/content/english/satsSpec';
+import CurriculumQuestGame from './CurriculumQuestGame';
 
 type PunctuationMasteryGameProps = {
   levelId: number;
@@ -18,6 +19,7 @@ type PunctuationMasteryGameProps = {
   onBack: () => void;
   sessionState?: GameplaySessionState;
   sessionEvents?: GameplaySessionEventHandlers;
+  onTopics?: () => void;
 };
 
 const MAX_LIVES = 3;
@@ -31,12 +33,13 @@ const starsForAccuracy = (correct: number, total: number, lives: number) => {
 
 const isSlot = (part: string | PunctuationSlot): part is PunctuationSlot => typeof part !== 'string';
 
-const PunctuationMasteryGame: React.FC<PunctuationMasteryGameProps> = ({
+const PunctuationWorkshop: React.FC<PunctuationMasteryGameProps> = ({
   onVictory,
   onGameOver,
   onBack,
   sessionState,
   sessionEvents,
+  onTopics,
 }) => {
   const sessionQuestions = useMemo(() => (
     shuffle(PUNCTUATION_MASTERY_QUESTIONS).map((q) => ({
@@ -206,7 +209,7 @@ const PunctuationMasteryGame: React.FC<PunctuationMasteryGameProps> = ({
   return (
     <GameScreenLayout
       main={(
-        <div className="flex h-full min-h-0 flex-col gap-3 overflow-hidden pb-1 md:gap-4">
+        <div className="english-punctuation-mastery-playfield flex h-full min-h-0 flex-col gap-3 overflow-hidden pb-1 md:gap-4">
           <GameQuestionCard title="Punctuation Mastery" subtitle={headerSubtitle}>
             <div className="space-y-2">
               <div className="text-[10px] font-black uppercase tracking-[0.22em] text-cyan-100/75">
@@ -221,7 +224,7 @@ const PunctuationMasteryGame: React.FC<PunctuationMasteryGameProps> = ({
 
           <div className="rounded-[1.2rem] border border-white/15 bg-white/6 p-3">
             <div className="text-[10px] font-black uppercase tracking-[0.22em] text-cyan-100/70">Punctuation chips</div>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <div className="punctuation-chip-bank mt-2 grid gap-2">
               {(activeQuestion?.parts ?? []).map((part) => {
                 if (!isSlot(part)) return null;
                 const value = slotValues[part.id] ?? part.options[0] ?? '';
@@ -265,6 +268,7 @@ const PunctuationMasteryGame: React.FC<PunctuationMasteryGameProps> = ({
           >
             {status === 'playing' ? 'Submit' : '...'}
           </PrimaryActionButton>
+          {onTopics ? <SecondaryActionButton disabled={locked} onClick={onTopics}>Topics</SecondaryActionButton> : null}
           <SecondaryActionButton
             onClick={onBack}
             className="h-14 w-full rounded-2xl text-base md:h-16 md:w-auto md:px-8 md:text-lg"
@@ -277,4 +281,9 @@ const PunctuationMasteryGame: React.FC<PunctuationMasteryGameProps> = ({
   );
 };
 
+const PunctuationMasteryGame: React.FC<PunctuationMasteryGameProps> = props => {
+  const [topics, setTopics] = useState(false);
+  return topics ? <CurriculumQuestGame {...props} title="Punctuation Mastery" blueprint="punctuation_mastery" alternateMode={{ label: 'Workshop', onClick: () => setTopics(false) }} />
+    : <PunctuationWorkshop {...props} onTopics={() => setTopics(true)} />;
+};
 export default PunctuationMasteryGame;

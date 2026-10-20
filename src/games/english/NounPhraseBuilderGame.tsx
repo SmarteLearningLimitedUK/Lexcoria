@@ -1,12 +1,13 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import GameScreenLayout from '../../components/game-ui/GameScreenLayout';
-import { GameQuestionCard, FeedbackStrip } from '../../components/game-ui/GameUiKit';
+import { GameQuestionCard } from '../../components/game-ui/GameUiKit';
 import { PrimaryActionButton, SecondaryActionButton } from '../../layout/ScreenPrimitives';
 import { emitMiniGameSessionEvent } from '../../app/gameplaySessionContract';
 import type { GameplaySessionEventHandlers, GameplaySessionState } from '../../app/gameplaySessionContract';
-import { shuffle } from '../../utils/questionShuffle';
+import { shuffle, shuffleAvoidingOrder } from '../../utils/questionShuffle';
 import { NOUN_PHRASE_BUILDER_QUESTIONS } from '../../systems/content/english/satsSpec';
 import { buildExpandedNounPhrase } from '../../systems/content/english/nounPhrase';
+import { useDragCast } from '../../components/game-ui/useDragCast';
 
 type NounPhraseBuilderGameProps = {
   levelId: number;
@@ -47,12 +48,14 @@ const NounPhraseBuilderGame: React.FC<NounPhraseBuilderGameProps> = ({
   const [localLives, setLocalLives] = useState(MAX_LIVES);
   const [score, setScore] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
+  const advanceRef = useRef<number | null>(null);
+  useEffect(() => () => { if (advanceRef.current !== null) window.clearTimeout(advanceRef.current); }, []);
 
   const activeQuestion = sessionQuestions[Math.min(questionIndex, Math.max(0, sessionQuestions.length - 1))];
   const lives = sessionState?.lives ?? localLives;
 
   const shuffledModifiers = useMemo(() => (
-    activeQuestion ? shuffle([...activeQuestion.modifiers]) : []
+    activeQuestion ? shuffleAvoidingOrder(activeQuestion.modifiers, activeQuestion.correctSequence) : []
   ), [activeQuestion]);
 
   useEffect(() => {
@@ -97,7 +100,7 @@ const NounPhraseBuilderGame: React.FC<NounPhraseBuilderGameProps> = ({
   }, []);
 
   const queueAdvance = useCallback((nextQuestionIndex: number, nextCorrect: number, nextScore: number, nextLives: number) => {
-    window.setTimeout(() => {
+    advanceRef.current = window.setTimeout(() => {
       if (nextLives <= 0) return;
 
       if (nextQuestionIndex >= sessionQuestions.length) {
@@ -152,6 +155,10 @@ const NounPhraseBuilderGame: React.FC<NounPhraseBuilderGameProps> = ({
     setFeedback(isCorrect ? 'Correct!' : `Incorrect. Correct phrase: ${fullPhrase}`);
     setStatus('resolved');
 
+    emitMiniGameSessionEvent(sessionEvents, isCorrect ? 'correct_answer' : 'incorrect_answer', {
+      score: nextScore,
+      metadata: { questionId: activeQuestion.id, questionIndex },
+    });
     emitMiniGameSessionEvent(sessionEvents, 'puzzle_complete', {
       score: nextScore,
       metadata: { questionId: activeQuestion.id, questionIndex, correct: isCorrect },
@@ -175,55 +182,63 @@ const NounPhraseBuilderGame: React.FC<NounPhraseBuilderGameProps> = ({
     if (!activeQuestion) return '';
     return selected.length > 0 ? buildExpandedNounPhrase(activeQuestion.base, selected) : activeQuestion.base;
   }, [activeQuestion, selected]);
+  const isResolved = status !== 'playing';
+  const { bindChoice, dragToken } = useDragCast({
+    targetSelector: '.lexcoria-phrase-slots',
+    disabled: locked || status !== 'playing',
+    onSelect: index => handleAdd(shuffledModifiers[index]),
+    onCast: index => handleAdd(shuffledModifiers[index]),
+    selectOnDrag: false,
+  });
 
   return (
     <GameScreenLayout
+      quest={{ current: questionIndex, total: sessionQuestions.length, correct: correctCount }}
       main={(
-        <div className="flex h-full min-h-0 flex-col gap-3 overflow-hidden pb-1 md:gap-4">
+        <div data-drag-stage className="relative flex h-full min-h-0 flex-col gap-3 overflow-hidden pb-1 md:gap-4">
           <GameQuestionCard title="Noun Phrase Builder" subtitle={headerSubtitle}>
             <div className="space-y-2">
               <div className="text-[10px] font-black uppercase tracking-[0.22em] text-cyan-100/75">
                 {activeQuestion?.prompt}
               </div>
-              <div className="text-base font-semibold text-white md:text-lg">
-                Build the expanded noun phrase.
+              <div role={feedback ? 'status' : undefined} className={`text-base font-semibold text-white md:text-lg ${feedback ? 'lexcoria-workbench-feedback' : ''}`}>
+                {feedback || 'Drag or tap modifiers into the slots in order.'}
               </div>
-              <div className="mt-2 rounded-2xl border border-white/15 bg-slate-950/35 px-4 py-3 text-lg font-black text-white">
+              <div className="lexcoria-phrase-preview">
                 {builtPhrase}
               </div>
             </div>
           </GameQuestionCard>
 
-          <div className="rounded-[1.2rem] border border-white/15 bg-white/6 p-3">
-            <div className="text-[10px] font-black uppercase tracking-[0.22em] text-cyan-100/70">Selected</div>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {selected.length === 0 ? (
-                <div className="text-sm font-semibold text-white/70">Tap modifiers below to add them.</div>
-              ) : selected.map((token) => (
+          <div data-workbench className="lexcoria-phrase-slots" role="group" aria-label="Phrase building slots">
+              {activeQuestion.modifiers.map((_, index) => {
+                const token = selected[index];
+                return (
                 <button
-                  key={`sel-${token}`}
+                  key={index}
                   type="button"
-                  disabled={locked || status !== 'playing'}
+                  data-button-skin="none"
+                  disabled={!token || locked || status !== 'playing'}
                   onClick={() => handleRemove(token)}
-                  className="sats-answer-btn sats-answer-btn--selected !min-h-[48px] !rounded-full !px-4 !py-2 !text-sm !font-black"
+                  aria-label={token ? `Remove ${token}` : `Modifier slot ${index + 1} empty`}
+                  className={`lexcoria-phrase-slot ${token ? isResolved ? token === activeQuestion.correctSequence[index] ? 'sats-answer-btn--correct' : 'sats-answer-btn--incorrect' : 'sats-answer-btn--selected' : ''}`}
                 >
-                  {token}
+                  <span>{index + 1}</span><strong>{token ?? 'Drop word'}</strong>
                 </button>
-              ))}
-            </div>
+              ); })}
           </div>
 
           <div className="grid grid-cols-2 gap-2 md:gap-3">
-            {shuffledModifiers.map((token) => {
+            {shuffledModifiers.map((token, index) => {
               const isUsed = selected.includes(token);
               return (
                 <button
                   key={`mod-${token}`}
                   type="button"
                   disabled={isUsed || locked || status !== 'playing'}
-                  onClick={() => handleAdd(token)}
+                  {...bindChoice(index, token)}
                   className={[
-                    'sats-answer-btn',
+                    'sats-answer-btn lexcoria-draggable-choice',
                     'disabled:cursor-not-allowed disabled:opacity-60',
                     isUsed ? '!opacity-35' : '',
                   ].join(' ')}
@@ -235,12 +250,8 @@ const NounPhraseBuilderGame: React.FC<NounPhraseBuilderGameProps> = ({
               );
             })}
           </div>
+          {dragToken}
 
-          {feedback ? (
-            <FeedbackStrip tone={status === 'resolved' && selected.join('|') === activeQuestion?.correctSequence.join('|') ? 'success' : 'neutral'}>
-              {feedback}
-            </FeedbackStrip>
-          ) : null}
         </div>
       )}
       bottom={(

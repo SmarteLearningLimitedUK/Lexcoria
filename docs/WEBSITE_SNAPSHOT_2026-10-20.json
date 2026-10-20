@@ -1,0 +1,8 @@
+{
+  "source": "Owner-authorized local working tree snapshot",
+  "capturedAt": "2026-10-20",
+  "baseCommit": "595c840c29c56d1f87f375e6c068f7bc1ce06f76",
+  "snapshotSha256": "dd086796f0f5b6cc6ab174808cfd3ecf8db7e4def7ae9781e719cfb3c01a1c62",
+  "fileCount": 1576,
+  "developmentFolderModified": false
+}

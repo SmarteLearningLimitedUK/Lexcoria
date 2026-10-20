@@ -1,0 +1,173 @@
+#root .screen-gameplay .variety-game-layout { display: flex !important; flex-direction: column; gap: 6px !important; }
+#root .screen-gameplay .variety-game-layout > .game-screen-top { position: relative; width: 100%; flex: 0 0 auto; }
+#root .screen-gameplay .variety-game-layout > .game-screen-main { flex: 1; min-height: 0; container-type: size; }
+#root .screen-gameplay .variety-game-layout > .game-screen-bottom { flex: 0 0 auto; }
+#root .screen-gameplay .variety-game-layout .variety-mission-copy { margin: 0; font-size: 18px !important; line-height: 1.25; }
+.variety-main { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 0; gap: 0; }
+.variety-main > [data-workbench] { position: relative; flex: 0 0 auto; width: min(100%, 900px); margin-inline: auto; padding: 10px; border: 2px solid #ffd761; border-radius: 15px; background: #0a2147f5; box-shadow: inset 0 2px #d8f5ff33, 0 5px #03172c; }
+.variety-actions { display: flex; gap: 8px; width: 100%; align-items: stretch; }
+.variety-actions > :first-child { flex: 1; min-width: 0; }
+.variety-actions > :last-child { flex: 0 0 auto; }
+.mission-native-action { display: flex; min-width: 0; }
+.mission-native-action--secondary { min-width: 100px; }
+#root .screen-gameplay .variety-actions > .mission-native-action > button { width: 100%; min-width: 0; font-size: 16px !important; letter-spacing: .025em; }
+#root .screen-gameplay .variety-actions > .mission-native-action--secondary > button { padding: 6px 10px; font-size: 14px !important; }
+#root .screen-gameplay .variety-actions > button { font-size: 16px !important; letter-spacing: .025em; }
+#root .screen-gameplay .variety-actions > button:last-child { min-width: 100px; padding: 6px 10px; font-size: 14px !important; }
+.variety-scene { position: relative; flex: 1; min-height: 0; overflow: hidden; container: mission-scene / size; }
+.variety-guide { position: absolute; left: 9%; bottom: 12px; height: max(0px, calc(100% - 18px)); width: 30%; max-height: 230px; }
+.variety-ground { position: absolute; bottom: 0; left: 4%; right: 4%; height: 12px; border-radius: 50% 50% 3px 3px; border-top: 3px solid #d6ca92; background: #6e775f; box-shadow: 0 5px 8px #00172c88; }
+.variety-objective { position: absolute; right: 8%; bottom: 12px; width: 45%; height: min(85%, 220px); display: flex; flex-direction: column; align-items: center; justify-content: end; gap: 5px; color: #ffe66b; text-align: center; }
+.variety-objective > svg { width: min(100%, 130px); height: 60%; filter: drop-shadow(0 3px #214971) drop-shadow(0 0 14px #39ceff); }
+.variety-objective:has(> .variety-prop-art) > .variety-prop-art { position: absolute; bottom: 0; height: max(0px, calc(100% - 52px)); width: 100%; }
+.variety-objective:has(> .variety-prop-art) > span { position: absolute; top: 0; }
+.variety-objective:has(> .variety-prop-art) > .variety-relics { position: absolute; top: 22px; }
+.variety-objective > span { padding: 4px 8px; background: #092748e8; border-radius: 6px; font-size: 12px; }
+.variety-relics { display: flex; gap: 5px; padding: 5px; background: #092748e8; border: 1px solid #71d7ff; border-radius: 8px; }
+.variety-relics i { width: 18px; height: 22px; color: #46739c; }
+.variety-relics i svg { width: 100%; height: 100%; }
+.variety-relics i[data-earned='true'] { color: #ffdf55; filter: drop-shadow(0 0 5px #ffd747); animation: mission-relic-pop .45s ease-out; }
+.variety-mountain { position: absolute; inset: 0 10% 10px; border-bottom: 5px solid #9e8b69; background: linear-gradient(150deg, transparent 45%, #68869a 46% 60%, #284462 61%); clip-path: polygon(0 100%, 0 0, 100% 0, 100% 100%); }
+.variety-mountain > svg { position: absolute; right: 10%; top: 4%; color: #ffe76a; }
+.variety-climber { position: absolute; left: calc(5% + var(--mission-progress) * 60%); bottom: calc(var(--mission-progress) * 65%); width: 100px; height: 65%; max-height: 180px; transition: left 1s ease-out, bottom 1s ease-out; }
+.variety-ledge { position: absolute; width: 100px; height: 8px; background: linear-gradient(#e6d49a, #7c8377); border-radius: 6px 6px 3px 3px; box-shadow: 0 4px 7px #051a3555; }
+.mission-clue-pieces { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 8px; }
+.mission-clue-pieces > span { padding: 5px 8px; border: 1px solid #caa263; border-radius: 5px; background: #fff1cd; color: #332c28; font-size: 16px; }
+.mission-writing-label { display: flex; flex-direction: column; gap: 5px; color: #fff0b0; font-size: 15px; }
+.mission-writing-label textarea { height: 90px; padding: 8px; font-family: 'Fredoka Variable', sans-serif; font-size: 18px; line-height: 1.25; }
+.mission-live-sentence { margin: 7px 0 0; padding: 6px; color: #fff0ac; font-size: 16px; line-height: 1.25; }
+.variety-main:not([data-result='playing']) .mission-live-sentence { background: #07523c; color: #d5ffeb; border-radius: 6px; }
+.mission-board-note { margin: 6px 0 0; color: #d9eeff; text-align: center; font-size: 13px; line-height: 1.25; }
+.mission-opening { margin: 0 0 6px; padding: 5px 8px; border-left: 3px solid #ffe05e; color: #fff2b8; font-size: 16px; }
+.variety-circuit-context { display: none; }
+.variety-game-layout .lexcoria-book-open-copy { gap: 3px; }
+.variety-game-layout .lexcoria-book-open-copy strong { line-height: 1.4; }
+.variety-game-layout .lexcoria-book-open-copy small { line-height: 1.4; }
+.mission-circuit-nodes { display: grid; gap: 6px; }
+.mission-circuit-next { display: none !important; }
+.mission-circuit-node { display: grid; grid-template-columns: minmax(0, 1fr) 100px; align-items: center; gap: 8px; padding: 4px 6px; border: 1px solid #5b8dad; border-radius: 9px; background: #0d3559; }
+.mission-circuit-node > p { margin: 0; color: #f4faff; font-size: 15px; line-height: 1.2; }
+.mission-circuit-node[data-powered='true'] { border-color: #58f4bc; box-shadow: 0 0 14px #34e8d366; animation: mission-circuit-live .5s ease-out; }
+.mission-rune-bank { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 7px; }
+.mission-memory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mission-memory-card { position: relative; height: 110px; min-width: 0; overflow: hidden; border: 2px solid #88deff; border-radius: 12px; background: linear-gradient(145deg, #128be0, #10488d); box-shadow: inset 0 2px #b7f6ff55, 0 3px #041632; }
+.mission-memory-card.sats-answer-btn--selected { background: linear-gradient(#ffe96d, #e2a21e); border-color: #fff2a6; }
+.mission-memory-card.sats-answer-btn--selected .mission-revealed-rune { color: #172844; }
+.mission-memory-card.sats-answer-btn--correct { background: linear-gradient(#16865a, #07523d); border-color: #8fffc1; }
+.mission-memory-card.sats-answer-btn--incorrect { background: linear-gradient(#bf3856, #772842); border-color: #ff9aab; }
+.mission-revealed-rune { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 100%; height: 100%; padding: 6px; color: white; }
+.mission-revealed-rune small { font-size: 11px; line-height: 1.1; text-transform: uppercase; letter-spacing: .025em; }
+.mission-revealed-rune strong { font-size: 17px; line-height: 1.15; }
+.mission-revealed-rune svg { width: 18px; height: 18px; }
+.mission-scratch-cover { position: absolute; inset: 0; display: block; touch-action: none; cursor: crosshair; }
+.mission-scratch-cover canvas { position: relative; display: block; width: 100%; height: 100%; }
+.mission-hidden-rune-text { position: absolute; inset: 4px 6px 23px; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff1ad; font-size: 15px; line-height: 1.2; overflow-wrap: anywhere; }
+.mission-scratch-cover small { position: absolute; bottom: 4px; left: 3px; right: 3px; color: #fff0b4; text-align: center; pointer-events: none; font-size: 10px; line-height: 14px; white-space: nowrap; }
+.mission-scratch-cover[aria-disabled='true'] { cursor: default; opacity: .65; }
+.mission-scratch-cover:focus-visible, .mission-revealed-rune:focus-visible { outline: 3px solid #ffe25b; outline-offset: -4px; }
+.mission-backpack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 7px; }
+.mission-fact-bank { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+#root .screen-gameplay .variety-game-layout .sats-answer-btn::before { display: none !important; }
+#root .screen-gameplay .variety-game-layout .sats-answer-btn { height: auto !important; min-height: 48px !important; padding: 7px !important; font-size: 16px !important; line-height: 1.2 !important; white-space: normal !important; touch-action: none; }
+#root .screen-gameplay .variety-game-layout .mission-socket { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 4px; }
+#root .screen-gameplay .variety-game-layout .mission-rune-bank .sats-answer-btn { font-size: 14px !important; padding: 4px !important; letter-spacing: 0; }
+.mission-socket svg { width: 16px; height: 16px; flex: 0 0 auto; }
+.mission-rune-bank [data-used='true'] { opacity: .55; }
+.mission-pack-slot { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 5px; }
+#root .screen-gameplay .variety-game-layout .mission-pack-slot { flex-direction: row !important; }
+.mission-pack-slot svg { width: 22px; height: 22px; flex: 0 0 auto; }
+.mission-fact-bank > button { min-height: 64px !important; }
+.mission-drag-ghost { position: absolute; z-index: 40; transform: translate(-50%, -50%); max-width: 80%; padding: 10px; border: 2px solid #ffe271; border-radius: 10px; background: #123d70; color: white; box-shadow: 0 8px 20px #00142dbb; pointer-events: none; }
+.mission-crank, .mission-climb-control { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; border: 2px solid #ffdf70; border-radius: 12px; background: linear-gradient(135deg, #ffdd62, #e9a317); color: #18243c; padding: 5px 8px; touch-action: none; user-select: none; font: inherit; font-size: 15px; }
+.mission-crank:disabled, .mission-climb-control:disabled { filter: saturate(.45); opacity: .7; }
+.mission-crank small, .mission-climb-control small { display: block; font-size: 11px; }
+.mission-crank > span:last-child, .mission-climb-control > span { display: flex; min-width: 0; flex-direction: column; gap: 3px; line-height: 1.4; }
+.mission-crank small, .mission-climb-control small { line-height: 1.4; }
+.mission-crank-wheel { display: grid; width: 36px; height: 36px; border: 3px solid #194872; border-radius: 50%; place-items: center; flex: 0 0 auto; background: #36b6e3; }
+.mission-crank-wheel svg { width: 30px; height: 30px; }
+.mission-climb-control > svg { width: 32px; height: 32px; flex: 0 0 auto; }
+.mission-crank:focus-visible, .mission-climb-control:focus-visible { outline: 3px solid #78eaff; outline-offset: -5px; }
+.variety-main[data-result='correct'] .variety-objective { animation: mission-relic-pop .5s ease-out; }
+#root .screen-gameplay .variety-actions > .mission-crank,
+#root .screen-gameplay .variety-actions > .mission-climb-control { font-size: 14px !important; line-height: 1.15; padding: 2px 6px; background: linear-gradient(135deg, #ffe97a, #f3ad15) !important; color: #17243c !important; }
+#root .screen-gameplay .variety-actions > .mission-crank:disabled,
+#root .screen-gameplay .variety-actions > .mission-climb-control:disabled { background: #16416a !important; color: #edf6ff !important; opacity: 1; filter: none; }
+@container mission-scene (max-height: 64px) { .variety-guide, .variety-objective, .variety-mountain, .variety-ground { display: none; } }
+@media (orientation: portrait) and (max-height: 650px) {
+  #root .screen-gameplay .variety-game-layout .game-question-card-title-strip { display: none; }
+  .variety-game-layout:has(.variety-main:not([data-result='playing'])) .lexcoria-book-launch { display: none; }
+  .variety-main > [data-workbench] { padding: 6px; }
+  .variety-main .mission-board-note { display: none; }
+  .mission-memory-card { height: 82px; }
+  .mission-revealed-rune strong { font-size: 15px; }
+  .mission-revealed-rune { padding: 4px; gap: 3px; }
+  .mission-revealed-rune svg { display: none; }
+  .mission-clue-pieces > span { font-size: 14px; padding: 4px; }
+  .mission-writing-label textarea { height: 70px; }
+  .variety-main--surgery:not([data-result='playing']) .mission-clue-pieces { display: none; }
+  .mission-circuit-node > p { font-size: 13px; }
+  .mission-circuit-node { padding: 1px 3px; }
+  .mission-circuit-nodes { gap: 2px; }
+  .mission-opening { font-size: 14px; line-height: 1.2; padding: 2px 4px; margin-bottom: 4px; }
+  .mission-rune-bank { margin-top: 4px; }
+  .variety-main--circuit > [data-workbench] { padding: 4px; }
+  #root .screen-gameplay .variety-game-layout .mission-fact-bank .sats-answer-btn { font-size: 13px !important; padding: 5px !important; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #root .screen-gameplay .variety-game-layout { display: grid !important; grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); grid-template-rows: minmax(0, 1fr) 56px; gap: 5px !important; }
+  #root .screen-gameplay .variety-game-layout > .game-screen-top { grid-column: 1; grid-row: 1; }
+  #root .screen-gameplay .variety-game-layout > .game-screen-main { grid-column: 2; grid-row: 1; }
+  #root .screen-gameplay .variety-game-layout > .game-screen-bottom { grid-column: 1 / -1; grid-row: 2; }
+  #root .screen-gameplay .variety-game-layout .variety-mission-copy { font-size: 15px !important; }
+  #root .screen-gameplay .variety-game-layout .game-question-card { padding: 5px 7px !important; }
+  #root .screen-gameplay .variety-game-layout .game-question-card-title-strip { display: none; }
+  .variety-scene, .variety-main .mission-board-note { display: none; }
+  .variety-game-layout .lexcoria-book-open-copy small { display: none; }
+  .variety-game-layout .lexcoria-book-open-copy strong { font-size: 12px; }
+  .variety-main > [data-workbench] { padding: 4px; }
+  .mission-circuit-workspace { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px; align-items: center; }
+  #root .screen-gameplay .variety-game-layout .mission-circuit-next { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; }
+  .mission-circuit-next small { font-size: 10px; line-height: 1.1; }
+  .mission-circuit-nodes { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .mission-circuit-node:not([data-active='true']) { display: none; }
+  .mission-circuit-node { grid-template-columns: minmax(0, 1fr) 86px; gap: 3px; padding: 2px; }
+  .mission-circuit-node > p { font-size: 12px; }
+  .mission-opening { margin: 0 0 3px; font-size: 13px; padding: 2px; }
+  .variety-circuit-context { display: block; color: #fff1ae; margin-top: 5px; font-size: 14px; line-height: 1.2; }
+  .mission-circuit-board > .mission-opening { display: none; }
+  .mission-rune-bank { margin-top: 4px; gap: 4px; }
+  .mission-memory-card { height: 68px; }
+  .mission-memory-grid { gap: 5px; }
+  .mission-revealed-rune { gap: 2px; padding: 3px; }
+  .mission-revealed-rune strong { font-size: 14px; }
+  .mission-revealed-rune small, .mission-scratch-cover small { font-size: 10px; }
+  .mission-revealed-rune svg { display: none; }
+  .mission-backpack { margin-bottom: 4px; gap: 4px; }
+  .mission-fact-bank { gap: 4px; }
+  .variety-main--summit > [data-workbench] { padding: 1px; }
+  .variety-main--summit .mission-backpack { margin-bottom: 2px; }
+  .variety-main--summit .mission-fact-bank { gap: 2px; }
+  #root .screen-gameplay .variety-game-layout .sats-answer-btn { font-size: 13px !important; padding: 4px !important; }
+  .mission-fact-bank > button { min-height: 48px !important; }
+  .mission-clue-pieces { margin-bottom: 4px; gap: 4px; }
+  .mission-clue-pieces > span { font-size: 13px; padding: 3px; }
+  .variety-main--surgery:not([data-result='playing']) .mission-clue-pieces { display: none; }
+  .mission-writing-label { font-size: 12px; gap: 3px; }
+  .mission-writing-label textarea { height: 72px; min-height: 48px; padding: 6px; font-size: 16px; }
+  .mission-live-sentence { font-size: 12px; margin-top: 3px; padding: 2px; }
+  .mission-crank, .mission-climb-control { min-height: 48px; font-size: 13px; padding: 2px 6px; }
+  .mission-crank-wheel { width: 40px; height: 40px; }
+  .variety-game-layout:has(.variety-main:not([data-result='playing'])) .lexcoria-book-launch { display: none; }
+}
+@media (orientation: portrait) and (max-height: 500px) {
+  .variety-main--surgery > [data-workbench] { padding: 4px; }
+  .mission-writing-label { font-size: 0; line-height: 0; gap: 0; }
+  .mission-writing-label textarea { height: 60px; padding: 6px; font-size: 18px; line-height: 1.2; }
+  .mission-clue-pieces { gap: 3px; margin-bottom: 4px; }
+  .mission-clue-pieces > span { font-size: 13px; padding: 3px; }
+}
+@keyframes mission-relic-pop { 0% { transform: scale(.8); } 65% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes mission-circuit-live { from { filter: brightness(2); } to { filter: brightness(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .variety-game-layout *, .variety-game-layout *::before, .variety-game-layout *::after { animation: none !important; transition: none !important; }
+}

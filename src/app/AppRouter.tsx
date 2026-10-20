@@ -1,4 +1,4 @@
-import React, { Suspense, useMemo } from 'react';
+import React, { Suspense } from 'react';
 import { motion } from 'motion/react';
 import AvatarSelect from '../screens/AvatarSelect';
 import WorldMap from '../screens/WorldMap';
@@ -25,6 +25,7 @@ import { GameScreen, IslandData, LevelData, PlayerData } from '../types';
 import { getLevelGameTitle } from '../utils/gameNames';
 import splashPoster from '../assets/casual_ui/splashrep1.png';
 import { LEVEL_TIMERS_DISABLED } from './testingFlags';
+import { GameExperienceContext, getGameExperience } from '../components/game-ui/GameExperienceContext';
 import {
   bindMiniGameSessionHandlers,
   emitMiniGameSessionEvent,
@@ -404,43 +405,43 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       ) : null;
     }
 
-    case 'gameplay':
-      const hideMiniGameTimer = useMemo(() => {
-        if (screen !== 'gameplay' || !selectedLevel) return false;
-        if (LEVEL_TIMERS_DISABLED) return true;
-        return selectedLevel.gameType === 'basketball_rebounder';
-      }, [screen, selectedLevel]);
-
-    const shellStyle = {
+    case 'gameplay': {
+      const hideMiniGameTimer = Boolean(selectedLevel && (LEVEL_TIMERS_DISABLED || selectedLevel.gameType === 'basketball_rebounder'));
+      const experience = getGameExperience(selectedLevel?.blueprintKey);
+      const shellStyle = {
+        '--lexcoria-scene-background': `url("${experience.background}")`,
         '--game-shell-top-inset': '0.8rem',
         '--game-shell-bottom-inset': hideMiniGameTimer || LEVEL_TIMERS_DISABLED ? '3.6rem' : '4rem',
       } as React.CSSProperties;
 
       return (
-        <div
-          className={`game-shell-host unified-minigame-hud-enabled ${gameplayTypeClass} ${usesQuestionMatchFrame ? 'question-match-shell' : ''} relative flex h-[100dvh] max-h-[100dvh] w-full min-h-0 flex-col overflow-hidden md:h-full md:max-h-full`.trim()}
-          data-island={selectedIsland?.id}
-          style={shellStyle}
-        >
+        <GameExperienceContext.Provider value={{ ...experience, avatarId: player.avatarId }}>
+          <div
+            className={`game-shell-host unified-minigame-hud-enabled ${gameplayTypeClass} ${usesQuestionMatchFrame ? 'question-match-shell' : ''} relative flex h-[100dvh] max-h-[100dvh] w-full min-h-0 flex-col overflow-hidden md:h-full md:max-h-full`.trim()}
+            data-island={selectedIsland?.id}
+            data-experience={experience.kind}
+            data-blueprint={selectedLevel?.blueprintKey}
+            style={shellStyle}
+          >
             <div className="game-shell-contract relative z-[2] flex h-full max-h-full w-full min-h-0 flex-col overflow-hidden">
-
-            <div
-              className="structured-game-layout relative flex h-full max-h-full w-full min-h-0 flex-1 flex-col overflow-hidden"
-              style={{
-                paddingTop: 'var(--game-shell-top-inset)',
-                paddingBottom: 'var(--game-shell-bottom-inset)',
-                paddingLeft: '0.3rem',
-                paddingRight: '0.3rem',
-              }}
-            >
-              <GameplayContentViewport>
-                {renderGameplay()}
-              </GameplayContentViewport>
+              <div
+                className="structured-game-layout relative flex h-full max-h-full w-full min-h-0 flex-1 flex-col overflow-hidden"
+                style={{
+                  paddingTop: 'var(--game-shell-top-inset)',
+                  paddingBottom: 'var(--game-shell-bottom-inset)',
+                  paddingLeft: '0.3rem',
+                  paddingRight: '0.3rem',
+                }}
+              >
+                <GameplayContentViewport>
+                  {renderGameplay()}
+                </GameplayContentViewport>
+              </div>
             </div>
-
           </div>
-        </div>
+        </GameExperienceContext.Provider>
       );
+    }
 
     case 'parent_dashboard':
       return <ParentDashboard player={player} onBack={onGoHome} />;

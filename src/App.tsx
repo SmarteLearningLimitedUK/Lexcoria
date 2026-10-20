@@ -6,6 +6,8 @@ import { getLevelGameTitle } from './utils/gameNames';
 import { GAME_HUD_RESTART_EVENT } from './gameHudEvents';
 import { triggerHaptic } from './haptics';
 import { getBlueprintRuleSet } from './systems/content/islandBlueprint';
+import { VARIETY_INSTRUCTIONS } from './systems/content/english/missionInstructions';
+import type { VarietyMode } from './systems/content/english/varietyMissions';
 import {
   ISLANDS,
 } from './constants';
@@ -13,7 +15,11 @@ import DailyQuestsModal from './components/modals/DailyQuestsModal';
 import AchievementsModal from './components/modals/AchievementsModal';
 import LevelResultsModal from './components/results/LevelResultsModal';
 import UnifiedMiniGameHud from './components/UnifiedMiniGameHud';
+import PracticeIntroPopup from './components/game-ui/PracticeIntroPopup';
+import GlobalWorkpadDialog from './components/game-ui/GlobalWorkpadDialog';
+import { useShellMusic } from './audio/useShellMusic';
 import AssetIcon from './components/AssetIcon';
+import { CHARACTER_AVATARS, DEFAULT_AVATAR_ID } from './assets/characters';
 import { IslandData, LevelData, PlayerData } from './types';
 import { AppRouter } from './app/AppRouter';
 import { useScreenFlow } from './app/useScreenFlow';
@@ -47,7 +53,7 @@ import { useProgressionStore } from './store/useProgressionStore';
 import { LevelProgress } from './lib/progression/types';
 import { getXpRequiredForLevel } from './lib/progression/getXpRequiredForLevel';
 import { CACHE_BUSTER } from './cacheBuster';
-import { playGameSound } from './audio/gameAudio';
+import { attachGameSoundLifecycle, playGameSound, stopGameSounds } from './audio/gameAudio';
 
 const App: React.FC = () => {
   const [stageScale, setStageScale] = useState(1);
@@ -204,6 +210,16 @@ const App: React.FC = () => {
   const [storedLevelResult, setStoredLevelResult] = useState<LevelResultState | null>(null);
   const [gameplayRestartKey, setGameplayRestartKey] = useState(0);
   const [focusStreak, setFocusStreak] = useState(0);
+  const [gameplayHelpOpen, setGameplayHelpOpen] = useState(false);
+  const [gameplayWorkpadOpen, setGameplayWorkpadOpen] = useState(false);
+  const [gameplayWorkpadValue, setGameplayWorkpadValue] = useState('');
+  const [gameplayHelpPrompt, setGameplayHelpPrompt] = useState('');
+  const [gameplayHelpSteps, setGameplayHelpSteps] = useState<string[] | null>(null);
+  useEffect(() => {
+    setGameplayHelpOpen(false);
+    setGameplayWorkpadOpen(false);
+    setGameplayWorkpadValue('');
+  }, [screen, selectedLevel?.blueprintKey, selectedLevel?.id, gameplayRestartKey]);
   const legacyHydrationAppliedRef = useRef(false);
   const lastIncorrectLifeLossRef = useRef<{ signature: string; at: number }>({ signature: '', at: 0 });
   const levelFailCountsRef = useRef<Record<string, number>>({});
@@ -292,6 +308,7 @@ const App: React.FC = () => {
   const {
     globalMiniGameHudTimeLeft,
     globalMiniGameLives,
+    isMuted,
     consumeLife,
   } = useGameplaySession({
     screen,
@@ -301,6 +318,8 @@ const App: React.FC = () => {
   });
 
   useMiniGameLifecycle({ screen, selectedLevel });
+  useEffect(() => attachGameSoundLifecycle(), []);
+  useEffect(() => { stopGameSounds(); }, [screen]);
 
   useEffect(() => {
     if (screen !== 'gameplay') return undefined;
@@ -311,10 +330,11 @@ const App: React.FC = () => {
 
       const button = target.closest('button');
       if (!button) return;
+      if (button.classList.contains('revision-listen')) { stopGameSounds(); return; }
       if (button.hasAttribute('data-ui-sound')) return;
       if (button.hasAttribute('disabled')) return;
 
-      playGameSound('tap');
+      playGameSound(button.closest('.reading-book-overlay, .lexcoria-book-launch, .lexcoria-scene-book') ? 'page' : 'tap');
     };
 
     document.addEventListener('click', handleGameplayClick, true);
@@ -381,6 +401,7 @@ const App: React.FC = () => {
   ]);
 
   const handleGameOver = useCallback((XP: number) => {
+    playGameSound('fail');
     triggerHaptic('error');
     if (selectedLevel?.isPractice) {
       if (!selectedIsland || !selectedLevel) return;
@@ -483,6 +504,7 @@ const App: React.FC = () => {
 
   const buildKidRules = useCallback((rules: GameRuleSet | null) => {
     if (!rules) return null;
+    if (rules.literalInstructions) return rules;
     const combined = `${rules.summary} ${rules.bullets.join(' ')}`.toLowerCase();
     const line1 = 'Read the question at the top.';
     let line2 = 'Use the tools on screen to find the answer.';
@@ -828,7 +850,7 @@ const App: React.FC = () => {
       setFocusStreak(0);
       setSessionMetrics((prev) => ({ ...prev, incorrect: prev.incorrect + 1 }));
       recordTelemetryEvent('incorrect_answer', event);
-      if (screen === 'gameplay' && !selectedLevel?.isBoss && !selectedLevel?.isPractice) {
+      if (screen === 'gameplay' && !selectedLevel?.isBoss && !selectedLevel?.isPractice && !event?.metadata?.revision) {
         const metadataKey = JSON.stringify(event.metadata ?? {});
         const signature = `${event.gameType ?? 'unknown'}:${event.levelId ?? 'unknown'}:${metadataKey}`;
         const now = Date.now();
@@ -894,15 +916,21 @@ const App: React.FC = () => {
   const screenEnterScale = useFlatScreenScaleTransition ? 1 : 0.98;
   const screenExitScale = useFlatScreenScaleTransition ? 1 : 1.02;
   const hideShellTimer = LEVEL_TIMERS_DISABLED || !isGameplayScreen || selectedLevel?.isPractice;
+  useShellMusic(
+    (screen === 'world_map' || screen === 'island_levels' || isGameplayScreen)
+      && !gameplayHelpOpen && !gameplayWorkpadOpen && !levelResult,
+    isMuted,
+    isGameplayScreen ? 'gameplay' : 'map',
+  );
   const goToProfile = useCallback(() => {
     setScreen('profile');
   }, [setScreen]);
-  const mapDockButtonClass = 'lexcoria-map-dock-button';
-  const mapDockIconClass = 'lexcoria-map-dock-icon';
+  const mapDockButtonClass = 'legend-map-dock-button';
+  const mapDockIconClass = 'legend-map-dock-icon';
     const mapHudDock = screen === 'world_map'
       ? (
         <div className="mt-0.5 flex w-full max-w-[calc(100vw-0.7rem)] shrink-0 items-center justify-center overflow-hidden">
-          <div className="lexcoria-map-dock">
+          <div className="legend-map-dock">
             <div className="relative flex flex-nowrap items-center justify-center gap-1.5">
               <button
                 type="button"
@@ -944,17 +972,23 @@ const App: React.FC = () => {
     : null;
   const stageWidth = IPHONE_STAGE_WIDTH;
   const stageHeight = IPHONE_STAGE_HEIGHT;
+  const selectedAvatar = CHARACTER_AVATARS.find((avatar) => avatar.id === player.avatarId)
+    ?? CHARACTER_AVATARS.find((avatar) => avatar.id === DEFAULT_AVATAR_ID);
+  const selectedAvatarArt = selectedAvatar?.image;
   const stageStyle = {
     '--game-stage-width': `${Math.round(stageWidth * stageRenderMultiplier)}px`,
     '--game-stage-height': `${Math.round(stageHeight * stageRenderMultiplier)}px`,
     '--game-stage-scale': `${useUnboundedStageShell ? 1 : stageScale}`,
     '--question-card-scale': `${questionCardScale}`,
     '--potion-cauldron-shift': potionCauldronShift,
+    '--lexcoria-character-art': selectedAvatarArt ? `url("${selectedAvatarArt}")` : 'none',
+    '--lexcoria-character-thinking': `url("${selectedAvatar?.poses?.thinking?.[0] ?? selectedAvatarArt}")`,
+    '--lexcoria-character-victory': `url("${selectedAvatar?.poses?.victory?.[0] ?? selectedAvatarArt}")`,
   } as React.CSSProperties;
 
   return (
     <div className="iphone-game-viewport">
-      <div className={`iphone-game-stage${useUnboundedStageShell ? ' iphone-game-stage-unbounded' : ''}`} style={stageStyle}>
+      <div className={`iphone-game-stage${useUnboundedStageShell ? ' iphone-game-stage-unbounded' : ''}`} style={stageStyle} data-stage-layout={useUnboundedStageShell ? 'responsive' : 'portrait'}>
         <div className="iphone-game-stage-inner">
           <div
             data-screen-family={screenBehavior.family}
@@ -969,6 +1003,7 @@ const App: React.FC = () => {
                 data-qa-root="screen"
                 data-qa-screen={screen}
                 data-qa-scrollable={screenBehavior.scrollable ? 'true' : 'false'}
+                inert={gameplayHelpOpen || gameplayWorkpadOpen ? true : undefined}
                 className={`app-screen-content relative z-10 flex min-h-0 w-full flex-1 justify-center pointer-events-auto ${screenBehavior.scrollable ? 'overflow-y-auto overflow-x-hidden' : 'overflow-hidden'} ${contentShellClass} ${globalDockOffsetClass}`}
                 style={screenBehavior.scrollable ? { WebkitOverflowScrolling: 'touch' } : undefined}
               >
@@ -1018,6 +1053,18 @@ const App: React.FC = () => {
             {!isStartScreen ? (
               <UnifiedMiniGameHud
                 avatarId={player.avatarId}
+                title={isGameplayScreen ? canonicalGameTitle : 'Lexcoria'}
+                levelLabel={selectedLevel ? selectedLevel.isPractice ? 'Practice' : selectedLevel.isBoss ? 'Mock adventure' : `Level ${selectedLevel.difficultyTier ?? selectedLevel.miniGameLevel ?? 1}` : 'Adventure'}
+                isPractice={Boolean(isGameplayScreen && selectedLevel?.isPractice)}
+                assessment={Boolean(isGameplayScreen && selectedLevel?.isBoss)}
+                onHelp={isGameplayScreen ? () => {
+                  const mechanic = document.querySelector('[data-mechanic]')?.getAttribute('data-mechanic') as VarietyMode | undefined;
+                  setGameplayHelpSteps(mechanic ? VARIETY_INSTRUCTIONS[mechanic]?.bullets ?? null : null);
+                  setGameplayHelpPrompt(document.querySelector('.game-screen-layout .game-question-card-copy')?.textContent?.trim() || selectedRuleSet?.summary || 'Read the mission and use the tools in the playfield.');
+                  setGameplayWorkpadOpen(false);
+                  setGameplayHelpOpen(true);
+                } : undefined}
+                onWork={isGameplayScreen && !selectedLevel?.isBoss ? () => { setGameplayHelpOpen(false); setGameplayWorkpadOpen(true); } : undefined}
                 timeLeft={globalMiniGameHudTimeLeft}
                 totalTime={GLOBAL_MINIGAME_HUD_DURATION_SECONDS}
                 lives={globalMiniGameLives}
@@ -1026,10 +1073,29 @@ const App: React.FC = () => {
                 hideTopBar={screen === 'world_map' || screen === 'island_levels' || screen === 'profile' || screen === 'achievements_tracker' || screen === 'parent_dashboard'}
                 onBack={isGameplayScreen ? goToIslandLevels : handleGlobalDockBack}
                 variant={isGameplayScreen ? 'gameplay' : 'hub'}
-                showActions={!isGameplayScreen}
                 bottomContent={mapHudDock || undefined}
               />
             ) : null}
+
+            <PracticeIntroPopup
+              open={gameplayHelpOpen && isGameplayScreen}
+              kind="help"
+              title={canonicalGameTitle || 'Your mission'}
+              body={gameplayHelpPrompt}
+              briefing={{ title: canonicalGameTitle, summary: gameplayHelpPrompt, bullets: gameplayHelpSteps ?? [
+                selectedLevel?.blueprintKey === 'word_class_wars' ? 'Drag each word or phrase into its tower. Drag it back to the bank to change your loadout. Keyboard: Space to lift, arrows to choose a tower, Enter to drop.' : selectedLevel?.blueprintKey === 'clause_crusher' ? 'Drag the words of the requested clause into the bridge plan. Tap a selected stone to remove it, or use Reset to clear the plan.' : 'Follow the mission instructions using the tools and choices in the playfield.',
+                selectedLevel?.blueprintKey === 'word_class_wars' ? 'All three towers must be loaded before you can fire. A correct loadout defeats the wave; a mistake lets it breach and costs one heart. There is no countdown.' : selectedLevel?.blueprintKey === 'clause_crusher' ? 'Each correct plan restores a real span and moves your hero forward. A mistake costs a heart; retry that crossing with the corrected plan.' : 'For reading tasks, open the story book whenever you need to check the passage.',
+                selectedLevel?.blueprintKey === 'word_class_wars' ? 'Press Fire towers to launch the barrage. Green marks correct words; red marks words to revise.' : selectedLevel?.blueprintKey === 'clause_crusher' ? 'Press Build bridge when ready. You must restore every span to finish the crossing.' : 'Press Submit when ready. Green means correct; red shows an answer to revise.',
+              ] }}
+              actionLabel="Back to mission"
+              onAction={() => setGameplayHelpOpen(false)}
+            />
+            <GlobalWorkpadDialog
+              open={gameplayWorkpadOpen && isGameplayScreen}
+              value={gameplayWorkpadValue}
+              onChange={setGameplayWorkpadValue}
+              onClose={() => setGameplayWorkpadOpen(false)}
+            />
 
             <DailyQuestsModal
               isOpen={showQuests}

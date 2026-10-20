@@ -38,6 +38,7 @@ const ForgeRepairGame: React.FC<ForgeRepairGameProps> = ({
   return (
     <EnglishGameShell
       title="Forge Repair"
+      playMode="forge"
       levelId={levelId}
       questions={questions}
       onVictory={onVictory}
