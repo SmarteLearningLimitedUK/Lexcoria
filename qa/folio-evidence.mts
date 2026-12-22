@@ -62,7 +62,18 @@ try {
       await lines.nth(index).tap();
       assert.equal(await lines.nth(index).getAttribute('data-mark'),'pinned');
     }
-    await size(i===1?{width:h,height:w}:{width:w,height:h});
+    const destination=i===1?{width:h,height:w}:{width:w,height:h};
+    await size(destination);
+    // WebKit can report new viewport dimensions before the first layout.
+    // Observe that layout before probing hit targets, even on a busy runner.
+    await page.waitForFunction(({width,height})=>innerWidth===width&&innerHeight===height,destination);
+    await page.evaluate(()=>new Promise<void>(resolve=>{
+      const observer=new ResizeObserver(()=>{
+        observer.disconnect();
+        resolve();
+      });
+      observer.observe(document.documentElement);
+    }));
     await record(i+'-pinned');
     await cta('Seal evidence').tap();
     await page.locator('[data-result="correct"]').waitFor();
