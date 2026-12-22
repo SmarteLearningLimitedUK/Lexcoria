@@ -1,0 +1,24 @@
+{
+  "mode": "Built-in image generation",
+  "revision": "Smaller freestanding wall with scenery visible around it and through broken bricks",
+  "assets": [
+    {
+      "file": "garden-portrait-v2.png",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied portrait fantasy courtyard image. Create a revised game scenery backdrop, keeping the same polished rich Matharia-style 3D storybook art, sunny warm light, golden leafy tree framing the upper left, blue sky, distant cream-and-gold castle domes and garden colour palette. REMOVE the entire large foreground brick wall, its tall side piers and its foundation. In its place show a beautiful OPEN royal garden with depth: a winding garden path, low distant flower beds, green lawns, a small clear watercourse and the castle beyond. The middle of the image must have recognisable scenery and plants that can be viewed through a hole in a separately rendered game wall. No large structure or foreground wall anywhere. Preserve a broad level sandstone paved apron across the lower 35 to 40 percent of the portrait composition, so a separate low interactive wall can stand on it. Keep foreground flower pots at the outer edges only. Original high-quality raster game environment, portrait 3:4 framing. No characters, no words, no letters, no UI, no borders or panels."
+    },
+    {
+      "file": "garden-landscape-v2.png",
+      "prompt": "Use case: precise-object-edit. Reference: the supplied open royal garden game backdrop. Create a WIDE LANDSCAPE 16:9 companion view of this same place, in exactly the same polished rich storybook 3D game style, warm sunlight, blue sky, cream-and-gold castle, golden tree canopy, green gardens and flowering shrubs. Expand the composition naturally to the sides. The middle distance must show lawns, garden path, flowers and a small stream so a hole in a separate foreground wall will reveal recognisable scenery. A broad level sandstone paved apron occupies roughly the lower 35 percent; small flower pots remain at the outer edges. Keep a distant sense of depth. No foreground brick wall, no masonry obstruction across the centre, no characters, no text, no interface, no frames or panels. This is a continuous outdoor environment, not a UI mockup."
+    },
+    {
+      "file": "brick-opening-v2.png",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied warm terracotta brick recess sprite. Change the closed dark recess into a hole ALL THE WAY THROUGH a brick wall. Retain an irregular chipped terracotta and pale mortar rim, narrow visible masonry thickness on the inner edges and a few tiny loose brick chips on the bottom edge. CRITICAL: the entire central opening must be genuinely transparent alpha, with no brown backing, dark cavity, fill, scenery, shadow plane, checkerboard illustration or opaque surface behind it. The exterior around the rim must also be genuinely transparent. This is only a narrow physical frame/rim for a live game opening; the real scene will show through the centre. Straight-on horizontal rectangle, matching the original warm baked-clay material and polished fantasy game art. Entire rim visible. No text, no question mark, no symbols, no UI or gold frame."
+    }
+  ],
+  "rendering": "The garden is a shared scene backdrop. Filled bricks have an opaque mortar backing; an empty brick and every wall ancestor are transparent. The chipped rim has a transparent centre, so it reveals the actual scenery rather than a painted view.",
+  "assumptions": [
+    "Keep the existing questions, answer rules, scoring, saved progress, orientation and shared HUD.",
+    "Reuse the existing word-brick and hammer artwork."
+  ],
+  "externalLegacyAssumptionsUsed": false
+}

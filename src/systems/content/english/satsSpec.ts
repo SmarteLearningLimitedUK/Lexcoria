@@ -1,5 +1,7 @@
+import { detectiveClues } from './detectiveClues';
 import { READING_PAPER_PASSAGES, READING_PAPER_QUESTIONS } from './readingPaper';
 import type { ReadingPaperQuestion } from './readingPaper';
+export { PUNCTUATION_PANIC_QUESTIONS } from './punctuationPanic';
 
 export type Difficulty = 1 | 2 | 3;
 
@@ -40,6 +42,7 @@ export type PunctuationSlot = {
 export type PunctuationBuildQuestion = {
   id: string;
   prompt: string;
+  instruction?: string;
   parts: Array<string | PunctuationSlot>;
   difficulty: Difficulty;
 };
@@ -82,6 +85,8 @@ export type StorySequencerQuestion = {
   questionText: string;
   events: [string, string, string, string];
   correctOrder: [0 | 1 | 2 | 3, 0 | 1 | 2 | 3, 0 | 1 | 2 | 3, 0 | 1 | 2 | 3];
+  causeQuestion: string;
+  causeOptions: [string, string];
   difficulty: Difficulty;
 };
 
@@ -112,7 +117,8 @@ export type NounPhraseBuilderQuestion = {
   id: string;
   prompt: string;
   base: string;
-  modifiers: [string, string, string];
+  goal: string;
+  modifiers: [string, string, string, string];
   correctSequence: [string, string, string];
   difficulty: Difficulty;
 };
@@ -345,7 +351,7 @@ export const GRAMMAR_GAUNTLET_QUESTIONS: ReplaceWordQuestion[] = [
   {
     id: 'gg-002',
     prompt: 'Grammar',
-    sentence: 'They was playing.',
+    sentence: 'They was playing yesterday.',
     wrongWord: 'was',
     replacements: ['were', 'are', 'is', 'been'],
     correctReplacementIndex: 0,
@@ -356,12 +362,12 @@ export const GRAMMAR_GAUNTLET_QUESTIONS: ReplaceWordQuestion[] = [
     prompt: 'Grammar',
     sentence: "He don't like it.",
     wrongWord: "don't",
-    replacements: ["doesn't", "didn't", "don't", "does"],
+    replacements: ["doesn't", "aren't", "don't", "isn't"],
     correctReplacementIndex: 0,
     difficulty: 2,
   },
   { id: 'gg-004', prompt: 'Subject–verb agreement', sentence: 'The boxes is beside the door.', wrongWord: 'is', replacements: ['are', 'was', 'be', 'am'], correctReplacementIndex: 0, difficulty: 2 },
-  { id: 'gg-005', prompt: 'Standard English', sentence: 'We done our homework before tea.', wrongWord: 'done', replacements: ['did', 'does', 'doing', 'do'], correctReplacementIndex: 0, difficulty: 2 },
+  { id: 'gg-005', prompt: 'Standard English', sentence: 'We done our homework yesterday.', wrongWord: 'done', replacements: ['did', 'does', 'doing', 'do'], correctReplacementIndex: 0, difficulty: 2 },
   { id: 'gg-006', prompt: 'Modal verbs', sentence: 'You musted wait for the signal.', wrongWord: 'musted', replacements: ['must', 'musting', 'musts', 'must have'], correctReplacementIndex: 0, difficulty: 3 },
 ];
 
@@ -387,43 +393,6 @@ export const TENSE_TRIALS_QUESTIONS: McqQuestion[] = [
   { id: 'tt-005', prompt: 'Verb forms', question: 'By the time we arrived, the train ___.', choices: ['had left', 'leave', 'is leaving', 'will leave'], answerIndex: 0, difficulty: 3 },
 ];
 
-export const PUNCTUATION_PANIC_QUESTIONS: PunctuationBuildQuestion[] = [
-  {
-    id: 'pp-001',
-    prompt: 'Punctuation',
-    parts: [
-      { id: 'w', options: ['what', 'What'], correct: 'What' },
-      ' is your name',
-      { id: 'end', options: ['.', '?', '!'], correct: '?' },
-    ],
-    difficulty: 1,
-  },
-  {
-    id: 'pp-002',
-    prompt: 'Punctuation',
-    parts: [
-      { id: 'i', options: ['i', 'I'], correct: 'I' },
-      ' went to ',
-      { id: 'london', options: ['london', 'London'], correct: 'London' },
-      { id: 'end', options: ['.', '?'], correct: '.' },
-    ],
-    difficulty: 1,
-  },
-  {
-    id: 'pp-003',
-    prompt: 'Punctuation',
-    parts: [
-      { id: 'its', options: ['its', "it's", "It's"], correct: "It's" },
-      ' raining',
-      { id: 'end', options: ['.', '!'], correct: '.' },
-    ],
-    difficulty: 2,
-  },
-  { id: 'pp-004', prompt: 'Plural possession', parts: ['The ', { id: 'dogs', options: ["dogs'", "dog's", 'dogs'], correct: "dogs'" }, ' bowls were empty', { id: 'end', options: ['.', '?'], correct: '.' }], difficulty: 3 },
-  { id: 'pp-005', prompt: 'Speech punctuation', parts: [{ id: 'open', options: ['“', '‘', ''], correct: '“' }, 'Come here', { id: 'comma', options: [',', '.', ''], correct: ',' }, { id: 'close', options: ['”', '’', ''], correct: '”' }, ' called Mum', { id: 'end', options: ['.', '!'], correct: '.' }], difficulty: 3 },
-  { id: 'pp-006', prompt: 'Fronted adverbial', parts: ['After lunch', { id: 'comma', options: [',', '.', ''], correct: ',' }, ' we walked home', { id: 'end', options: ['.', '?'], correct: '.' }], difficulty: 2 },
-];
-
 export const SENTENCE_SURGERY_QUESTIONS: McqQuestion[] = [
   {
     id: 'ss-001',
@@ -437,7 +406,7 @@ export const SENTENCE_SURGERY_QUESTIONS: McqQuestion[] = [
     id: 'ss-002',
     prompt: 'Sentence surgery',
     question: '“I went home I was tired” is missing punctuation. What should you do?',
-    choices: ['Add conjunction/comma', 'Remove word', 'Change tense', 'Leave it'],
+    choices: ['Join with “because”', 'Remove word', 'Change tense', 'Leave it'],
     answerIndex: 0,
     difficulty: 2,
   },
@@ -542,7 +511,7 @@ export const SPELLBOUND_FORGE_QUESTIONS: McqQuestion[] = [
   { id: 'sf-spec-006', prompt: 'Spelling', question: 'Choose the correct spelling.', choices: ['environment', 'enviroment', 'envirenment', 'environmant'], answerIndex: 0, difficulty: 3 },
   { id: 'sf-spec-007', prompt: 'Spelling', question: 'Choose the correct spelling.', choices: ['rhythm', 'rythm', 'rhythym', 'rhythem'], answerIndex: 0, difficulty: 3 },
   { id: 'sf-spec-008', prompt: 'Spelling', question: 'Choose the correct spelling.', choices: ['physical', 'phisical', 'physicle', 'fysical'], answerIndex: 0, difficulty: 3 },
-  { id: 'sf-spec-009', prompt: 'Homophones', question: 'Which word completes “Please put the pencils in their ___”?', choices: ['stationery', 'stationary', 'stationaries', 'station'], answerIndex: 0, difficulty: 3 },
+  { id: 'sf-spec-009', prompt: 'Homophones', question: 'Which word completes “Pencils and paper are types of ___”?', choices: ['stationery', 'stationary', 'stationaries', 'station'], answerIndex: 0, difficulty: 3 },
   { id: 'sf-spec-010', prompt: 'Suffixes', question: 'Which is the correct spelling of happy with the suffix -ly?', choices: ['happily', 'happyly', 'hapily', 'happiley'], answerIndex: 0, difficulty: 2 },
 ];
 
@@ -628,17 +597,17 @@ export const TEXT_DETECTIVE_LEVELS: TextDetectiveLevel[] = [
   ...READING_PAPER_PASSAGES.map((passage, passageIndex): TextDetectiveLevel => ({
     passageTitle: passage.title,
     passageText: passage.text,
-    questions: READING_PAPER_QUESTIONS.filter((question): question is Extract<ReadingPaperQuestion, { type: 'mcq' }> => question.type === 'mcq'
+    questions: [...detectiveClues[passage.title], ...READING_PAPER_QUESTIONS.filter((question): question is Extract<ReadingPaperQuestion, { type: 'mcq' }> => question.type === 'mcq'
       && question.passageIndex === passageIndex
-      && !['inference', 'summary', 'author-choice'].includes(question.skillTag))
+      && ['retrieval', 'sequence', 'vocabulary-in-context', 'literal-comprehension'].includes(question.skillTag))
       .map(question => ({
         id: `td-${question.id}`,
         questionText: question.question,
         options: question.choices,
         correctAnswerIndex: question.answerIndex,
         skillTag: question.skillTag as TextDetectiveSkillTag,
-        difficulty: question.marks === 1 ? 'easy' : question.marks === 2 ? 'medium' : 'hard',
-      })),
+        difficulty: (question.marks === 1 ? 'easy' : question.marks === 2 ? 'medium' : 'hard') as TextDetectiveDifficulty,
+      }))],
   })),
 ];
 
@@ -656,9 +625,18 @@ export const STORY_SEQUENCER_QUESTIONS: StorySequencerQuestion[] = [
     questionText: 'Put these events in the order they happened.',
     events: ['Tom opened the door', 'Tom heard a noise', 'Tom walked upstairs', 'Tom picked up the key'],
     correctOrder: [1, 3, 2, 0],
+    causeQuestion: 'Why did Tom listen carefully?',
+    causeOptions: ['He heard a strange noise upstairs.', 'He saw a bird in the garden.'],
     difficulty: 2,
   },
-  { id: 'seq-002', passageTitle: 'The Broken Bridge', passageText: 'Nia noticed a missing plank in the bridge. She warned her friends to stop. They found a longer path beside the river. At last, they reached the campsite safely.', prompt: 'Sequence', questionText: 'Put the four events in the order they happened.', events: ['The group reached the campsite', 'Nia warned her friends', 'Nia noticed the missing plank', 'They found another path'], correctOrder: [2, 1, 3, 0], difficulty: 2 },
+  { id: 'seq-002', passageTitle: 'The Broken Bridge', passageText: 'Nia noticed a missing plank in the bridge. She warned her friends to stop. They found a longer path beside the river. At last, they reached the campsite safely.', prompt: 'Sequence', questionText: 'Put the four events in the order they happened.', events: ['The group reached the campsite', 'Nia warned her friends', 'Nia noticed the missing plank', 'They found another path'], correctOrder: [2, 1, 3, 0], causeQuestion: 'Why did Nia warn her friends?', causeOptions: ['A plank was missing from the bridge.', 'They had already reached the campsite.'], difficulty: 2 },
+  { id: 'seq-003', passageTitle: 'The Rainy Fair', passageText: 'Rain began as the fair opened. The stallholders moved their tables under a canopy. Visitors followed them inside. Soon the fair was busy again.', prompt: 'Sequence', questionText: 'Put the four events in the order they happened.', events: ['Visitors followed inside', 'The fair was busy again', 'Rain began', 'Tables moved under a canopy'], correctOrder: [2, 3, 0, 1], causeQuestion: 'Why were the tables moved?', causeOptions: ['Rain began as the fair opened.', 'Visitors had already gone home.'], difficulty: 2 },
+  { id: 'seq-004', passageTitle: 'The Lost Kitten', passageText: 'A kitten mewed beside the path. Ravi read its collar and found an address. He carried the kitten to the house. Its owner opened the door and thanked him.', prompt: 'Sequence', questionText: 'Put the four events in the order they happened.', events: ['Ravi carried the kitten to the house', 'The owner thanked Ravi', 'A kitten mewed by the path', 'Ravi found an address'], correctOrder: [2, 3, 0, 1], causeQuestion: 'How did Ravi know where to take the kitten?', causeOptions: ['He found an address on its collar.', 'The kitten showed him a map.'], difficulty: 2 },
+  { id: 'seq-005', passageTitle: 'The School Garden', passageText: 'The class noticed that the soil was dry. They filled watering cans at the tap. Everyone watered a row of plants. By afternoon the soil was damp again.', prompt: 'Sequence', questionText: 'Put the four events in the order they happened.', events: ['The soil was damp again', 'The class noticed dry soil', 'Everyone watered a row', 'They filled watering cans'], correctOrder: [1, 3, 2, 0], causeQuestion: 'Why did the class fill watering cans?', causeOptions: ['They noticed the soil was dry.', 'The plants were already being watered.'], difficulty: 2 },
+  { id: 'seq-006', passageTitle: 'The Lantern', passageText: 'The power went out during the storm. Mum found a lantern in the cupboard. She lit it on the table. Its glow filled the room.', prompt: 'Sequence', questionText: 'Put the four events in the order they happened.', events: ['The lantern glowed in the room', 'The power went out', 'Mum lit the lantern', 'Mum found a lantern'], correctOrder: [1, 3, 2, 0], causeQuestion: 'Why did Mum need the lantern?', causeOptions: ['The power had gone out.', 'The storm had already ended.'], difficulty: 1 },
+  { id: 'seq-007', passageTitle: 'The Paper Boat', passageText: 'Sana folded a paper boat. She placed it in a bowl of water. Water leaked through one corner, so she folded a second boat. The new boat floated across the bowl.', prompt: 'Sequence', questionText: 'Put the four events in the order they happened.', events: ['Sana folded a second boat', 'The new boat floated', 'Sana folded a paper boat', 'She put the first boat in water'], correctOrder: [2, 3, 0, 1], causeQuestion: 'Why did Sana fold a second boat?', causeOptions: ['Water leaked through the first boat.', 'The bowl had no water in it.'], difficulty: 2 },
+  { id: 'seq-008', passageTitle: 'The Library Leak', passageText: 'A leak appeared above the library shelves. The librarian called for help. Volunteers carried the books to a dry room. A worker repaired the roof.', prompt: 'Sequence', questionText: 'Put the four events in the order they happened.', events: ['Volunteers moved the books', 'A worker repaired the roof', 'A leak appeared', 'The librarian called for help'], correctOrder: [2, 3, 0, 1], causeQuestion: 'Why were the books moved?', causeOptions: ['A leak threatened the library shelves.', 'The librarian sold the shelves.'], difficulty: 2 },
+  { id: 'seq-009', passageTitle: 'The Missing Key', passageText: 'The keeper could not open the gate. She searched the desk and found a key beneath a notebook. She unlocked the gate. The visitors entered the garden.', prompt: 'Sequence', questionText: 'Put the four events in the order they happened.', events: ['The visitors entered', 'The keeper found a key', 'The gate was unlocked', 'The keeper could not open the gate'], correctOrder: [3, 1, 2, 0], causeQuestion: 'What allowed the keeper to unlock the gate?', causeOptions: ['She found a key under a notebook.', 'The visitors climbed the wall.'], difficulty: 2 },
 ];
 
 export const FACT_OR_FICTION_FORGE_QUESTIONS: FactOrFictionQuestion[] = [
@@ -727,7 +705,8 @@ export const NOUN_PHRASE_BUILDER_QUESTIONS: NounPhraseBuilderQuestion[] = [
     id: 'np-001',
     prompt: 'Noun phrase',
     base: 'The ___ dog',
-    modifiers: ['small', 'brown', 'with muddy paws'],
+    goal: 'Find the little dog with brown fur and dirt on its feet.',
+    modifiers: ['small', 'brown', 'with muddy paws', 'white'],
     correctSequence: ['small', 'brown', 'with muddy paws'],
     difficulty: 2,
   },
@@ -735,12 +714,13 @@ export const NOUN_PHRASE_BUILDER_QUESTIONS: NounPhraseBuilderQuestion[] = [
     id: 'np-002',
     prompt: 'Noun phrase',
     base: 'A ___ castle',
-    modifiers: ['ancient', 'stone', 'on the hill'],
+    goal: 'Find the centuries-old castle made of rock above the valley.',
+    modifiers: ['ancient', 'stone', 'on the hill', 'wooden'],
     correctSequence: ['ancient', 'stone', 'on the hill'],
     difficulty: 2,
   },
-  { id: 'np-003', prompt: 'Expanded noun phrase', base: 'The ___ lantern', modifiers: ['flickering', 'brass', 'on the table'], correctSequence: ['flickering', 'brass', 'on the table'], difficulty: 3 },
-  { id: 'np-004', prompt: 'Expanded noun phrase', base: 'A ___ path', modifiers: ['narrow', 'winding', 'through the woods'], correctSequence: ['narrow', 'winding', 'through the woods'], difficulty: 2 },
+  { id: 'np-003', prompt: 'Expanded noun phrase', base: 'The ___ lantern', goal: 'Find the brass lantern whose flame keeps flickering. It is on the table.', modifiers: ['flickering', 'brass', 'on the table', 'silver'], correctSequence: ['flickering', 'brass', 'on the table'], difficulty: 3 },
+  { id: 'np-004', prompt: 'Expanded noun phrase', base: 'A ___ path', goal: 'Find the thin path that twists between the trees.', modifiers: ['narrow', 'winding', 'through the woods', 'wide'], correctSequence: ['narrow', 'winding', 'through the woods'], difficulty: 2 },
 ];
 
 export const VOICE_SWITCH_VAULT_QUESTIONS: VoiceSwitchQuestion[] = [
@@ -811,27 +791,34 @@ export const PUNCTUATION_MASTERY_QUESTIONS: PunctuationBuildQuestion[] = [
   {
     id: 'pm-001',
     prompt: 'Punctuation (colon)',
+    instruction: 'Punctuate this list for a school report.',
     parts: [
       'I have three hobbies',
-      { id: 'colon', options: [':', ';', '-', ','], correct: ':' },
+      { id: 'colon', options: [':', ';', '?', ','], correct: ':' },
       ' reading',
       { id: 'comma', options: [',', ';'], correct: ',' },
       ' writing and swimming',
-      { id: 'end', options: ['.', '!'], correct: '.' },
+      { id: 'end', options: ['.', '?'], correct: '.' },
     ],
     difficulty: 2,
   },
   {
     id: 'pm-002',
     prompt: 'Punctuation (semicolon)',
+    instruction: 'Join the two statements in one sentence.',
     parts: [
       'The storm was loud',
-      { id: 'semi', options: [';', ':', ','], correct: ';' },
+      { id: 'semi', options: [';', '?', ','], correct: ';' },
       ' the windows shook',
-      { id: 'end', options: ['.', '!'], correct: '.' },
+      { id: 'end', options: ['.', '?'], correct: '.' },
     ],
     difficulty: 3,
   },
-  { id: 'pm-003', prompt: 'Parenthesis (brackets)', parts: ['The oak tree ', { id: 'open', options: ['(', '[', ','], correct: '(' }, 'which was over a century old', { id: 'close', options: [')', ']', ','], correct: ')' }, ' stood by the gate', { id: 'end', options: ['.', '?'], correct: '.' }], difficulty: 3 },
-  { id: 'pm-004', prompt: 'Hyphens', parts: ['The ', { id: 'compound', options: ['well-known', 'well known', 'well,known'], correct: 'well-known' }, ' author visited the school', { id: 'end', options: ['.', '!'], correct: '.' }], difficulty: 3 },
+  { id: 'pm-003', prompt: 'Parenthesis (brackets)', instruction: 'Set the extra detail apart in this tree guide.', parts: ['The oak tree ', { id: 'open', options: ['(', ')', ';'], correct: '(' }, 'which was over a century old', { id: 'close', options: [')', '(', ':'], correct: ')' }, ' stood by the gate', { id: 'end', options: ['.', '?'], correct: '.' }], difficulty: 3 },
+  { id: 'pm-004', prompt: 'Hyphens', instruction: 'Fit the compound adjective.', parts: ['The ', { id: 'compound', options: ['well-known', 'well known', 'well,known'], correct: 'well-known' }, ' author visited the school', { id: 'end', options: ['.', '?'], correct: '.' }], difficulty: 3 },
+  { id: 'pm-005', prompt: 'Punctuation and meaning', instruction: 'Speak to the children: ask them to stop.', parts: ['Stop', { id: 'comma', options: ['', ','], correct: ',' }, ' children.'], difficulty: 2 },
+  { id: 'pm-006', prompt: 'Punctuation and meaning', instruction: 'Tell a guard to stop the children.', parts: ['Stop', { id: 'comma', options: [',', ''], correct: '' }, ' children.'], difficulty: 2 },
+  { id: 'pm-warning-team', prompt: 'A warning to the team', instruction: 'Give the team a calm order to wait.', parts: ['Wait', { id: 'address', options: ['', ','], correct: ',' }, ' team', { id: 'end', options: ['.', '?'], correct: '.' }], difficulty: 2 },
+  { id: 'pm-rescue-log', prompt: 'Connect a rescue report', instruction: 'Join both report lines in one sentence.', parts: ['The rope was damaged', { id: 'link', options: [';', ',', '?'], correct: ';' }, ' the crew used the steps', { id: 'end', options: ['.', '?'], correct: '.' }], difficulty: 3 },
+  { id: 'pm-visitor-note', prompt: 'Add information for visitors', instruction: 'Set the extra detail apart in this notice.', parts: ['The west gate ', { id: 'open', options: ['(', '?', ';'], correct: '(' }, 'beside the fountain', { id: 'close', options: [')', ':', '!'], correct: ')' }, ' is open', { id: 'end', options: ['.', '?'], correct: '.' }], difficulty: 3 },
 ];

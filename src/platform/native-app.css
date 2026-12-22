@@ -1,0 +1,96 @@
+html[data-app-target='ios'],
+html[data-app-target='ios'] body,
+html[data-app-target='ios'] #root {
+  width: 100%;
+  min-height: 100%;
+  background: #071b37;
+  overscroll-behavior: none;
+}
+
+html[data-app-target='ios'] .iphone-game-stage-unbounded {
+  left: 0;
+  width: 100%;
+}
+
+html[data-app-target='ios'] .app-viewport {
+  padding-inline: var(--shell-safe-left) var(--shell-safe-right);
+}
+
+html[data-app-target='ios'][data-native-paused='true'] .app-viewport {
+  pointer-events: none;
+}
+
+html[data-app-target='ios'][data-native-paused='true'] .app-viewport *,
+html[data-app-target='ios'][data-native-paused='true'] .app-viewport *::before,
+html[data-app-target='ios'][data-native-paused='true'] .app-viewport *::after {
+  animation-play-state: paused !important;
+}
+
+.ios-account {
+  position: fixed;
+  inset-inline: 0;
+  top: var(--visual-viewport-offset-top, 0px);
+  height: var(--visual-viewport-height, 100dvh);
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  scroll-padding-block: 24px;
+  -webkit-overflow-scrolling: touch;
+  padding: max(24px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+  background: linear-gradient(#17162fa6, #071b37d9), url('../assets/production/royal-archive-portrait.webp') center / cover no-repeat;
+  color: #f1f9ff;
+  font-family: 'Fredoka Variable', 'Fredoka', sans-serif;
+}
+
+.ios-account-brand, .ios-account-content {
+  width: min(100%, 460px);
+  margin-inline: auto;
+}
+
+.ios-account-brand { padding-block: 8px 16px; text-align: center; }
+.ios-account-brand .ios-account-logo { display: block; width: min(48vw, 200px); margin-inline: auto; }
+.ios-account-logo img { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 6px #07152999); }
+.ios-account-content { padding: 22px; border: 1px solid var(--fantasy-gold); border-radius: 18px; background: linear-gradient(145deg, #154b60f5, #17162ff7); box-shadow: 0 8px 24px #07152977, inset 0 1px #ffffff22; }
+.ios-account[data-account-variant='learners'] .ios-account-logo { width: min(36vw, 150px); }
+.ios-account-brand a { color: #ffe46e; font-size: 36px; font-weight: 700; text-decoration: none; }
+.ios-account-brand p { color: #bad9ee; margin-top: 4px; }
+.ios-account h1 { font-size: clamp(26px, 6vw, 34px); margin-bottom: 16px; }
+.ios-account p { line-height: 1.5; margin-bottom: 16px; }
+.ios-account form, .ios-account-links, .ios-learner-list { display: grid; gap: 16px; margin-block: 20px; }
+.ios-account label { display: grid; gap: 8px; font-size: 16px; }
+.ios-account input {
+  width: 100%; min-height: 52px; padding: 12px; border: 2px solid #79c9ec;
+  border-radius: 12px; background: #071b37; color: #fff; font: inherit; font-size: 17px;
+}
+.ios-account button, .ios-account-links a {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 56px; padding: 12px 16px; border: 2px solid #79c9ec;
+  border-radius: 14px; background: #174d86; color: #fff;
+  font: inherit; font-weight: 600; text-decoration: none; text-align: center;
+}
+.ios-account form > button[type='submit'], .ios-learner-list button { background: #ffe46e; color: #102448; border-color: #ffe46e; }
+.ios-learner-list button { justify-content: space-between; gap: 12px; overflow-wrap: anywhere; }
+.ios-learner-list > button { min-height: 100px; justify-content: flex-start; text-align: left; background: linear-gradient(145deg, #256b7c, #154b60); border-color: var(--fantasy-gold); color: var(--fantasy-white); }
+.ios-learner-hero { display: block; width: 64px; height: 78px; flex: 0 0 auto; overflow: hidden; border: 1px solid var(--fantasy-gold); border-radius: 35%; background: #17162f; }
+.ios-learner-hero svg { display: block; width: 100%; height: 100%; padding: 4px; }
+.ios-learner-name { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 5px; }
+.ios-learner-name small { font-size: 12px; color: #d4e5e8; }
+.ios-learner-name strong { font: 700 25px / 1.2 'Baloo 2', sans-serif; }
+.ios-learner-name > span { font-size: 15px; color: var(--fantasy-gold-light); }
+.ios-account button:disabled { opacity: .55; }
+.ios-account :is(button, a, input):focus-visible { outline: 3px solid #ffe46e; outline-offset: 3px; }
+.ios-account [role='alert'] { color: #ffd5df; }
+.ios-account summary { min-height: 48px; padding-block: 12px; cursor: pointer; }
+.ios-account .ios-parent-confirmation { display: flex; align-items: flex-start; gap: 12px; line-height: 1.5; }
+.ios-parent-confirmation input { width: 24px; min-height: 24px; flex-shrink: 0; margin-top: 2px; }
+.ios-account-content > :last-child { margin-bottom: 24px; }
+.ios-account-return { display: inline-flex; align-items: center; min-height: 48px; color: #ffe46e; }
+.ios-account-brand .ios-account-return { font-size: 17px; }
+@media (max-width: 360px) {
+  .ios-account-content { padding: 16px; }
+}
+@media (min-width: 700px) and (orientation: landscape) {
+  .ios-account { background-image: linear-gradient(#17162fa6, #071b37d9), url('../assets/production/royal-archive-landscape.webp'); }
+}

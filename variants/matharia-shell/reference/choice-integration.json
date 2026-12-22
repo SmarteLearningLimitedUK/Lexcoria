@@ -1,0 +1,62 @@
+[
+  {
+    "file": "src/games/english/AdventurePuzzleGame.tsx",
+    "buttons": 2
+  },
+  {
+    "file": "src/games/english/EnglishPaperPuzzleGame.tsx",
+    "buttons": 1
+  },
+  {
+    "file": "src/games/english/EnglishAssessmentGame.tsx",
+    "buttons": 1
+  },
+  {
+    "file": "src/games/english/SpellingDictationGame.tsx",
+    "buttons": 1
+  },
+  {
+    "file": "src/games/english/VarietyMissionBoards.tsx",
+    "buttons": 5
+  },
+  {
+    "file": "src/games/english/VarietyMissionGame.tsx",
+    "buttons": 3
+  },
+  {
+    "file": "src/games/english/ReadingMissionGame.tsx",
+    "buttons": 1
+  },
+  {
+    "file": "src/games/english/EvidenceVerdictGame.tsx",
+    "buttons": 1
+  },
+  {
+    "file": "src/games/english/NounPhraseBuilderGame.tsx",
+    "buttons": 2
+  },
+  {
+    "file": "src/games/english/PunctuationPatrolGame.tsx",
+    "buttons": 1
+  },
+  {
+    "file": "src/games/english/StorySequencerGame.tsx",
+    "buttons": 3
+  },
+  {
+    "file": "src/games/english/ReadingCurriculumGame.tsx",
+    "buttons": 1
+  },
+  {
+    "file": "src/games/english/ClauseConstructionGame.tsx",
+    "buttons": 2
+  },
+  {
+    "file": "src/components/game-ui/SentenceConnectionBoard.tsx",
+    "buttons": 2
+  },
+  {
+    "file": "src/components/game-ui/WordClassDragBoard.tsx",
+    "buttons": 1
+  }
+]

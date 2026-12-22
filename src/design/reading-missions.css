@@ -1,0 +1,107 @@
+#root .screen-gameplay .reading-mission-layout { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 920px; min-height: 0; }
+#root .screen-gameplay .reading-mission-layout > .game-screen-top, #root .screen-gameplay .reading-mission-layout > .game-screen-bottom { flex: 0 0 auto; width: 100%; }
+#root .screen-gameplay .reading-mission-layout > .game-screen-main { flex: 1 1 auto; width: 100%; min-height: 0; }
+#root .screen-gameplay .reading-mission-layout .game-question-card { padding: 6px 10px; }
+#root .screen-gameplay .reading-mission-layout .game-question-card p { margin: 0; font-size: clamp(14px, 2.3vh, 20px); line-height: 1.15; }
+.reading-mission-main { position: relative; display: flex; flex-direction: column; gap: 7px; width: 100%; height: 100%; min-height: 0; }
+.reading-mission-main > .lexcoria-book-launch { flex: 0 0 auto; }
+.reading-mission-passage { margin: 0; font-size: clamp(17px, 2.3vh, 23px); line-height: 1.55; color: #39291d; white-space: pre-wrap; }
+.reading-mission-variants { display: flex; gap: 6px; margin-bottom: 10px; }
+.reading-mission-variants button { flex: 1; min-height: 48px; padding: 5px 8px; border: 2px solid #95622b; border-radius: 9px; background: #f5e1b8; color: #3b291b; font-weight: 700; }
+.reading-mission-variants button[aria-pressed='true'] { border-color: #824f0b; background: #ffd56d; box-shadow: inset 0 0 0 2px #fff1b8; }
+.reading-mission-experiment-note { color: #684a28; font-size: 14px; }
+.reading-mission-scene { position: relative; display: flex; flex: 1 1 auto; min-height: 34px; max-height: 190px; align-items: center; justify-content: center; gap: clamp(12px, 5vw, 55px); overflow: hidden; border-radius: 12px; background-position: center 70%; background-size: cover; color: #ffdf71; }
+.reading-mission-hero { position: absolute; left: 3%; bottom: 2%; width: clamp(35px, 16%, 95px); height: 80%; filter: drop-shadow(0 5px 3px #06152a); }
+.reading-mission-hero::after { content: ''; position: absolute; z-index: -1; left: 10%; right: 10%; bottom: 0; height: 8%; border-radius: 50%; background: #06152a88; }
+.tense-timeline-layout .reading-mission-scene[data-time='present'] .reading-mission-hero { left: 42%; }
+.tense-timeline-layout .reading-mission-scene[data-time='future'] .reading-mission-hero { left: 78%; }
+.tense-timeline-layout .tense-battle-scene { min-height: 70px; background-size: cover; }
+.tense-timeline-layout .tense-battle-scene .reading-mission-hero { display: block; left: 8%; bottom: 4%; width: min(30%, 110px); height: 66%; }
+.tense-timeline-layout .tense-battle-foe { position: absolute; right: 8%; bottom: 4%; width: min(30%, 110px); height: 66%; filter: drop-shadow(0 5px 3px #06152a); }
+.tense-battle-foe svg { width: 100%; height: 100%; }
+.tense-battle-health { position: absolute; z-index: 1; top: 5px; right: 5px; width: min(48%, 150px); padding: 3px 6px; border: 1px solid #ffda69; border-radius: 8px; background: #0c2445ed; color: #fff1bb; font-size: 12px; line-height: 1.15; text-align: center; }
+.tense-battle-health div { height: 6px; margin-top: 3px; overflow: hidden; border-radius: 5px; background: #331932; }
+.tense-battle-health i { display: block; height: 100%; background: #ff766a; transition: width .3s ease; }
+.tense-battle-impact { position: absolute; left: 57%; top: 40%; color: #fff2a1; font-size: 32px; opacity: 0; pointer-events: none; }
+.tense-timeline-layout .reading-mission-claim { font-size: clamp(14px, 1.9vh, 17px); }
+.tense-gate-scene { min-height: 110px; isolation: isolate; }
+.tense-gate-rune { touch-action: none; cursor: grab; }
+.tense-gate-rune:active { cursor: grabbing; }
+.tense-gate-hero { position: absolute; left: 6%; bottom: 8%; width: 24%; height: 58%; filter: drop-shadow(0 4px 3px #06152a); }
+.tense-gate-machine { position: absolute; right: 14%; bottom: 8%; width: 38%; height: 76%; filter: drop-shadow(0 4px 5px #031527); }
+.tense-gate-machine > svg { width: 100%; height: 100%; }
+.tense-gate-clock { position: absolute; left: 50%; top: 30%; width: clamp(24px, 5vh, 40px); aspect-ratio: 1; transform: translate(-50%, -50%); border: 2px solid #ffd970; border-radius: 50%; background: #102c59; box-shadow: 0 0 8px #ffd97099; }
+.tense-gate-clock i { position: absolute; left: calc(50% - 2px); bottom: 50%; width: 4px; height: 38%; border-radius: 5px; background: #fff3a0; transform-origin: 50% 100%; transition: transform .35s ease; }
+.tense-gate-scene[data-time='past'] .tense-gate-clock i { transform: rotate(-90deg); }
+.tense-gate-scene[data-time='present'] .tense-gate-clock i { transform: rotate(0deg); }
+.tense-gate-scene[data-time='future'] .tense-gate-clock i { transform: rotate(90deg); }
+.tense-gate-crystals { position: absolute; right: 14%; bottom: 8%; width: 38%; height: 76%; pointer-events: none; }
+.tense-gate-crystals i { position: absolute; width: 12px; height: 16px; border: 1px solid #78a9c7; background: #284a6a; clip-path: polygon(50% 0, 100% 38%, 50% 100%, 0 38%); }
+.tense-gate-crystals i:nth-child(odd) { left: 8%; }
+.tense-gate-crystals i:nth-child(even) { right: 8%; }
+.tense-gate-crystals i:nth-child(-n+2) { top: 12%; }
+.tense-gate-crystals i:nth-child(n+3):nth-child(-n+4) { top: 38%; }
+.tense-gate-crystals i:nth-child(n+5) { top: 64%; }
+.tense-gate-crystals i[data-installed='true'] { background: #ffe464; border-color: #fff9be; filter: drop-shadow(0 0 5px #ffdb51); }
+.tense-gate-preview { position: absolute; left: 4%; right: 4%; bottom: 3px; padding: 3px; color: #fff2bd; background: #091d3fd9; border-radius: 6px; text-align: center; font-size: clamp(11px, 1.7vh, 15px); line-height: 1.1; }
+.tense-gate-scene[data-outcome='success'] .tense-gate-machine { filter: drop-shadow(0 0 10px #ffdd66) brightness(1.2); }
+#root .screen-gameplay .tense-timeline-layout .evidence-verdict-options .sats-answer-btn { font-size: clamp(14px, 2vh, 17px); }
+.reading-mission-scene > svg { width: clamp(28px, 8vh, 70px); height: clamp(28px, 8vh, 70px); padding: 5px; border: 2px solid #f9d464; border-radius: 50%; background: #123266; box-shadow: 0 4px #071a3b, 0 0 15px #ffe27888; }
+.reading-mission-scene span { width: clamp(50px, 20vw, 240px); height: 8px; border-radius: 10px; background: repeating-linear-gradient(90deg, #f4bf46 0 9px, #456888 9px 16px); box-shadow: 0 2px #071a3b; }
+.reading-mission-scene[data-outcome='success'] span { background: #ffe979; box-shadow: 0 0 18px #ffda55; }
+.reading-mission-board, .reading-mission-result { flex: 0 1 auto; min-height: 0; padding: clamp(7px, 1.2vh, 12px); border: 2px solid #f6c54e; border-radius: 14px; color: white; background: linear-gradient(145deg, #163b6d, #0a2045); box-shadow: 0 5px 0 #071a36, inset 0 1px #ffffff50; }
+.reading-mission-heading { display: flex; align-items: center; gap: 6px; color: #ffe47a; font-size: clamp(12px, 1.8vh, 16px); font-weight: 800; text-transform: uppercase; }
+.reading-mission-heading svg { width: 18px; height: 18px; flex: none; }
+.reading-mission-heading small { margin-left: auto; white-space: nowrap; }
+.reading-mission-claim { margin: 4px 0; color: #ccecff; font-size: clamp(12px, 1.7vh, 16px); line-height: 1.15; }
+.reading-mission-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+#root .screen-gameplay .reading-mission-options .sats-answer-btn { min-width: 0; min-height: 64px; padding: 6px; font-size: clamp(13px, 1.8vh, 18px); line-height: 1.15; white-space: normal; overflow-wrap: anywhere; }
+.reading-mission-result { font-size: clamp(12px, 1.8vh, 17px); line-height: 1.2; }
+.reading-mission-result strong { display: block; color: #ffe47a; }
+.reading-mission-result p { margin: 4px 0 0; }
+.evidence-verdict-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
+#root .screen-gameplay .evidence-verdict-options .sats-answer-btn { min-width: 0; min-height: 56px; padding: 4px; font-size: clamp(14px, 1.8vh, 16px); line-height: 1.1; white-space: normal; overflow-wrap: anywhere; }
+@media (orientation: portrait) and (max-width: 380px) {
+  .evidence-verdict-board .evidence-verdict-options[data-destinations='3'] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); }
+  #root .screen-gameplay .evidence-verdict-layout .evidence-verdict-options > .sats-answer-btn { padding-inline: 7px !important; text-align: center; overflow-wrap: normal; }
+}
+@media (max-height: 500px) {
+  .reading-mission-main { display: grid; grid-template-columns: minmax(130px, .7fr) minmax(0, 1.5fr); grid-template-rows: minmax(48px, auto) minmax(0, 1fr); align-items: stretch; }
+  .reading-mission-main > .lexcoria-book-launch { grid-column: 1; grid-row: 1; }
+  .reading-mission-scene { grid-column: 1; grid-row: 2; }
+  .reading-mission-board, .reading-mission-result { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+  .reading-mission-scene > svg { width: 30px; height: 30px; }
+  .reading-mission-scene span { width: 35px; }
+  .reading-mission-hero { display: none; }
+  .tense-timeline-layout .reading-mission-main { grid-template-rows: minmax(0, 1fr); }
+  .tense-timeline-layout .tense-battle-scene { grid-row: 1; max-height: none; background-image: none !important; background-color: #0b2949b8; }
+  .tense-timeline-layout .tense-battle-scene .reading-mission-hero { display: block; width: 37%; height: 55%; left: 3%; }
+  .tense-timeline-layout .tense-battle-foe { width: 37%; height: 55%; right: 3%; }
+  .tense-timeline-layout .tense-battle-health { width: calc(100% - 10px); max-width: 150px; font-size: 11px; }
+  .tense-timeline-layout .tense-gate-scene { grid-column: 1; grid-row: 1; min-height: 0; max-height: none; background-image: none !important; background-color: #0b2949b8; }
+  .tense-gate-hero { left: 2%; width: 30%; height: 48%; }
+  .tense-gate-machine { right: 8%; width: 55%; height: 60%; }
+  .tense-gate-crystals { right: 8%; width: 55%; height: 60%; }
+  .tense-gate-preview { font-size: 11px; }
+  .tense-timeline-layout .reading-mission-board { grid-row: 1; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #root .screen-gameplay .campaign-reading-main > .lexcoria-book-launch .lexcoria-book-open { min-height: 48px; padding: 6px 9px; gap: 6px; }
+  .campaign-reading-main > .lexcoria-book-launch .lexcoria-book-open-icon { width: 26px; height: 26px; }
+  .campaign-reading-main > .lexcoria-book-launch .lexcoria-book-open-icon svg { width: 18px; height: 18px; }
+  .campaign-reading-main > .lexcoria-book-launch :is(.lexcoria-book-open-arrow, .lexcoria-book-open-copy small) { display: none; }
+  .evidence-verdict-layout .reading-mission-main { grid-template-columns: minmax(108px, .55fr) minmax(0, 1.65fr); }
+  #root .screen-gameplay .evidence-verdict-layout .lexcoria-book-open { width: 100%; justify-content: center; text-align: center; }
+  .evidence-verdict-layout .lexcoria-book-open-icon { display: none; }
+  .evidence-verdict-board .evidence-verdict-options { grid-template-columns: minmax(0, 1fr) minmax(0, 1.17fr) minmax(0, .91fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tense-timeline-layout .reading-mission-hero { transition: left .5s ease-out; }
+  .reading-mission-scene[data-outcome='success'] > svg { animation: reading-mission-glow .6s ease-out; }
+  @keyframes reading-mission-glow { 50% { transform: scale(1.12); filter: brightness(1.4); } }
+  .tense-battle-scene[data-outcome='success'] .tense-battle-foe { animation: tense-guardian-hit .45s ease-out; }
+  .tense-battle-scene[data-outcome='success'] .tense-battle-impact { animation: tense-impact .55s ease-out; }
+  @keyframes tense-guardian-hit { 35% { transform: translateX(8px) rotate(5deg); filter: brightness(1.7); } }
+  @keyframes tense-impact { 30% { opacity: 1; transform: scale(1.4); } 100% { opacity: 0; transform: scale(.7); } }
+}
+@media (prefers-reduced-motion: reduce) { .tense-gate-clock i { transition: none; } }

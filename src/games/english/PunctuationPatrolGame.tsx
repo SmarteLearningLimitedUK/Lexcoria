@@ -1,12 +1,17 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import Folio from '../../folio/Folio';
+import ChoiceArtwork from '../../../variants/matharia-shell/src/ChoiceArtwork';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { clearGameplayTimeout, setGameplayTimeout } from '../../platform/gameplayTimeout';
 import GameScreenLayout from '../../components/game-ui/GameScreenLayout';
-import { GameQuestionCard, FeedbackStrip } from '../../components/game-ui/GameUiKit';
+import { GameQuestionCard } from '../../components/game-ui/GameUiKit';
 import { PrimaryActionButton, SecondaryActionButton } from '../../layout/ScreenPrimitives';
 import { emitMiniGameSessionEvent } from '../../app/gameplaySessionContract';
 import type { GameplaySessionEventHandlers, GameplaySessionState } from '../../app/gameplaySessionContract';
 import { shuffle } from '../../utils/questionShuffle';
-import { PUNCTUATION_PANIC_QUESTIONS, PunctuationSlot } from '../../systems/content/english/satsSpec';
-import punctuationPhantom from '../../assets/english/punctuation-phantom.png';
+import type { PunctuationSlot } from '../../systems/content/english/satsSpec';
+import { getPunctuationPanicQuestions, resolvePunctuationPanicLevel } from '../../systems/content/english/punctuationPanic';
+import punctuationPhantom from '../../../variants/matharia-shell/assets/png/characters/enemy_zombie@2x.png';
+import { useMissionDrag } from '../../components/game-ui/useMissionDrag';
 
 type PunctuationPatrolGameProps = {
   levelId: number;
@@ -22,6 +27,7 @@ type PunctuationPatrolGameProps = {
 };
 
 const MAX_LIVES = 3;
+const COMBO_BONUS_AFTER = 2;
 
 const starsForAccuracy = (correct: number, total: number, lives: number) => {
   const accuracy = total > 0 ? correct / total : 0;
@@ -33,15 +39,22 @@ const starsForAccuracy = (correct: number, total: number, lives: number) => {
 const isSlot = (part: string | PunctuationSlot): part is PunctuationSlot => typeof part !== 'string';
 
 const PunctuationPatrolGame: React.FC<PunctuationPatrolGameProps> = ({
-  levelId: _levelId,
+  levelId,
   onVictory,
   onGameOver,
   onBack,
   sessionState,
   sessionEvents,
 }) => {
-  const sessionQuestions = useMemo(() => shuffle(PUNCTUATION_PANIC_QUESTIONS), []);
-  const maxEnemyHealth = Math.max(1, sessionQuestions.reduce((total, question) => total + question.difficulty, 0));
+  const level = resolvePunctuationPanicLevel(levelId);
+  const sessionQuestions = useMemo(() => shuffle(getPunctuationPanicQuestions(level))
+    .sort((left, right) => left.difficulty - right.difficulty)
+    .map(question => ({
+      ...question,
+      parts: question.parts.map(part => isSlot(part) ? { ...part, options: shuffle(part.options) } : part),
+    })), [level]);
+  const fullRunDamage = sessionQuestions.reduce((total, question) => total + question.difficulty, 0);
+  const maxEnemyHealth = fullRunDamage + Math.max(0, sessionQuestions.length - COMBO_BONUS_AFTER);
 
   const [status, setStatus] = useState<'playing' | 'resolved' | 'complete' | 'gameover'>('playing');
   const [questionIndex, setQuestionIndex] = useState(0);
@@ -53,26 +66,28 @@ const PunctuationPatrolGame: React.FC<PunctuationPatrolGameProps> = ({
   const [enemyHealth, setEnemyHealth] = useState(maxEnemyHealth);
   const [combo, setCombo] = useState(0);
   const [impact, setImpact] = useState<'hit' | 'miss' | null>(null);
-  const [impactDamage, setImpactDamage] = useState(0);
   const [showEnemyTip, setShowEnemyTip] = useState(false);
+  const [activeSlot, setActiveSlot] = useState(0);
+  const [slotValues, setSlotValues] = useState<Record<string, string>>({});
+  const manuscriptRef = useRef<HTMLDivElement>(null);
+  const advanceRef = useRef<number | null>(null);
+  useEffect(() => () => clearGameplayTimeout(advanceRef.current), []);
 
   const activeQuestion = sessionQuestions[Math.min(questionIndex, Math.max(0, sessionQuestions.length - 1))];
   const lives = sessionState?.lives ?? localLives;
 
-  const initialSlotState = useMemo(() => {
-    const state: Record<string, string> = {};
-    (activeQuestion?.parts ?? []).forEach((part) => {
-      if (!isSlot(part)) return;
-      state[part.id] = part.options[0] ?? '';
-    });
-    return state;
-  }, [activeQuestion?.parts]);
-
-  const [slotValues, setSlotValues] = useState<Record<string, string>>({});
-
-  useEffect(() => {
-    setSlotValues(initialSlotState);
-  }, [initialSlotState]);
+  const slots = activeQuestion.parts.filter(isSlot);
+  const options = slots[activeSlot]?.options ?? [];
+  const applyMark = (index: number, value: string) => {
+    const slot = slots[index];
+    if (!slot?.options.includes(value)) return;
+    setSlotValues(values => ({ ...values, [slot.id]: value }));
+    const next = slots.findIndex((other, position) => position !== index && slotValues[other.id] === undefined);
+    setActiveSlot(next < 0 ? index : next);
+  };
+  const { bind, overlay } = useMissionDrag(manuscriptRef, locked || status !== 'playing', (choice, target) => {
+    if (options[choice] !== undefined) applyMark(target, options[choice]);
+  });
 
   useEffect(() => {
     if (sessionState) {
@@ -100,6 +115,8 @@ const PunctuationPatrolGame: React.FC<PunctuationPatrolGameProps> = ({
   }, [activeQuestion?.id, lives, onGameOver, questionIndex, score, sessionEvents, sessionState]);
 
   const resetForNext = useCallback(() => {
+    setSlotValues({});
+    setActiveSlot(0);
     setLocked(false);
     setFeedback('');
     setImpact(null);
@@ -107,7 +124,7 @@ const PunctuationPatrolGame: React.FC<PunctuationPatrolGameProps> = ({
   }, []);
 
   const queueAdvance = useCallback((nextQuestionIndex: number, nextCorrect: number, nextScore: number, nextLives: number) => {
-    window.setTimeout(() => {
+    advanceRef.current = setGameplayTimeout(() => {
       if (nextLives <= 0) return;
 
       if (nextQuestionIndex >= sessionQuestions.length) {
@@ -134,26 +151,25 @@ const PunctuationPatrolGame: React.FC<PunctuationPatrolGameProps> = ({
     ));
   }, [activeQuestion?.parts, slotValues]);
 
-  const canSubmit = status === 'playing' && !locked;
+  const canSubmit = status === 'playing' && !locked && slots.every(slot => slotValues[slot.id] !== undefined);
 
   const handleSubmit = useCallback(() => {
     if (!activeQuestion || !canSubmit) return;
     setLocked(true);
 
     const isCorrect = slotsCorrect;
-    const damage = activeQuestion.difficulty + (combo >= 2 ? 1 : 0);
+    const damage = activeQuestion.difficulty + (combo >= COMBO_BONUS_AFTER ? 1 : 0);
     const nextScore = score + (isCorrect ? 160 + activeQuestion.difficulty * 20 + Math.min(combo, 4) * 20 : 0);
     setScore(nextScore);
 
     const nextCorrect = correctCount + (isCorrect ? 1 : 0);
-    const nextLives = sessionState ? lives : Math.max(0, lives - (isCorrect ? 0 : 1));
+    const nextLives = Math.max(0, lives - (isCorrect ? 0 : 1));
     const nextQuestionIndex = questionIndex + 1;
 
     if (isCorrect) {
       setCorrectCount((prev) => prev + 1);
       setEnemyHealth((prev) => Math.max(0, prev - damage));
       setCombo((previous) => previous + 1);
-      setImpactDamage(damage);
       setImpact('hit');
       setFeedback(`Punctuation fixed. ${damage} damage!`);
       emitMiniGameSessionEvent(sessionEvents, 'correct_answer', {
@@ -183,37 +199,27 @@ const PunctuationPatrolGame: React.FC<PunctuationPatrolGameProps> = ({
     queueAdvance(nextQuestionIndex, nextCorrect, nextScore, nextLives);
   }, [activeQuestion, canSubmit, combo, correctCount, lives, questionIndex, queueAdvance, score, sessionEvents, sessionState, slotsCorrect]);
 
-  const headerSubtitle = useMemo(() => (
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <span className="font-black text-white/90">
-        Question {Math.min(questionIndex + 1, sessionQuestions.length)}/{sessionQuestions.length}
-      </span>
-      <span className="font-black text-white/80">
-        Lives: {lives}
-      </span>
-    </div>
-  ), [lives, questionIndex, sessionQuestions.length]);
 
   const isResolved = status === 'resolved' || status === 'complete' || status === 'gameover';
   const enemyHealthPct = useMemo(() => (
     maxEnemyHealth > 0 ? Math.max(0, Math.min(1, enemyHealth / maxEnemyHealth)) : 0
   ), [enemyHealth, maxEnemyHealth]);
+  const restoredMarks = (activeQuestion?.parts ?? []).filter(isSlot).map(part => part.correct);
+  const spellMark = restoredMarks.includes('?') ? '?' : restoredMarks.includes('!') ? '!' : restoredMarks.some(mark => ['“', '”', '"'].includes(mark)) ? '”' : restoredMarks.includes('.') ? '•' : '✦';
 
   return (
-    <GameScreenLayout
+    <GameScreenLayout className="manuscript-game-layout punctuation-adventure-layout" showEncounter={false}
+      top={(
+        <GameQuestionCard title="The Stolen Punctuation" subtitle={`Level ${level} · Page ${questionIndex + 1}/${sessionQuestions.length}`}>
+          <p className="manuscript-mission" role={feedback ? 'status' : undefined}>{feedback || activeQuestion?.instruction || 'Restore the sentence.'}</p>
+        </GameQuestionCard>
+      )}
       main={(
         <div className="english-punctuation-playfield flex h-full min-h-0 flex-col gap-3 overflow-hidden pb-1 md:gap-4" data-question-id={activeQuestion?.id}>
-          <GameQuestionCard title="Punctuation Panic" subtitle={headerSubtitle}>
-            <div className="space-y-2">
-              <div className="text-[10px] font-black uppercase tracking-[0.22em] text-cyan-100/75">
-                {activeQuestion?.prompt}
-              </div>
-              <div className="text-base font-semibold text-white md:text-lg">
-                Insert the missing punctuation and capital letters.
-              </div>
-            </div>
-          </GameQuestionCard>
-
+          <div className="punctuation-story-duel" data-impact={impact} data-ready={canSubmit} data-defeated={enemyHealth===0}>
+          <Folio action={canSubmit && {label:'Launch spell from wand',move:'fire',perform:handleSubmit}} progress={1 - enemyHealthPct} load={Object.keys(slotValues).length / slots.length}
+            outcome={impact === 'hit' ? true : impact === 'miss' ? false : null} />
+          {impact === 'hit' ? <span key={questionIndex} className="punctuation-spell-projectile" aria-hidden="true">{spellMark}</span> : null}
           <div className={`english-phantom-encounter ${impact ? `english-phantom-encounter--${impact}` : ''}`}>
             <button
               type="button"
@@ -221,6 +227,7 @@ const PunctuationPatrolGame: React.FC<PunctuationPatrolGameProps> = ({
               className="english-phantom-portrait"
               onClick={() => setShowEnemyTip((previous) => !previous)}
               aria-label="Inspect Punctuation Phantom"
+              aria-description="From the third correct spell in a row, each hit deals one extra damage point."
               aria-expanded={showEnemyTip}
             >
               <img src={punctuationPhantom} alt="" draggable={false} />
@@ -242,22 +249,24 @@ const PunctuationPatrolGame: React.FC<PunctuationPatrolGameProps> = ({
               </div>
               <div className="english-phantom-caption" aria-live="polite">
                 {showEnemyTip
-                  ? 'Harder fixes hit harder. Three in a row adds 1 damage.'
+                  ? '3 in a row = +1'
                   : impact === 'hit'
-                    ? `−${impactDamage} HP · ${combo} hit chain`
+                    ? `${combo} hit chain`
                     : impact === 'miss'
-                      ? 'Attack blocked · chain reset'
-                      : 'Tap the phantom for battle rules'}
+                      ? 'Chain reset'
+                      : null}
               </div>
             </div>
           </div>
+          </div>
 
-          <div className="english-punctuation-sentence rounded-[1.4rem] border border-white/15 bg-white/8 p-4 shadow-[0_18px_34px_rgba(2,6,23,0.35)]">
-            <div className="english-punctuation-instruction">Repair the sentence</div>
-            <div className="english-punctuation-line text-sm font-semibold leading-relaxed text-white/95 md:text-base">
-              {(activeQuestion?.parts ?? []).map((part) => {
-                if (!isSlot(part)) return <span key={part}>{part}</span>;
-                const value = slotValues[part.id] ?? part.options[0] ?? '';
+          <div ref={manuscriptRef} className="english-punctuation-sentence manuscript-book punctuation-spell-workbench" data-workbench>
+            <div className="english-punctuation-instruction">{isResolved ? 'Spell cast' : `Fit a tile · Gap ${activeSlot + 1} of ${slots.length}`}</div>
+            <div className="english-punctuation-line">
+              {activeQuestion.parts.map((part, index) => {
+                if (!isSlot(part)) return <span key={index}>{part}</span>;
+                const slotIndex = slots.indexOf(part);
+                const value = slotValues[part.id];
                 const isCorrect = value === part.correct;
                 const showCorrect = isResolved && isCorrect;
                 const showIncorrect = isResolved && !isCorrect;
@@ -266,36 +275,36 @@ const PunctuationPatrolGame: React.FC<PunctuationPatrolGameProps> = ({
                   <button
                     key={part.id}
                     type="button"
+                    data-punctuation-value={value}
+                    data-placement-target={slotIndex}
+                    aria-pressed={!isResolved && slotIndex === activeSlot}
+                    aria-label={`Gap ${slotIndex + 1}: ${value === undefined ? 'empty' : value || 'no mark'}`}
                     disabled={locked || status !== 'playing'}
-                    onClick={() => {
-                      if (locked || status !== 'playing') return;
-                      setSlotValues((prev) => {
-                        const current = prev[part.id] ?? part.options[0] ?? '';
-                        const idx = Math.max(0, part.options.indexOf(current));
-                        const next = part.options[(idx + 1) % part.options.length] ?? current;
-                        return { ...prev, [part.id]: next };
-                      });
-                    }}
+                    onClick={() => setActiveSlot(slotIndex)}
                     className={[
                       'sats-answer-btn mx-0.5 inline-flex !min-h-[48px] !w-auto items-center justify-center !rounded-xl !px-3 !py-2 !text-base !font-black !text-center',
                       isResolved
                         ? (showCorrect ? 'sats-answer-btn--correct' : (showIncorrect ? 'sats-answer-btn--incorrect' : ''))
-                        : 'sats-answer-btn--selected',
+                        : slotIndex === activeSlot ? 'sats-answer-btn--selected' : '',
                       'disabled:cursor-not-allowed disabled:opacity-70',
                     ].join(' ')}
-                  >
-                    {value}
+                  ><ChoiceArtwork/>
+                    {value === undefined ? '…' : value || '∅'}
                   </button>
                 );
               })}
             </div>
+            {!isResolved && <div className="punctuation-cast-tray" role="group" aria-label={`Choices for gap ${activeSlot + 1}`}>
+              {options.map((value, choice) => (
+                <button key={value} type="button" className="sats-answer-btn"
+                  aria-label={value || 'No mark'} {...bind(choice, value || 'No mark', () => applyMark(activeSlot, value))}>
+                  <ChoiceArtwork />{value || 'No mark'}
+                </button>
+              ))}
+            </div>}
+            {overlay}
           </div>
 
-          {feedback ? (
-            <FeedbackStrip tone={status === 'resolved' && slotsCorrect ? 'success' : 'neutral'}>
-              {feedback}
-            </FeedbackStrip>
-          ) : null}
         </div>
       )}
       bottom={(
@@ -305,7 +314,7 @@ const PunctuationPatrolGame: React.FC<PunctuationPatrolGameProps> = ({
             disabled={!canSubmit}
             className="h-14 w-full rounded-2xl text-base md:h-16 md:flex-1 md:text-lg"
           >
-            {status === 'playing' ? 'Submit' : '...'}
+            {status === 'playing' ? 'Cast spell' : '...'}
           </PrimaryActionButton>
           <SecondaryActionButton
             onClick={onBack}

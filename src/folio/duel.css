@@ -1,0 +1,140 @@
+/* The two wings share one camera. Use the centre for composing the
+   spell and keep the attack lane clear of both the dock and the sentence. */
+html[data-presentation="matharia"] #root .app-viewport.screen-gameplay.sat-theme-bluegold[data-measured-scene][data-active-game="punctuation_panic"] {
+  .punctuation-story-duel {
+    .english-phantom-portrait img {object-fit:contain;object-position:center bottom;}
+    .english-phantom-encounter {pointer-events:none;}
+    .english-phantom-portrait {cursor:help;pointer-events:auto;}
+    .english-phantom-heading {font-weight:500;}
+    .english-phantom-caption:empty {margin:0;min-height:0;display:none;}
+    .folio-lever {--x:20%;--y:55%;}
+  }
+  .english-punctuation-sentence.punctuation-spell-workbench {
+    background:linear-gradient(133deg,#053e4cf7,#03243ef7);
+    border:1px solid #eac374; border-radius:15px; box-shadow:0 3px 7px #01122280;
+    .english-punctuation-line {justify-content:center;text-align:center;}
+    .punctuation-cast-tray {gap:8px;}
+    .punctuation-cast-tray button {padding-inline:10px !important; font-size:17px !important;}
+    .punctuation-cast-tray button:is([aria-label="!"],[aria-label="?"],[aria-label="."],[aria-label=","],[aria-label=";"],[aria-label=":"]) {
+      font-size:24px !important; min-width:clamp(46px,7.5vw,70px);
+    }
+  }
+  @media (orientation:landscape) and (max-height:520px) {
+    .game-question-card .manuscript-mission {font-size:clamp(14px,4dvh,18px) !important;line-height:1.16 !important;}
+    .game-question-card .question-subtitle {font-size:clamp(12px,3.45dvh,15px) !important;}
+    .game-screen-layout.punctuation-adventure-layout {--duel:clamp(124px,27%,225px);}
+  }
+  @media (orientation:landscape) and (min-height:360px) and (min-width:700px) {
+    .game-screen-layout.punctuation-adventure-layout {
+      display:grid !important;
+      grid-template: auto minmax(0,1fr) minmax(44px,auto) / minmax(0,1fr) !important;
+      gap:clamp(5px,1.5dvh,12px) !important;
+      > .game-screen-top {grid-area:1/1!important;align-items:center;}
+      > .game-screen-main {grid-area:2/1!important;}
+      > .game-screen-bottom {
+        grid-area:3/1!important; width:clamp(205px,38%,330px); max-width:100%; justify-self:center;
+      }
+      .english-punctuation-playfield {
+        position:relative;display:grid!important; grid-template:minmax(0,1fr)/minmax(0,1fr);
+        height:100%; align-items:center; padding:0!important; margin:0; overflow:visible;
+      }
+      .english-punctuation-sentence {
+        grid-area:1/1!important; position:relative; justify-self:center; align-self:center;
+        width:55%; max-width:760px; height:auto; max-height:100%; margin:0; z-index:2;
+        display:flex; flex-direction:column; align-items:center;justify-content:safe center;
+        padding:clamp(6px,1.85dvh,16px) clamp(9px,1.5vw,24px);
+        gap:clamp(5px,1.6dvh,15px);
+      }
+      .punctuation-story-duel {
+        --arena-wings:1;
+        position:relative;inset:0;display:block; width:100%; height:100%; max-height:none;
+        grid-area:1/1;pointer-events:none;z-index:1;
+        .folio {inset:0; grid-area:auto; width:100%; height:100%;}
+        .folio::before {
+          content:'';position:absolute;left:10.8%;bottom:0;transform:translateX(-50%);
+          width:21%; height:min(9%,21px);
+          background:url('../../variants/matharia-shell/assets/png/props/prop_hero_plinth@2x.png') center/100% 100% no-repeat;
+        }
+        .folio-poster > .folio-guide {position:absolute;left:1%;bottom:5%;width:20%;height:85%;}
+        .folio-poster > .folio-relief {position:absolute;right:0;bottom:-2%;width:21%;height:34%;}
+        .folio:not([data-realm-ready=true]) .folio-lever {--x:10.8%; --y:55%;}
+        .english-phantom-encounter {
+          position:absolute;display:grid;inset:0 0 0 auto; width:21%; height:100%; max-height:none;
+          grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
+          align-items:stretch; padding:0; margin:0; gap:4px; pointer-events:none;
+        }
+        .english-phantom-details {
+          position:static; grid-area:1/1; width:100%; max-width:100%;margin:0; transform:none;
+          padding:5px 8px; text-align:center; background:#06263bee;border:1px solid #e1b258;
+        }
+        .english-phantom-heading {justify-content:center;gap:3px;font-size:clamp(12px,3.3dvh,16px);line-height:1.1;}
+        .english-phantom-heading span:first-child {display:none;}
+        .english-phantom-health {height:5px; margin-top:3px;}
+        .english-phantom-caption {font-size:12px;line-height:1.15;}
+        .english-phantom-portrait {
+          display:block; position:relative; grid-area:2/1; inset:auto; margin:0;
+          width:100%; height:100%; min-height:44px; max-height:none;
+          padding:0 0 min(9dvh,5vw); pointer-events:auto;
+        }
+        .english-phantom-portrait img {
+          position:absolute; inset:0 0 auto; width:100%; height:calc(100% - min(4dvh,3vw));
+          max-width:100%;max-height:none; margin:0; transform-origin:center bottom;
+        }
+      }
+    }
+  }
+  /* Keep all 44pt gaps above the spell tray, even for two lines of
+     reported speech. Options and the trigger share the lower shelf. */
+  @media (orientation:landscape) and (min-width:700px) and (min-height:360px) and (max-height:490px) {
+    .game-screen-layout.punctuation-adventure-layout {
+      --shelf:clamp(46px,12dvh,54px);
+      --trigger:clamp(150px,27%,240px);
+      grid-template-rows:auto minmax(0,1fr) var(--shelf) !important;
+      >.game-screen-main {grid-area:2/1/4/2!important;}
+      >.game-screen-bottom {grid-area:3/1!important;justify-self:end;width:var(--trigger); z-index:4;}
+      .english-punctuation-playfield {
+        grid-template-rows:minmax(0,1fr) var(--shelf);
+        gap:clamp(5px,1.5dvh,12px)!important;
+        .english-punctuation-sentence {
+          position:static; transform:none; filter:none;
+          width:56%;padding:7px 8px;min-height:0;overflow:visible;
+        }
+        .english-punctuation-instruction {display:none;}
+        .english-punctuation-line {
+          gap:3px;line-height:1.12;
+          font-size:clamp(15px,4.27dvh,18px)!important;
+        }
+        .english-punctuation-line button {height:44px!important;min-height:44px!important;}
+        .punctuation-cast-tray {
+          position:absolute; inset:auto calc(var(--trigger) + 9px) 0 0;
+          z-index:3; display:flex; flex-wrap:nowrap; gap:clamp(5px,1vw,10px);
+          width:auto; min-height:0; height:var(--shelf); margin:0; padding:0; align-items:center;
+          justify-content:center;
+        }
+        .punctuation-cast-tray button.sats-answer-btn {
+          flex:1 1 auto;min-width:44px;width:auto!important;max-width:150px;
+          height:100%!important;min-height:44px!important;margin:0;
+          padding:5px 11px!important;
+        }
+      }
+    }
+  }
+  @media (orientation:landscape) and (min-height:540px) {
+    .punctuation-story-duel .english-phantom-heading span:first-child {display:inline;}
+    .english-punctuation-sentence.punctuation-spell-workbench {min-height:175px;}
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes counterSpell {
+    0%,100% {translate:0 0;}
+    34% {translate:-12% 0;}
+  }
+  @keyframes pushBack {
+    0%,100% {translate:0 0;rotate:0deg;}
+    37% {translate:9% 0; rotate:9deg;filter:drop-shadow(0 0 7px #ffb659);}
+  }
+  @keyframes vanish {to {translate:0 -32%; scale:.12;opacity:0;rotate:35deg;}}
+  #root .punctuation-story-duel[data-impact=miss] .english-phantom-portrait img {animation:counterSpell .54s ease-out;}
+  #root .punctuation-story-duel[data-impact=hit] .english-phantom-portrait img {animation:pushBack .67s ease-out;}
+  #root .punctuation-story-duel[data-defeated=true] .english-phantom-portrait img {animation:vanish .74s .15s both ease-in;}
+}

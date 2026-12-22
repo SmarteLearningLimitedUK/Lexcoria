@@ -1,5 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import ShellOverlay from '../game-ui/ShellOverlay';
+import { useDialogFocus } from '../game-ui/useDialogFocus';
 import AssetIcon from '../AssetIcon';
 import { DailyQuest } from '../../types';
 import {
@@ -19,11 +21,13 @@ interface DailyQuestsModalProps {
 }
 
 const DailyQuestsModal: React.FC<DailyQuestsModalProps> = ({ isOpen, onClose, quests, onClaimQuest }) => {
+  const dialogRef = useDialogFocus(isOpen, onClose);
   return (
-    <AnimatePresence>
+    <ShellOverlay><AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-3 backdrop-blur-md md:p-4">
+        <div className="shell-overlay-scrim">
           <motion.div
+            ref={dialogRef} role="dialog" aria-modal="true" aria-label="Daily quests" tabIndex={-1}
             initial={{ scale: 0.8, opacity: 0, y: 50 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.8, opacity: 0, y: 50 }}
@@ -108,7 +112,7 @@ const DailyQuestsModal: React.FC<DailyQuestsModalProps> = ({ isOpen, onClose, qu
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence></ShellOverlay>
   );
 };
 

@@ -1,46 +1,58 @@
-import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import WellbeingShell from '../WellbeingShell';
 import { WellbeingActivityComponentProps } from '../types';
+import { useActivityTimers } from '../useActivityTimers';
+
+import Folio from '../../folio/Folio';
+import { stillFor } from '../../folio/direction';
+import { useGroveDrag } from './useGroveDrag';
 
 const initialLeaves = [
-  { id: 1, x: 22, y: 18 },
-  { id: 2, x: 48, y: 28 },
-  { id: 3, x: 66, y: 16 },
+  { id: 1, x: 18, y: 24, art: 'haven-amber' },
+  { id: 2, x: 50, y: 32, art: 'haven-lime' },
+  { id: 3, x: 82, y: 22, art: 'haven-bay' },
 ];
 
-const LeafDrift: React.FC<WellbeingActivityComponentProps> = ({ onComplete, onExit }) => {
-  const [leaves, setLeaves] = useState(initialLeaves);
-  const [guided, setGuided] = useState(0);
+const LeafDrift: React.FC<WellbeingActivityComponentProps> = ({ title, onComplete, onExit }) => {
+  const [guided, setGuided] = useState<number[]>([]);
+  const quiet = useReducedMotion();
+  const schedule = useActivityTimers();
+  const finished = useRef(false);
+  useEffect(() => {
+    if (guided.length < initialLeaves.length || finished.current) return;
+    finished.current = true;
+    schedule(onComplete, 850);
+  }, [guided.length, onComplete, schedule]);
 
-  const guideLeaf = (id: number) => {
-    if (!leaves.some((leaf) => leaf.id === id)) return;
-    setLeaves((current) => current.filter((leaf) => leaf.id !== id));
-    setGuided((value) => {
-      const next = value + 1;
-      if (next >= initialLeaves.length) window.setTimeout(() => onComplete(), 450);
-      return next;
-    });
+  const origins = useRef(new Map<number, { x:number; y:number }>());
+  const guide = (id: number, origin?: { x:number; y:number }) => {
+    if (origin) origins.current.set(id,origin);
+    setGuided(current => current.includes(id) ? current : [...current,id]);
   };
+  const { surface, moving, piece } = useGroveDrag(({id,x,y}) => {
+    if (y >= 53 && x >= 24 && x <= 76) guide(id,{x,y});
+  });
 
   return (
-    <WellbeingShell title="Leaf Drift" subtitle="Guide the leaves into the glow" type="Grounding" progress={(guided / initialLeaves.length) * 100} onExit={onExit}>
-      <div className="relative flex flex-1 items-center justify-center overflow-hidden p-5">
-        <div className="absolute bottom-8 left-1/2 h-28 w-28 -translate-x-1/2 rounded-full bg-emerald-300/18 blur-xl" />
-        <div className="absolute bottom-8 left-1/2 h-28 w-28 -translate-x-1/2 rounded-full border border-emerald-200/35" />
-        {leaves.map((leaf, index) => (
-          <motion.button
-            key={leaf.id}
-            type="button"
-            onPointerDown={() => guideLeaf(leaf.id)}
-            initial={{ left: `${leaf.x}%`, top: `${leaf.y}%` }}
-            animate={{ y: [0, 14, 28], x: [0, (index % 2 === 0 ? 8 : -8), 0], rotate: [-8, 10, -8] }}
-            transition={{ duration: 4 + index * 0.3, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute flex h-14 w-10 items-center justify-center rounded-[65%_35%_65%_35%/60%_40%_60%_40%] bg-[linear-gradient(180deg,#bbf7d0_0%,#34d399_100%)] text-emerald-950 shadow-[0_8px_18px_rgba(16,185,129,0.18)]"
-          >
-            <span className="h-6 w-[2px] rounded-full bg-emerald-900/45" />
-          </motion.button>
-        ))}
+    <WellbeingShell title={title} subtitle="Tap a leaf or slide it into the glow." type="Grounding" progress={guided.length * 100 / initialLeaves.length} onExit={onExit}>
+      <div className="grove-leaves" ref={surface}>
+        <div className="grove-glow"><Folio scene="lantern" load={guided.length / 3} choice={guided.length} /></div>
+        {initialLeaves.map(leaf => {
+          const from = origins.current.get(leaf.id) ?? leaf;
+          const home = guided.includes(leaf.id);
+          const binding = piece(leaf,()=>guide(leaf.id));
+          if (home) return <motion.img key={'home-'+leaf.id} className="grove-arrival"
+            src={stillFor(leaf.art)} alt="" initial={quiet ? false : { left:from.x+'%', top:from.y+'%', scale:1, opacity:1 }}
+            animate={{left:'50%', top:'74%', scale:.3, opacity:0}} transition={{duration:quiet ? 0 : .66}}/>;
+          return <button className="grove-leaf" key={leaf.id} data-button-skin="none" type="button"
+            aria-label={'Guide leaf '+leaf.id+' into the glow'} data-dragging={moving?.id === leaf.id}
+            {...binding}>
+            <motion.img src={stillFor(leaf.art)} draggable={false} alt="" initial={false}
+              animate={quiet||moving?.id===leaf.id?{rotate:0,y:0}:{rotate:[-6,9,-6],y:[0,-6,0]}}
+              transition={{duration:quiet?0:3+leaf.id/2,repeat:quiet?0:Infinity, ease:'easeInOut'}}/>
+          </button>;
+        })}
       </div>
     </WellbeingShell>
   );

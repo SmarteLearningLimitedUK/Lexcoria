@@ -1,17 +1,14 @@
-import { ReactNode, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { createClient } from '@supabase/supabase-js';
+import { ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { supabase } from './accountClient';
+import { IS_IOS_APP, isNativeAppBackgrounded, NATIVE_APP_STATE_EVENT, NATIVE_ACCOUNT_REFRESH_EVENT } from '../platform/nativeApp';
 import { DEFAULT_AVATAR_ID } from '../assets/characters';
-import splashPoster from '../assets/casual_ui/splashrep1.png';
+import crest from '../assets/production/lexcoria-crest.webp';
 import { useProgressionStore } from '../store/useProgressionStore';
 import type { PlayerData } from '../types';
 import { createDefaultPlayer, PLAYER_STORAGE_KEY } from './usePlayerProgression';
-import { EnglishSaveContext } from './EnglishSaveContext';
-
-const url = import.meta.env.VITE_SUPABASE_URL?.trim();
-const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();
-const supabase = url && key && /^https?:\/\//.test(url) ? createClient(url, key, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
-}) : null;
+import { EnglishSaveContext, EnglishSaveStatusContext } from './EnglishSaveContext';
+import { remapStoredLevelProgress } from '../utils/islandLevelMigration';
 
 type ProgressionSnapshot = Pick<ReturnType<typeof useProgressionStore.getState>, 'player' | 'levels' | 'totalStars'>;
 type Snapshot = { player: PlayerData; progression: ProgressionSnapshot };
@@ -28,20 +25,16 @@ const readOutbox = (childId: string): Outbox | null => {
 };
 
 function GateMessage({ title, message, children }: { title: string; message?: string; children?: ReactNode }) {
-  const clipId = useId();
   return <main className="english-access-gate">
     <section className="english-access-card" aria-labelledby="english-access-title">
-      <a className="english-access-brand" href="/" aria-label="SATs Legends home">
-        <svg viewBox="138 198 742 448" aria-hidden="true" focusable="false">
-          <defs><clipPath id={clipId} clipPathUnits="userSpaceOnUse"><path d="M510 202 L551 240 Q615 243 667 264 Q713 247 746 268 Q779 280 772 309 L758 372 L818 380 L815 389 L866 398 Q874 400 870 408 L835 467 L870 540 Q874 549 862 551 L787 548 Q801 566 776 578 L732 570 L610 566 L509 636 L415 564 L254 574 Q228 584 220 561 L219 548 L159 552 Q144 550 147 539 L181 469 L151 411 Q146 400 158 397 L204 388 L208 380 L254 372 Q244 341 249 312 Q246 292 271 274 Q303 252 354 258 L466 240 Z" /></clipPath></defs>
-          <image href={splashPoster} width="1024" height="1536" clipPath={`url(#${clipId})`} />
-        </svg>
+      <a className="english-access-brand" href="/" aria-label="Lexcoria home">
+        <img src={crest} alt="" />
       </a>
       <p className="english-access-eyebrow">English adventure <span aria-hidden="true">✦</span> Lexcoria</p>
       <h1 id="english-access-title">{title}</h1>
       {message && <p className="english-access-message" role="status">{message}</p>}
       {children && <div className="english-access-actions">{children}</div>}
-      <a className="english-access-return" href="/">← Back to SATs Legends</a>
+      {IS_IOS_APP ? <Link className="english-access-return" to="/account">Parent account</Link> : <a className="english-access-return" href="/">← Back to SATs Legends</a>}
     </section>
   </main>;
 }
@@ -50,18 +43,23 @@ export default function EnglishAccessGate({ children }: { children: ReactNode })
   const [gate, setGate] = useState<Gate>({ kind: 'loading' });
   const generation = useRef(0);
   const [reload, setReload] = useState(0);
+  const [refreshFailed, setRefreshFailed] = useState(false);
+  const [retryRefresh, setRetryRefresh] = useState(0);
 
   useEffect(() => {
     if (!supabase) return;
     let alive = true;
+    let parentId: string | undefined;
     const request = ++generation.current;
     const load = async () => {
       setGate({ kind: 'loading' });
+      setRefreshFailed(false);
       try {
         const { data: { session }, error: sessionError } = await supabase.auth.getSession();
         if (!alive || request !== generation.current) return;
         if (sessionError) throw sessionError;
         if (!session) { setGate({ kind: 'login' }); return; }
+        parentId = session.user.id;
         const [access, profiles] = await Promise.all([
           supabase.rpc('has_game_access', { product: 'english' }),
           supabase.from('child_profiles').select('id,nickname').order('created_at'),
@@ -78,7 +76,7 @@ export default function EnglishAccessGate({ children }: { children: ReactNode })
         if (result.error) throw new Error('Unable to load English progress. Please try again.');
         const saved = result.data as SaveRow | null;
         const outbox = readOutbox(child.id);
-        if (outbox?.attempt?.requestId === saved?.last_request_id) {
+        if (outbox?.attempt?.requestId && saved && outbox.attempt.requestId === saved.last_request_id) {
           outbox.attempt = null;
           outbox.revision = saved.revision;
           if (!outbox.latest) localStorage.removeItem(outboxKey(child.id));
@@ -93,37 +91,89 @@ export default function EnglishAccessGate({ children }: { children: ReactNode })
       }
     };
     void load();
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
-      if (event === 'SIGNED_OUT') setGate({ kind: 'login' });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_OUT') {
+        generation.current++;
+        setGate({ kind: 'login' });
+      } else if (parentId && session && session.user.id !== parentId) {
+        generation.current++;
+        setGate({ kind: 'loading' });
+        setReload(value => value + 1);
+      }
     });
     return () => { alive = false; generation.current++; subscription.unsubscribe(); };
   }, [reload]);
 
   useEffect(() => {
     if (!supabase || gate.kind !== 'ready') return;
-    const check = window.setInterval(async () => {
-      const result = await supabase.rpc('has_game_access', { product: 'english' });
-      if (result.data !== true) setGate({ kind: result.error ? 'error' : 'subscription', message: result.error ? 'Unable to verify your subscription.' : undefined });
-    }, 300000);
-    return () => window.clearInterval(check);
-  }, [gate.kind]);
+    let alive = true;
+    let checking = false;
+    let refreshQueued = false;
+    const request = generation.current;
+    const isCurrent = () => alive && request === generation.current;
+    const checkAccess = async () => {
+      // A reconnect can arrive while WebKit is still delivering a failed
+      // request. Coalesce bursts into one trailing refresh for this session.
+      if (checking) {
+        refreshQueued = true;
+        return;
+      }
+      checking = true;
+      refreshQueued = false;
+      try {
+        const result = await supabase.rpc('has_game_access', { product: 'english' });
+        if (!isCurrent()) return;
+        if (result.status === 401) {
+          refreshQueued = false;
+          setGate({ kind: 'login' });
+        } else if (result.status === 403 || (!result.error && result.data === false)) {
+          refreshQueued = false;
+          setGate({ kind: 'subscription' });
+        } else setRefreshFailed(Boolean(result.error) || result.data !== true);
+      } catch {
+        if (isCurrent()) setRefreshFailed(true);
+      } finally {
+        checking = false;
+        if (refreshQueued && isCurrent()) void checkAccess();
+      }
+    };
+    const refresh = () => { void checkAccess(); };
+    const check = window.setInterval(refresh, 300000);
+    window.addEventListener(NATIVE_ACCOUNT_REFRESH_EVENT, refresh);
+    window.addEventListener('online', refresh);
+    if (retryRefresh) refresh();
+    return () => {
+      alive = false;
+      window.clearInterval(check);
+      window.removeEventListener(NATIVE_ACCOUNT_REFRESH_EVENT, refresh);
+      window.removeEventListener('online', refresh);
+    };
+  }, [gate.kind, retryRefresh]);
 
   if (!supabase) {
     if (import.meta.env.DEV || import.meta.env.VITE_ALLOW_GAME_PREVIEW === 'true') return children;
-    return <GateMessage title="Lexcoria is being connected" message="Parent accounts and subscriptions are not configured for this release yet."><a href="/subscriptions?product=english">Explore English plans</a></GateMessage>;
+    return <GateMessage title="Lexcoria is being connected" message="Parent accounts and subscriptions are not configured for this release yet.">{!IS_IOS_APP && <a href="/subscriptions?product=english">Explore English plans</a>}</GateMessage>;
   }
   if (gate.kind === 'loading') return <GateMessage title="Opening Lexcoria…" message="Checking your family account and saved progress." />;
-  if (gate.kind === 'login') return <GateMessage title="Parent login needed" message="Log in to the parent account that holds your English subscription."><a href="/login?next=/parent">Log in</a></GateMessage>;
-  if (gate.kind === 'subscription') return <GateMessage title="Choose your English adventure" message="Lexcoria is included with an English or combined subscription."><a href="/subscriptions?product=english">See plans</a></GateMessage>;
-  if (gate.kind === 'profile') return <GateMessage title="Choose a child profile" message="Select or create your child’s profile in the parent account first."><a href="/parent">Open parent account</a></GateMessage>;
+  if (gate.kind === 'login') return <GateMessage title="Parent login needed" message="Log in to the parent account that holds your English subscription.">{IS_IOS_APP ? <Link to="/account/login">Log in</Link> : <a href="/login?next=/parent">Log in</a>}</GateMessage>;
+  if (gate.kind === 'subscription') return <GateMessage title="Choose your English adventure" message="Lexcoria is included with an English or combined subscription.">{IS_IOS_APP ? <Link to="/account">Check English access</Link> : <a href="/subscriptions?product=english">See plans</a>}</GateMessage>;
+  if (gate.kind === 'profile') return <GateMessage title="Choose a child profile" message="Select or create your child’s profile in the parent account first.">{IS_IOS_APP ? <Link to="/account">Open parent account</Link> : <a href="/parent">Open parent account</a>}</GateMessage>;
   if (gate.kind === 'error') return <GateMessage title="Let’s reconnect" message={gate.message}><button onClick={() => setReload(value => value + 1)}>Try again</button></GateMessage>;
   if (gate.kind === 'conflict') return <GateMessage title="Progress changed on another device" message={gate.message}><button onClick={() => { if (gate.childId) localStorage.removeItem(outboxKey(gate.childId)); setReload(value => value + 1); }}>Use latest cloud save</button></GateMessage>;
-  return <SavedEnglishGame child={gate.child} saved={gate.saved} pending={gate.outbox}>{children}</SavedEnglishGame>;
+  return <>
+    <div key={gate.child.id} style={{ display: refreshFailed ? 'none' : 'contents' }}>
+      <SavedEnglishGame child={gate.child} saved={gate.saved} pending={gate.outbox}>{children}</SavedEnglishGame>
+    </div>
+    {refreshFailed && <GateMessage title="Let’s reconnect" message="Your place is held here. Reconnect to continue.">
+      <button onClick={() => setRetryRefresh(value => value + 1)}>Try again</button>
+    </GateMessage>}
+  </>;
 }
 
 function SavedEnglishGame({ child, saved, pending, children }: { child: Child; saved: SaveRow | null; pending: Outbox | null; children: ReactNode }) {
   const initial = pending?.latest ?? pending?.attempt;
-  const initialPlayer = useRef(createDefaultPlayer({ ...(initial?.player ?? saved?.player), playerName: child.nickname }));
+  const savedPlayer = initial?.player ?? saved?.player;
+  const initialPlayer = useRef(createDefaultPlayer({ ...savedPlayer, playerName: savedPlayer?.playerName?.trim() || child.nickname }));
   const initialProgression = useRef(initial?.progression ?? saved?.progression);
   const outbox = useRef<Outbox>(pending ?? { revision: Number(saved?.revision ?? 0), attempt: null, latest: null });
   const saveTimer = useRef<number | null>(null);
@@ -180,9 +230,10 @@ function SavedEnglishGame({ child, saved, pending, children }: { child: Child; s
   useLayoutEffect(() => {
     useProgressionStore.persist.setOptions({ name: `sats-legends-save:english:${child.id}` });
     const progression = initialProgression.current;
+    const levels = remapStoredLevelProgress(progression?.levels ?? {});
     useProgressionStore.setState({
       player: progression?.player ?? { avatarId: initialPlayer.current.avatarId || DEFAULT_AVATAR_ID, level: initialPlayer.current.level, currentXp: initialPlayer.current.xp, totalXpEarned: 0 },
-      levels: progression?.levels ?? {}, totalStars: progression?.totalStars ?? 0,
+      levels, totalStars: Object.values(levels).reduce((total, level) => total + level.bestStars, 0),
     });
     setReady(true);
   }, [child.id]);
@@ -190,13 +241,16 @@ function SavedEnglishGame({ child, saved, pending, children }: { child: Child; s
   useEffect(() => {
     const online = () => { void flush(); };
     const hidden = () => { if (document.visibilityState === 'hidden') void flush(); };
+    const nativeState = () => { if (isNativeAppBackgrounded()) void flush(); };
     window.addEventListener('online', online);
     document.addEventListener('visibilitychange', hidden);
+    window.addEventListener(NATIVE_APP_STATE_EVENT, nativeState);
+    window.addEventListener(NATIVE_ACCOUNT_REFRESH_EVENT, online);
     const first = window.setTimeout(() => void flush(), 1500);
     const retry = window.setInterval(() => void flush(), 30000);
-    return () => { window.clearTimeout(first); window.clearInterval(retry); if (saveTimer.current !== null) window.clearTimeout(saveTimer.current); window.removeEventListener('online', online); document.removeEventListener('visibilitychange', hidden); void flush(); };
+    return () => { window.clearTimeout(first); window.clearInterval(retry); if (saveTimer.current !== null) window.clearTimeout(saveTimer.current); window.removeEventListener('online', online); document.removeEventListener('visibilitychange', hidden); window.removeEventListener(NATIVE_APP_STATE_EVENT, nativeState); window.removeEventListener(NATIVE_ACCOUNT_REFRESH_EVENT, online); void flush(); };
   }, [flush]);
 
   if (!ready) return <GateMessage title="Preparing your adventure…" />;
-  return <EnglishSaveContext.Provider value={context}>{children}{status !== 'Progress saved' && <div className="english-save-status" role="status" aria-label={status} title={status}>{status === 'Saving progress…' ? 'Saving…' : 'Sync delayed'}</div>}</EnglishSaveContext.Provider>;
+  return <EnglishSaveContext.Provider value={context}><EnglishSaveStatusContext.Provider value={status}>{children}</EnglishSaveStatusContext.Provider></EnglishSaveContext.Provider>;
 }

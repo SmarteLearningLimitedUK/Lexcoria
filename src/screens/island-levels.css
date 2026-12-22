@@ -1,0 +1,37 @@
+.lexcoria-island-level-row {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+#root .app-viewport .lexcoria-island-root .lexcoria-island-action {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 48px;
+  padding: 7px 15px !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #073649 !important;
+  font: 650 16px / 1.15 'Matharia Rounded', sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+#root .app-viewport .lexcoria-island-root .lexcoria-island-action:disabled {
+  color: #e3eaf0 !important;
+  opacity: .72;
+}
+
+@media (max-width: 360px) {
+  .lexcoria-island-level-row {
+    column-gap: 6px;
+  }
+
+  .lexcoria-island-level-tokens img {
+    width: 14px;
+    height: 14px;
+  }
+}

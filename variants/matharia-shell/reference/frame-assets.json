@@ -1,0 +1,81 @@
+{
+  "assets": [
+    {
+      "name": "frames/concept_hud_wide_v4",
+      "dimensions": [
+        1800,
+        330
+      ]
+    },
+    {
+      "name": "frames/concept_round_rim_v2",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "frames/glacier_panel_v3",
+      "dimensions": [
+        2048,
+        509
+      ]
+    },
+    {
+      "name": "frames/sapphire_crest_v3",
+      "dimensions": [
+        1927,
+        588
+      ]
+    },
+    {
+      "name": "frames/paper1_hud_v3",
+      "dimensions": [
+        2048,
+        327
+      ]
+    },
+    {
+      "name": "frames/paper2_panel_v3",
+      "dimensions": [
+        1478,
+        628
+      ]
+    },
+    {
+      "name": "buttons/scale_key_v4",
+      "dimensions": [
+        1391,
+        476
+      ]
+    },
+    {
+      "name": "buttons/paper_gold_v3",
+      "dimensions": [
+        1536,
+        369
+      ]
+    },
+    {
+      "name": "buttons/sapphire_answer_v3",
+      "dimensions": [
+        1915,
+        555
+      ]
+    },
+    {
+      "name": "icons/concept_heart_full",
+      "dimensions": [
+        178,
+        146
+      ]
+    },
+    {
+      "name": "icons/concept_heart_empty",
+      "dimensions": [
+        178,
+        147
+      ]
+    }
+  ]
+}

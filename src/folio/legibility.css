@@ -1,0 +1,153 @@
+/* The book and file are independent touch targets. Sharing a rail leaves
+   space for the working lens even on a 320 × 568 screen. */
+@media (orientation:portrait) and (max-height:735px) {
+ #root .app-viewport.sat-theme-bluegold.screen-gameplay .english-reading-layout[data-game='text_detective']:not(.detective-quote-layout) .game-screen-main > .detective-case {
+   display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+   grid-template-rows:auto 48px minmax(0,1fr) auto; gap:6px; padding:0;
+   > .game-question-card {grid-area:1/1/2/3; padding:12px 19px !important; text-align:center;}
+   .game-question-copy .text-base {font-size:15px!important; line-height:1.16!important;}
+   .question-subtitle {display:none;}
+   > .lexcoria-book-launch {grid-area:2/1;min-width:0; padding:0;}
+   .lexcoria-book-open {width:100%; min-height:48px; height:48px; padding:4px 9px; gap:3px;justify-content:center;}
+   .lexcoria-book-open :is(.lexcoria-book-open-arrow,.lexcoria-book-open-icon) {display:none;}
+   .lexcoria-book-open-copy {align-items:center;text-align:center;}
+   .lexcoria-book-open-copy strong {font-size:15px;line-height:1.08;}
+   .lexcoria-book-open-copy small {font-size:12px;line-height:1.1;}
+   .detective-file-slot {grid-area:2/2;flex-direction:column;gap:3px;font-size:13px;line-height:1.1;}
+   .detective-file-slot > svg {display:none;}
+   .detective-case-tabs i {width:13px;height:14px;}
+   > .grid.grid-cols-2 {grid-area:4/1/5/3; margin:0;gap:6px;}
+   > .grid > button {padding:7px 10px!important; min-height:48px!important; font-size:15px!important; line-height:1.15!important;}
+   > .grid > button > div {font:inherit!important; font-weight:500!important; margin:0;}
+ }
+}
+
+/* Keep the furnace in shot when the landscape plate is cropped to portrait.
+   Both layers share a focal point, including builds with the vignette enabled. */
+@media (orientation:portrait) {
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-shell-host[data-experience][data-blueprint="spellbound_forge"] {
+    background-position: 8% center !important;
+  }
+}
+@media (orientation:portrait) and (max-height:635px) {
+ html[data-presentation='matharia'] #root .app-viewport.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] {
+   .game-question-card-inner {display:flex; flex-flow:row wrap; justify-content:center; align-items:center; gap:2px 9px;}
+   .game-question-card-inner .question-subtitle {flex:none;width:auto;margin:0;white-space:nowrap;}
+   .game-question-copy {flex:none;width:auto;max-width:100%;}
+   .grammar-wall-prompt {font-size:15px!important;}
+   .grammar-wall-scene {padding-bottom:4px;}
+   .grammar-wall-main:not([data-round-kind='challenge']) .grammar-wall-masonry {
+     grid-template-rows:repeat(calc(var(--wall-course-count) - 2),45px);
+     height:calc((var(--wall-course-count) - 2)*45px);min-height:0;
+   }
+   .grammar-wall-word-course .grammar-wall-brick {min-height:45px;}
+   .grammar-wall-main[data-round-kind='challenge'] .grammar-wall-masonry {
+     min-height:0;grid-template-rows:minmax(70px,auto);
+   }
+ }
+}
+.grammar-wall-small-question {display:none;}
+@media (orientation:portrait) and (max-height:735px) {
+ html[data-presentation='matharia'] #root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] {
+   .grammar-wall-small-question {display:inline;}
+   .grammar-wall-large-question {display:none;}
+   .grammar-wall-main[data-round-kind='challenge'] {
+     .grammar-wall-masonry {display:block; min-height:0; height:22px;}
+     .grammar-wall-inscription {display:none;}
+     .grammar-wall-base-course {display:grid;height:100%;}
+     .grammar-wall-base-course .grammar-wall-brick {min-height:0;}
+   }
+   .grammar-wall-main:not([data-round-kind='challenge']) .grammar-wall-status:not([data-result]) {
+      padding-block:3px;min-height:22px;
+   }
+   @media(max-height:599px) {
+     .game-question-card {padding:11px 19px!important;}
+     .game-question-card-inner .question-subtitle {display:none;}
+     .grammar-wall-scene {padding-bottom:1px;}
+     .grammar-wall-prompt {line-height:1.16!important;}
+     .grammar-wall-main[data-round-kind='challenge'] .grammar-wall-masonry {height:15px;}
+   }
+ }
+}
+/* An answer can add another line to the inscription. Shrink the blank
+   masonry before that happens, leaving the hero and hammer in reach. */
+@media (orientation:portrait) and (min-height:701px) and (max-height:960px) {
+  #root .grammar-wall-main[data-round-kind='challenge'] .grammar-wall-masonry {
+    grid-template-rows: 18px minmax(82px,auto) 18px; min-height:0;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-course[aria-hidden=true] .grammar-wall-brick { min-height:0; }
+  #root .grammar-wall-main[data-round-kind='challenge'] .grammar-wall-inscription {
+    padding:10px 14px; gap:6px;
+  }
+  #root .grammar-wall-main[data-round-kind='challenge'] .grammar-wall-inscription > p {
+    font-size:clamp(16px,4.4vw,18px);line-height:1.23;
+  }
+  #root .grammar-wall-main[data-round-kind='challenge'] .grammar-wall-chosen-answer {padding-top:4px;}
+}
+/* In the untouched layout, the replay icon comes above its label. Keep
+   them on a single line. The separate keyboard composition owns its space. */
+@media (orientation:portrait) {
+  html[data-presentation="matharia"] #root .app-viewport.screen-gameplay[data-measured-scene] .english-dictation-layout:not(.spelling-compose) .revision-dictation-bench {
+    & > .revision-listen, & > .revision-reader-toggle {
+      display:flex; flex-direction:row !important; flex-wrap:nowrap;
+      align-items:center; justify-content:center; line-height:1.15 !important;
+      padding:9px 12px !important; min-height:clamp(46px,6.6dvh,66px) !important;
+      font-size:clamp(14px,4vw,18px) !important; text-align:center;
+    }
+    .revision-listen > svg {flex:0 0 18px; width:18px; height:18px;}
+    @media (max-height:710px) {
+      grid-template-columns:1fr 1fr; padding-block:6px; row-gap:5px;
+      .revision-listen > svg {display:none;}
+      .revision-answer-label {gap:5px;}
+      .revision-rule-label,.spelling-context {line-height:1.2;}
+    }
+  }
+}
+/* Final shared legibility rules. Scene-specific positions remain with each scene. */
+/* Medium is the strongest registered rounded face. Keep WebKit from thickening
+   the outlines again for legacy bold controls and semantic strong elements. */
+html[data-presentation='matharia'] {
+ font-synthesis-weight:none;
+ --font-weight-semibold:500;
+ --font-weight-bold:500;
+ --font-weight-extrabold:500;
+ --font-weight-black:500;
+}
+html[data-presentation='matharia'] #root {
+ :is(.native-dialog,.adventure-board,.matharia-briefing-layer,.matharia-result-overlay) {font-weight:400;}
+ :is(.native-dialog,.mission-library[data-adventure-board]) :is(h1,h2,h3,.mission-picker-heading,.mission-step strong,.mission-game-tab strong) {font-weight:400;}
+ :is(.native-primary,.native-secondary,.native-kicker,.native-welcome-brand p,.adventure-eyebrow,.mission-step-kind) {font-weight:500;}
+}
+html[data-presentation='matharia'] #root .screen-gameplay[data-measured-scene][data-active-game] {
+ [data-question-copy] {font-weight:400;letter-spacing:0;text-shadow:0 1px 1px #001d32;}
+ [data-question-copy] :is(strong,b) {font-weight:500;}
+ .scalable-question-story {font-weight:400;}
+ .legend-dock-button {padding:5px!important;}
+ --play-gap:clamp(8px,1.65dvh,16px);
+ .game-screen-top .game-question-card-inner {text-wrap:pretty;}
+ .game-screen-top .game-question-card-inner .question-subtitle {margin-top:3px;}
+ .legend-dock-button>span:last-child {line-height:1.15;}
+ :is(.game-question-copy,.game-question-card-copy,.question-subtitle,.manuscript-mission,.revision-question,.grammar-wall-prompt) {
+   text-align:center; letter-spacing:0; font-weight:400; text-shadow:0 1px 1px #001d32;
+ }
+ :is(.game-question-copy,.game-question-card-copy) :is(b,strong),
+ :is(.legend-hud-title,.legend-dock-button,.sats-answer-btn,.matharia-artwork-control,.game-screen-bottom button) {
+   font-weight:500;letter-spacing:0;
+ }
+ .question-subtitle {line-height:1.2;}
+ @media (min-width:360px) {
+  &.app-viewport.sat-theme-bluegold .game-screen-layout :is(.mission-diagnosis-board,.reading-mission-options,.revision-paper-options) button.sats-answer-btn {
+    padding-inline:clamp(13px,2.25vw,18px) !important;
+  }
+ }
+ .game-question-card .game-question-copy strong {font-weight:500;}
+ .game-screen-layout .question-subtitle {font-weight:400;letter-spacing:0;}
+ .legend-dock-button {font:500 12px/1.15 'Matharia Rounded',sans-serif !important; gap:2px;}
+}
+
+html[data-presentation='matharia'] .legend-answer-feedback {display:flex;align-items:center;gap:5px;font-size:clamp(13px,2.5vw,19px);line-height:1.2;font-weight:700;color:#bff9d4;}
+html[data-presentation='matharia'] .legend-answer-feedback[data-tone='incorrect'] {color:#ffd1bc;}
+html[data-presentation='matharia'] .legend-answer-feedback>svg {width:1em;height:1em;flex:none;}
+html[data-presentation='matharia'] #root .screen-gameplay .legend-answer-feedback {
+  justify-content:center; font-weight:500; line-height:1.1; letter-spacing:0;
+}

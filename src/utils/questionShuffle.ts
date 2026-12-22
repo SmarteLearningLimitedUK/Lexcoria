@@ -7,6 +7,22 @@ export const shuffle = <T,>(items: T[]) => {
   return copy;
 };
 
+export const shuffleAvoidingOrder = <T,>(items: T[], forbiddenOrder: T[] = items): T[] => {
+  const matches = (order: T[]) => order.length === forbiddenOrder.length && order.every((item, index) => Object.is(item, forbiddenOrder[index]));
+  let order = shuffle(items);
+  for (let attempt = 0; attempt < 16 && matches(order); attempt += 1) order = shuffle(items);
+  if (matches(order)) {
+    const different = order.findIndex(item => !Object.is(item, order[0]));
+    if (different > 0) [order[0], order[different]] = [order[different], order[0]];
+  }
+  return order;
+};
+
+export const shuffleMatchingColumns = <T,>(pairs: T[]) => {
+  const sources = shuffle(pairs);
+  return { sources, targets: shuffleAvoidingOrder(pairs, sources) };
+};
+
 export const reshuffleAvoidingRepeat = <T,>(
   items: T[],
   lastItem: T | null | undefined,
@@ -28,10 +44,11 @@ export const shuffleOptionsWithAnswerIndex = (
   options: string[],
   answerIndex: number,
 ) => {
-  const correct = options[answerIndex];
-  const shuffled = shuffle(options);
-  const nextIndex = Math.max(0, shuffled.indexOf(correct));
-  return { options: shuffled, answerIndex: nextIndex };
+  if (!Number.isInteger(answerIndex) || answerIndex < 0 || answerIndex >= options.length) {
+    throw new RangeError('Correct answer index must refer to an existing option');
+  }
+  const order = shuffle(options.map((_, index) => index));
+  return { options: order.map(index => options[index]), answerIndex: order.indexOf(answerIndex) };
 };
 
 export const shuffleOptionsWithCorrect = <T,>(options: T[], correct: T) => {

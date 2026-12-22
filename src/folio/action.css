@@ -1,0 +1,104 @@
+/* A local pool of shadow separates the defender from the bright plaza. */
+#root .screen-gameplay .rune-defence-arena > .folio {
+  background:radial-gradient(ellipse 60% 78% at 56% 67%,#071b36b8 6%,#08244371 57%,transparent 100%);
+}
+#root .screen-gameplay .rune-defence-arena .folio-rival > img {
+  filter:drop-shadow(0 1px 1px #021635) drop-shadow(0 1px 4px #001130);
+}
+/* The barrage is confined to the visible, committed playfield. */
+#root .screen-gameplay .rune-defence-layout .adventure-main[data-adventure-kind='sort'] {position:relative;}
+#root .screen-gameplay .rune-defence-layout .adventure-main > .folio-volley {
+  position:absolute; inset:0; z-index:8; overflow:hidden; pointer-events:none; isolation:isolate;
+}
+#root .screen-gameplay .folio-volley > img {
+  position:absolute; top:0; left:0; translate:-50% -50%; opacity:0; pointer-events:none;
+  width:clamp(13px,3.5vmin,29px); height:auto; border-radius:42%;
+  box-shadow:0 0 5px 2px #c5ffff,0 0 15px 6px #2ce5ffb0;
+}
+#root .screen-gameplay .folio-volley > img[data-hit=false] {box-shadow:0 0 8px 2px #f96,0 0 18px 6px #ff3b05a1;}
+#root .screen-gameplay .word-class-drop-zone[data-shot='miss'] .word-class-tower-art {
+  filter:grayscale(.75) drop-shadow(0 0 6px #fa574c);
+}
+#root .screen-gameplay .word-class-drop-zone[data-shot='hit'] .word-class-tower-art {
+  filter:brightness(1.16) drop-shadow(0 0 6px #4ffbff);
+}
+/* The two dials and press also support an ordinary tap on their hub. */
+.folio-drive[data-gesture]::before {
+  content:""; position:absolute; z-index:1; inset:-3px; border-radius:50%;
+  background:conic-gradient(#70ffff var(--wind,0turn),transparent 0);
+  mask-image:radial-gradient(closest-side,transparent calc(100% - 6px),black calc(100% - 5px));
+}
+.folio-drive[data-gesture]>span {
+  position:absolute; inset:0; rotate:var(--wind,0turn); pointer-events:none; z-index:2;
+}
+.folio-drive[data-gesture]>span::before {
+  content:""; position:absolute; left:calc(50% - 6px); top:-3px; width:11px; height:11px;
+  border:solid #fffbe0; border-width:3px 3px 0 0; transform:rotate(45deg);
+  filter:drop-shadow(0 1px 2px #0a223c);
+}
+.folio-drive-die[data-gesture]>span {rotate:180deg; translate:0 var(--slide-y,0px);}
+#root .app-viewport.screen-gameplay[data-primed] .folio > .folio-lever:not(:active),
+#root .app-viewport.screen-gameplay[data-primed] .folio-drive::after {
+  border-color:#81ffff; box-shadow:0 0 12px #00dcff,inset 0 0 12px #13fff0;
+}
+#root .screen-gameplay[data-primed] .concept-life:not(.is-empty)+.concept-life.is-empty {
+  filter:drop-shadow(0 0 3px #80ffff);
+}
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes lastHeart {
+    0%,58%,100% {scale:1;}
+    70%,88% {scale:1.16; filter:drop-shadow(0 0 3px #ff724e);}
+    80% {scale:1.02;}
+  }
+  #root .screen-gameplay[data-last-heart] .concept-life:first-child {animation:lastHeart 1.6s ease-in-out 4;}
+}
+/* Fit the active halo strictly inside the playfield. The standard CTA
+   remains the accessible alternative when the set is very small. */
+#root .app-viewport.screen-gameplay[data-native-shell] .folio > button.folio-lever {
+  --d:clamp(46px,min(21cqw,42cqh),80px);
+  --half:calc(var(--d) / 2 + 4px);
+  --x:68%; --y:54%;
+  --turn:0deg;
+  top:clamp(var(--half),var(--y),calc(100% - var(--half)));
+  left:clamp(var(--half),var(--x),calc(100% - var(--half)));
+  position:absolute; translate:-50% -50%; z-index:6;
+  min-width:44px; min-height:44px; width:var(--d); height:var(--d);
+  background:none; margin:0; padding:0; border-radius:50%; border:2px solid #fff0a4;
+  touch-action:none; user-select:none; pointer-events:auto; cursor:pointer;
+  box-shadow:0 0 9px #ffc13e, inset 0 0 8px #ffcc45,0 1px 2px #251115;
+  &[data-gesture='lift'] {--turn:-90deg;}
+  &[data-gesture='pull'], &[data-gesture='strike'] {--turn:90deg;}
+  &::before {
+    content:""; position:absolute; inset:-3px; border-radius:50%;
+    background:conic-gradient(#5fffff var(--wind,0turn),transparent 0);
+    mask-image:radial-gradient(closest-side,transparent calc(100% - 5px),black calc(100% - 4px));
+  }
+  >span {
+    position:absolute; inset:0; display:block;
+    transform:translate(var(--slide-x,0px),var(--slide-y,0px)) rotate(var(--turn));
+  }
+  >span::after {
+    content:"";position:absolute; top:calc(50% - 6px);right:-4px;
+    height:12px;width:12px; border:solid #fff9d3; border-width:4px 4px 0 0;
+    transform:rotate(45deg);filter:drop-shadow(0 1px 2px #0a223c);
+  }
+  &:focus-visible {outline:3px solid #fff;outline-offset:2px;}
+  &:active {border-color:#42e8fc;box-shadow:0 0 10px #2befff,inset 0 0 8px #5afaff;}
+}
+#root .app-viewport.screen-gameplay[data-native-shell] .folio:is([data-model="span"],[data-model="tower"],[data-model="galleon"]) > button.folio-lever {--x:50%;}
+#root .app-viewport.screen-gameplay[data-native-shell] .folio[data-model="battlement"] > button.folio-lever {--x:62%;--y:68%;}
+#root .app-viewport.screen-gameplay[data-native-shell] .folio[data-realm-ready="true"] > button.folio-lever {
+  --x:var(--stage-aim-x);--y:var(--stage-aim-y);
+}
+@container folio (height < 56px) or (width < 100px) {
+  #root .screen-gameplay .folio-lever {display:none !important;}
+}
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes signalReady {
+    0% {box-shadow:0 0 0 1px #fcedab, inset 0 0 6px #ffcc45;}
+    100% {box-shadow:0 0 6px 10px #ffe28200, inset 0 0 7px #ffcc45;}
+  }
+  #root .folio-lever:not(:active) {animation:signalReady 1s 3 ease-out;}
+  @keyframes heartReturn {0% {scale:1} 40% {scale:1.24; filter:drop-shadow(0 0 4px #ffd465)} 100% {scale:1}}
+  #root .screen-gameplay[data-move="rally"] .concept-life:not(.is-empty) {animation:heartReturn .58s ease-out;}
+}

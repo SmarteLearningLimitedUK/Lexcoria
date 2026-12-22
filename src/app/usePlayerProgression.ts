@@ -8,6 +8,7 @@ import { createTelemetryState } from '../systems/progression/telemetry';
 import { getStarterItemIds } from '../systems/progression/shopCatalog';
 import { useProgressionStore } from '../store/useProgressionStore';
 import { EnglishSaveContext } from './EnglishSaveContext';
+import { remapPlayerLevelProgress } from '../utils/islandLevelMigration';
 
 export const PLAYER_STORAGE_KEY = 'maths_quest_player_v2';
 const ALL_ISLAND_IDS = ISLANDS.map(island => island.id);
@@ -24,8 +25,7 @@ export const createDefaultPlayer = (parsed?: Partial<PlayerData> | null): Player
   coins: parsed?.coins || 100,
   gems: parsed?.gems || 10,
   unlockedIslands: ALL_ISLAND_IDS,
-  completedLevels: parsed?.completedLevels || {},
-  levelStars: parsed?.levelStars || {},
+  ...remapPlayerLevelProgress(parsed?.completedLevels || {}, parsed?.levelStars || {}),
   dailyQuests: parsed?.dailyQuests || INITIAL_DAILY_QUESTS,
   achievements: parsed?.achievements || [],
   customSpriteUrl: parsed?.customSpriteUrl,
@@ -186,7 +186,7 @@ export const usePlayerProgression = (): PlayerProgressionController => {
     const islandId = selectedIsland.id;
     const levelId = selectedLevel.id;
     const nextIslandId = islandId + 1;
-    const islandUnlockedName = selectedLevel.isBoss && nextIslandId <= ISLANDS.length
+    const islandUnlockedName = selectedLevel.isBoss && !player.unlockedIslands.includes(nextIslandId)
       ? ISLANDS.find(island => island.id === nextIslandId)?.name
       : undefined;
     const achievementsUnlocked: string[] = [];

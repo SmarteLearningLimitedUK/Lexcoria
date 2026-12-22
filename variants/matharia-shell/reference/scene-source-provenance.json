@@ -1,0 +1,122 @@
+[
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\src\\components\\game-ui\\originalHeroMesh.ts",
+    "target": "src/originalHeroMesh.ts",
+    "sourceSha256": "551c66a5cf80a8a2ad7d892d82691a9cd2b55100822a73772637ed66f7d60742"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\src\\components\\game-ui\\vision-character.css",
+    "target": "src/vision-character.css",
+    "sourceSha256": "95f5d4969e0d78f5f6c63ec2b99a62425d550f55503ed295df2e758ccc769084"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\variants\\matharia\\src\\SceneActor.tsx",
+    "target": "src/SceneActor.tsx",
+    "sourceSha256": "349551b9551184f6fbe1952ffea83bfd1d43c6598fc13ab5edc5fbcb09c1668f"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\variants\\matharia\\assets\\png\\props\\mean_engine_v4@2x.webp",
+    "target": "assets\\png\\props\\mean_engine_v4@2x.webp",
+    "sourceSha256": "0c0bd87c15a00af6330540c4d6dd294d1617702316abe4e592527bbdceee08c6"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\variants\\matharia\\assets\\png\\props\\percent_reactor_v3@2x.webp",
+    "target": "assets\\png\\props\\percent_reactor_v3@2x.webp",
+    "sourceSha256": "3c349d3e4bb7079d9580d8e3159b5c4eef062b132a0349882039b965ccbe093a"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\variants\\matharia\\assets\\png\\props\\prop_mix_tank@2x.png",
+    "target": "assets\\png\\props\\prop_mix_tank@2x.png",
+    "sourceSha256": "c37bef3a4a3f5c2023bad3b9ab0f590a5dec79f85efa03dfe4f7d37fc84283a8"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\variants\\matharia\\assets\\png\\props\\forge_anvil_v3@2x.webp",
+    "target": "assets\\png\\props\\forge_anvil_v3@2x.webp",
+    "sourceSha256": "d63baf434651a66fd1c9ad544edebc4d93f94c7c5039d016a5569878c50d0952"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\variants\\matharia\\assets\\png\\props\\forge_hammer_v3@2x.webp",
+    "target": "assets\\png\\props\\forge_hammer_v3@2x.webp",
+    "sourceSha256": "a9b76580ab4e8fc68d180e165b7199ec4b356e8bd6b7ae359bf74c4693dcc1c6"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\variants\\matharia\\assets\\png\\props\\ninja_bridge_v4@2x.webp",
+    "target": "assets\\png\\props\\ninja_bridge_v4@2x.webp",
+    "sourceSha256": "a70aff624e9cf3d5eb7bd9b382d317b149902c2e4077b99ca13b14479c7ad140"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\variants\\matharia\\assets\\png\\props\\chrono_clock_v4@2x.webp",
+    "target": "assets\\png\\props\\chrono_clock_v4@2x.webp",
+    "sourceSha256": "1ef945a265a1fd672b8c651015543729363f8cb09b5180b60850b2ce058fa806"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\variants\\matharia\\assets\\png\\props\\sprint_gate_v4@2x.webp",
+    "target": "assets\\png\\props\\sprint_gate_v4@2x.webp",
+    "sourceSha256": "b8d2cb584fbdf9e92cd8cfe2eda1e58e255bec700ba4a17e3d757298cc83ef68"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\variants\\matharia\\assets\\png\\props\\prop_hero_plinth@2x.png",
+    "target": "assets\\png\\props\\prop_hero_plinth@2x.png",
+    "sourceSha256": "8a41d121a228a5baf5a8388d19865b5588e68b10a1b76b75efe12539da3e8e5b"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\variants\\matharia\\assets\\png\\props\\potion_cauldron_open_v3@2x.webp",
+    "target": "assets\\png\\props\\potion_cauldron_open_v3@2x.webp",
+    "sourceSha256": "d7db54a08ca2aef611f8d2833c2c12d41aaa02e9847b7d93871c698a3809bca7"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\variants\\matharia\\assets\\png\\props\\camp_lantern_v1@2x.webp",
+    "target": "assets\\png\\props\\camp_lantern_v1@2x.webp",
+    "sourceSha256": "f06111350a3dd2cc3cfd4373154def1b53c600283208afaa9349dc20721cac6c"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\variants\\matharia\\assets\\png\\props\\ninja_pillar_v5@2x.webp",
+    "target": "assets\\png\\props\\ninja_pillar_v5@2x.webp",
+    "sourceSha256": "e811f2534f3528309654318f2a66598f1b7be43075c0561b30895e04a0bc243f"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\variants\\matharia\\assets\\png\\props\\rocket_pad_v2@2x.webp",
+    "target": "assets\\png\\props\\rocket_pad_v2@2x.webp",
+    "sourceSha256": "e4a961ecadf8a0f1749465d7bb93d3964c5ee9f3f65b526db423cc8be0dddeea"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\src\\assets\\enemies\\premium\\goblin-v2.png",
+    "target": "assets\\enemies\\goblin-v2.png",
+    "sourceSha256": "9da83fb1ba9a2f46992dda9c50af2c3c65bcb7e48885a0be9827f33958ff7ec1"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\src\\assets\\enemies\\premium\\rhino-v2.png",
+    "target": "assets\\enemies\\rhino-v2.png",
+    "sourceSha256": "923bb4bc8c85b6a11962cae7ed628cc37c520223bee958fb3ac15cab389c9c92"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\src\\assets\\enemies\\premium\\zombie-v2.png",
+    "target": "assets\\enemies\\zombie-v2.png",
+    "sourceSha256": "e261daa00357443da8926a4232fd00285581e2ed41318691184237b9996f7cde"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\src\\assets\\enemies\\premium\\sentinel-v2.png",
+    "target": "assets\\enemies\\sentinel-v2.png",
+    "sourceSha256": "98775d0f4bc0f894e08d57e89a65f5c496da15a4a9e0b7c1ac117236ce2c035f"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\src\\assets\\enemies\\premium\\jelly-v2.png",
+    "target": "assets\\enemies\\jelly-v2.png",
+    "sourceSha256": "e115b376a148a1d30a6057641fb38471095d76adc51714db80e69ae5f3c04dca"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\src\\assets\\enemies\\premium\\slime-v2.png",
+    "target": "assets\\enemies\\slime-v2.png",
+    "sourceSha256": "9a157a5d35e095b3863118a7ef280fe2322c52f87a5489dd22cec67cb52a4d13"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\variants\\matharia\\assets\\png\\props\\scale_bench_v3@2x.webp",
+    "target": "assets\\png\\props\\scale_bench_v3@2x.webp",
+    "sourceSha256": "7f762e865de44d3fb7532c44ffd1a402b92cc3fcd4d478f73cc8603966860875"
+  },
+  {
+    "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\src\\audio\\materialContact.ts",
+    "target": "src/materialContact.ts",
+    "sourceSha256": "a778c455dca0fa582875ba0efe426e1b1650c5d739115794852e3ad33c046a48"
+  }
+]

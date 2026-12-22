@@ -1,0 +1,29 @@
+#root .screen-splash { padding: 0 !important; }
+.lexcoria-welcome { position: relative; isolation: isolate; width: 100%; height: 100%; min-height: 0; background: var(--fantasy-night); }
+.lexcoria-welcome-scene { position: absolute; inset: 0; z-index: -1; }
+.lexcoria-welcome-scene img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+.lexcoria-welcome-content { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; align-items: center; justify-items: center; gap: 8px; height: 100%; min-height: 0; max-width: 1100px; margin-inline: auto; padding-block: max(16px, var(--shell-safe-top)) max(20px, var(--shell-safe-bottom)); padding-inline: max(20px, calc(var(--shell-safe-left) + 8px)) max(20px, calc(var(--shell-safe-right) + 8px)); text-align: center; }
+.lexcoria-welcome-badge { display: block; width: min(84vw, 420px, 50vh); height: auto; }
+.lexcoria-welcome-wide-copy { display: none; }
+.lexcoria-welcome h1 { margin: 0; }
+.lexcoria-welcome-character { position: relative; width: min(70vw, 320px); height: 100%; min-height: 0; max-height: 410px; align-self: end; pointer-events: none; }
+.lexcoria-welcome-character > .legend-action-hero { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lexcoria-welcome-character::after { content: ''; position: absolute; bottom: 0; left: 20%; right: 20%; height: 9px; border-radius: 50%; background: #211d3a40; z-index: -1; }
+.lexcoria-welcome-copy { margin: 0; color: var(--fantasy-white); max-width: 34ch; font: 500 17px / 1.35 var(--font-ui); }
+#root .lexcoria-welcome-cta { display: inline-flex; align-items: center; justify-content: center; gap: 16px; width: min(100%, 340px); min-height: 54px; padding: 10px 20px; font-size: 18px; letter-spacing: 0; white-space: normal; }
+.lexcoria-welcome-cta svg { width: 22px; height: 22px; flex: 0 0 auto; }
+.lexcoria-welcome-cta:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+@media (min-width: 700px), (min-width: 560px) and (orientation: landscape) {
+  .lexcoria-welcome-content { --welcome-gutter: clamp(24px, 5vw, 64px); grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto auto; justify-items: start; padding-inline: max(var(--welcome-gutter), calc(var(--shell-safe-left) + 8px)) max(var(--welcome-gutter), calc(var(--shell-safe-right) + 8px)); text-align: left; }
+  .lexcoria-welcome-badge { width: min(100%, 440px, 68vh); }
+  .lexcoria-welcome h1 { grid-column: 1; align-self: end; }
+  .lexcoria-welcome-character { grid-column: 2; grid-row: 1 / -1; width: 100%; height: 90%; max-height: 540px; align-self: end; }
+  .lexcoria-welcome-copy { grid-column: 1; align-self: center; }
+  .lexcoria-welcome-wide-copy { display: inline; }
+  .lexcoria-welcome-phone-copy { display: none; }
+  #root .lexcoria-welcome-cta { grid-column: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lexcoria-welcome-content { animation: fantasy-welcome-arrive 300ms var(--fantasy-ease) both; }
+  @keyframes fantasy-welcome-arrive { from { opacity: 0; } to { opacity: 1; } }
+}

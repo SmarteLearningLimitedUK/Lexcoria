@@ -1,4 +1,5 @@
 import { GameScreen } from '../types';
+import { resolveGameRoute } from '../utils/islandLevelMigration';
 
 export type RouteState = {
   screen: GameScreen;
@@ -41,7 +42,7 @@ export const parseRoute = (pathname: string): RouteState => {
       const islandId = parseNumericSegment(first);
       const levelId = parseNumericSegment(second);
       if (!islandId || !levelId) return { screen: 'world_map' };
-      return { screen: 'gameplay', islandId, levelId };
+      return { screen: 'gameplay', ...resolveGameRoute(islandId, levelId) };
     }
     case 'wellbeing':
       return { screen: first === 'activity' ? 'wellbeing_activity' : 'wellbeing_hub' };

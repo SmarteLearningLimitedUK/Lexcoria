@@ -65,7 +65,7 @@ export const completeLevel = (
     bestScore: Math.max(previous.bestScore, args.score),
     bestAccuracy: Math.max(previous.bestAccuracy, args.accuracy),
     bestTimeMs: args.completed
-      ? previous.bestTimeMs === null
+      ? previous.bestTimeMs === null || previous.bestTimeMs <= 0
         ? args.timeMs
         : Math.min(previous.bestTimeMs, args.timeMs)
       : previous.bestTimeMs,

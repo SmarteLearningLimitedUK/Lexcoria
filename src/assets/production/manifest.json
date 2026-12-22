@@ -1,0 +1,41 @@
+{
+  "created": "2026-10-26",
+  "method": "OpenAI built-in image generation, using current repository artwork as a style reference; original generated PNGs preserved, WebP exports made with Pillow quality 87 method 6",
+  "commercialStatus": "Generated for this project, not third-party stock. No claim of exclusive copyright or legal clearance. Existing reference artwork rights must be confirmed by the project owner before commercial release.",
+  "reference": "src/assets/action/detective-study.webp",
+  "assets": [
+    {
+      "source": "source/royal-archive-portrait.png",
+      "runtime": "royal-archive-portrait.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 157024,
+      "format": "WebP RGB, opaque",
+      "replaces": "detective-study.webp as the archive-scene background, not deletion of the original asset",
+      "reason": "Quieter central gameplay area, orientation-specific framing, no duplicate props or baked-in interface",
+      "targets": ["Welcome portrait", "grammar_gauntlet", "punctuation_panic", "sentence_surgery", "punctuation_mastery", "noun_phrase_builder", "formal_fixer", "evidence_hunter", "author_intent_arena"],
+      "prompt": "One production game environment, portrait 2:3, existing SATs Legends/Lexcoria royal-archive minigames. Existing detective study is style/universe reference, not composition. Premium cute toy-like 3D fantasy, teal banners, honey oak, amber brass lamps. Broad quiet matte blue-teal alcove central 70%, simple wood outside edges, restrained shelves/scroll silhouettes in upper corners. Shallow warm wooden stage in lower 18% for existing sprites. Small distant castle window high and off-centre. Mid-value quiet middle without highlights. No characters, creatures, UI, buttons, text, lettering, logos, borders, fake screen, particles or stock photography. Purpose-built portrait artwork only."
+    },
+    {
+      "source": "source/royal-archive-landscape.png",
+      "runtime": "royal-archive-landscape.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 166246,
+      "format": "WebP RGB, opaque",
+      "replaces": "portrait-cropped detective-study composition in the same archive scenes",
+      "reason": "Purpose-built wide composition with space for a left question and right workbench; not a stretched or cropped portrait scene",
+      "targets": ["Welcome landscape", "grammar_gauntlet", "punctuation_panic", "sentence_surgery", "punctuation_mastery", "noun_phrase_builder", "formal_fixer", "evidence_hunter", "author_intent_arena"],
+      "prompt": "Create one purpose-built 16:9 landscape royal archive environment in the same premium cute toy-3D fantasy universe as the supplied current detective study and new portrait archive. Honey oak and brass, teal banners and cool blue-teal wall. Keep left 35% quiet for a question and right 60% quiet for gameplay. Oak supports and small lamps only at outer corners, low wooden stage in bottom 15%, small distant castle opening high and off-centre. Broad controlled mid-value areas, gentle atmospheric depth, not busy shelving across the interaction. No text, lettering, logos, UI, borders, characters, creatures, fake game screenshot or particles. Author a true wide composition, not a crop or expansion of portrait."
+    }
+  ],
+  "codeReplacements": [
+    {
+      "original": "Question-card frame bitmap and textured title strip in GameUiKit",
+      "replacement": "production-surfaces.css parchment panel, thin edge, inset highlight and contact shadow",
+      "targets": "All GameQuestionCard instances",
+      "dimensions": "Responsive, no raster dependency",
+      "ownership": "Project-authored CSS"
+    }
+  ]
+}

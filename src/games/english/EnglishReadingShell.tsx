@@ -1,4 +1,6 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import Folio from '../../folio/Folio';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { clearGameplayTimeout, setGameplayTimeout } from '../../platform/gameplayTimeout';
 import GameScreenLayout from '../../components/game-ui/GameScreenLayout';
 import { GameQuestionCard, FeedbackStrip } from '../../components/game-ui/GameUiKit';
 import { PrimaryActionButton, SecondaryActionButton } from '../../layout/ScreenPrimitives';
@@ -6,6 +8,13 @@ import { emitMiniGameSessionEvent } from '../../app/gameplaySessionContract';
 import type { GameplaySessionEventHandlers, GameplaySessionState } from '../../app/gameplaySessionContract';
 import { shuffle, shuffleOptionsWithAnswerIndex } from '../../utils/questionShuffle';
 import ReadingBookOverlay from '../../components/game-ui/ReadingBookOverlay';
+import PassageQuotePicker from '../../components/game-ui/PassageQuotePicker';
+import { paginatePassage } from '../../utils/paginatePassage';
+import { splitPassageSentences } from '../../utils/splitPassageSentences';
+import { containsPassageQuote, normalizePassageQuote } from '../../utils/exactPassageQuote';
+import { useDragCast } from '../../components/game-ui/useDragCast';
+import { Archive, Check } from 'lucide-react';
+import './campaign-setpieces.css';
 
 export type EnglishReadingQuestion = {
   id: string;
@@ -59,8 +68,14 @@ const EnglishReadingShell: React.FC<EnglishReadingShellProps> = ({
   const [localLives, setLocalLives] = useState(MAX_LIVES);
   const [score, setScore] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
+  const pendingAdvance=useRef<number | undefined>(undefined);
+  const submitted=useRef(false);
+  useEffect(()=>()=>clearGameplayTimeout(pendingAdvance.current),[]);
   const [isBookOpen, setIsBookOpen] = useState(false);
   const [highlightedLines, setHighlightedLines] = useState<number[]>([]);
+  const [copyMode, setCopyMode] = useState(false);
+  const [copiedAnswer, setCopiedAnswer] = useState('');
+  const [lastCorrect, setLastCorrect] = useState(false);
 
   const sessionQuestions = useMemo(() => {
     const randomized = shuffle<EnglishReadingQuestion>(questions);
@@ -71,6 +86,10 @@ const EnglishReadingShell: React.FC<EnglishReadingShellProps> = ({
   }, [questions]);
 
   const activeQuestion = sessionQuestions[Math.min(questionIndex, Math.max(0, sessionQuestions.length - 1))];
+  const expectedQuote = activeQuestion ? activeQuestion.choices[activeQuestion.answerIndex] : '';
+  const detective = layoutPreset === 'text-detective';
+  const quoteWords = expectedQuote.trim().split(/\s+/).length;
+  const canCopy = layoutPreset === 'text-detective' && Boolean(expectedQuote) && quoteWords <= 12 && containsPassageQuote(storyPages.join(' '), expectedQuote);
   const lives = sessionState?.lives ?? localLives;
   const timeLeft = sessionState?.timeLeft;
 
@@ -100,14 +119,18 @@ const EnglishReadingShell: React.FC<EnglishReadingShellProps> = ({
   }, [activeQuestion?.id, lives, onGameOver, questionIndex, score, sessionEvents, sessionState]);
 
   const resetForNext = useCallback(() => {
+    submitted.current = false;
     setSelectedIndex(null);
     setLocked(false);
     setFeedback('');
+    setCopyMode(false);
+    setCopiedAnswer('');
+    setLastCorrect(false);
     setStatus('playing');
   }, []);
 
   const queueAdvance = useCallback((nextQuestionIndex: number, nextCorrect: number, nextScore: number, nextLives: number) => {
-    window.setTimeout(() => {
+    pendingAdvance.current = setGameplayTimeout(() => {
       if (nextLives <= 0) return;
 
       if (nextQuestionIndex >= questions.length) {
@@ -127,21 +150,28 @@ const EnglishReadingShell: React.FC<EnglishReadingShellProps> = ({
     }, 1200);
   }, [onVictory, questions.length, resetForNext, sessionEvents]);
 
-  const handleSubmit = useCallback(() => {
-    if (!activeQuestion || locked || selectedIndex === null) return;
+  const handleSubmit = useCallback((submittedIndex?: number) => {
+    const answerIndex = submittedIndex ?? selectedIndex;
+    if (!activeQuestion || locked || submitted.current || isBookOpen || (copyMode ? !copiedAnswer.trim() : answerIndex === null)) return;
+    if (copyMode && normalizePassageQuote(copiedAnswer) !== normalizePassageQuote(expectedQuote) && containsPassageQuote(storyPages.join(' '), copiedAnswer)) {
+      setFeedback('That quote is in the passage. Check whether it answers the question, or switch to Choices.');
+      return;
+    }
+    submitted.current = true;
     setLocked(true);
 
-    const isCorrect = selectedIndex === activeQuestion.answerIndex;
+    const isCorrect = copyMode ? normalizePassageQuote(copiedAnswer) === normalizePassageQuote(expectedQuote) : answerIndex === activeQuestion.answerIndex;
+    setLastCorrect(isCorrect);
     const nextScore = score + (isCorrect ? 140 : 0);
     setScore(nextScore);
 
     const nextCorrect = correctCount + (isCorrect ? 1 : 0);
-    const nextLives = sessionState ? lives : Math.max(0, lives - (isCorrect ? 0 : 1));
+    const nextLives = Math.max(0, lives - (isCorrect ? 0 : 1));
     const nextQuestionIndex = questionIndex + 1;
 
     if (isCorrect) {
       setCorrectCount((prev) => prev + 1);
-      setFeedback('Good reading.');
+      setFeedback(layoutPreset === 'text-detective' ? 'Clue solved! The answer is in the case file.' : 'Good reading.');
       emitMiniGameSessionEvent(sessionEvents, 'correct_answer', {
         score: nextScore,
         metadata: { questionId: activeQuestion.id, questionIndex },
@@ -163,8 +193,8 @@ const EnglishReadingShell: React.FC<EnglishReadingShellProps> = ({
     });
 
     setStatus('resolved');
-    queueAdvance(nextQuestionIndex, nextCorrect, nextScore, nextLives);
-  }, [activeQuestion, correctCount, lives, locked, questionIndex, queueAdvance, score, selectedIndex, sessionEvents, sessionState]);
+    queueAdvance(nextQuestionIndex, nextCorrect, nextScore, sessionState ? lives : nextLives);
+  }, [activeQuestion, copiedAnswer, copyMode, correctCount, expectedQuote, isBookOpen, layoutPreset, lives, locked, questionIndex, queueAdvance, score, selectedIndex, sessionEvents, sessionState, storyPages]);
 
   const headerSubtitle = useMemo(() => (
     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -178,48 +208,79 @@ const EnglishReadingShell: React.FC<EnglishReadingShellProps> = ({
   ), [lives, questionIndex, sessionQuestions.length]);
 
   const isResolved = status === 'resolved' || status === 'complete' || status === 'gameover';
-  const canSubmit = status === 'playing' && selectedIndex !== null && !locked;
+  const canSubmit = status === 'playing' && (copyMode ? Boolean(copiedAnswer.trim()) : selectedIndex !== null) && !locked;
+  const passagePages = storyPages.flatMap((page) => paginatePassage(page));
+  const { bindChoice, dragToken } = useDragCast({
+    targetSelector: detective ? '.detective-file-slot' : '.lexcoria-scene-book',
+    disabled: status !== 'playing' || locked || isBookOpen || copyMode,
+    onSelect: setSelectedIndex,
+    onCast: (index) => {
+      setSelectedIndex(index);
+      handleSubmit(index);
+    },
+  });
 
   return (
     <GameScreenLayout
-      className="english-game-layout english-reading-layout"
+      className={`english-game-layout english-reading-layout${copyMode ? ' detective-quote-layout' : ''}`}
+      production={<Folio action={canSubmit && !isBookOpen && {label:"Focus the lens",move:'lift',perform:handleSubmit}} load={selectedIndex !== null || copiedAnswer ? 1 : 0} choice={selectedIndex ?? -1}
+        progress={correctCount / sessionQuestions.length} paused={isBookOpen} />}
+      showEncounter={!copyMode}
+      quest={{ current: questionIndex, total: sessionQuestions.length, correct: correctCount }}
+      onCast={copyMode ? undefined : () => handleSubmit()}
+      castReady={canSubmit && !isBookOpen}
       main={(
-        <div className="relative flex h-full min-h-0 flex-col gap-3 overflow-hidden pb-1 md:gap-4">
+        <div data-drag-stage data-question-id={activeQuestion?.id} className={`relative flex h-full min-h-0 flex-col gap-3 overflow-hidden pb-1 md:gap-4 ${detective ? 'detective-case' : ''}`}>
           <ReadingBookOverlay
             title={storyTitle}
             isOpen={isBookOpen}
             onOpen={() => setIsBookOpen(true)}
             onClose={() => setIsBookOpen(false)}
-          >
-            <p className="english-passage-guide">Tap lines to mark evidence. Marks stay when you close the book.</p>
-            {storyPages.join('\n\n').split('\n').map((line, index) => line.trim() ? (
-              <button
-                key={`${index}-${line}`}
-                type="button"
-                data-button-skin="none"
-                className={`english-passage-line ${highlightedLines.includes(index) ? 'english-passage-line--marked' : ''}`}
-                aria-pressed={highlightedLines.includes(index)}
-                onClick={() => setHighlightedLines((previous) => (
-                  previous.includes(index) ? previous.filter((entry) => entry !== index) : [...previous, index]
-                ))}
-              >
-                {line}
-              </button>
-            ) : <div key={`break-${index}`} className="english-passage-break" aria-hidden="true" />)}
-          </ReadingBookOverlay>
+            markedCount={highlightedLines.length}
+            launchLabel={layoutPreset === 'text-detective' ? 'Open case file' : undefined}
+            progressLabel={layoutPreset === 'text-detective' ? `${correctCount}/${sessionQuestions.length} clues solved` : undefined}
+            pages={passagePages.map((page, pageIndex) => (
+              <div key={`${storyTitle}-${pageIndex}`}>
+                <p className="english-passage-guide">Tap a sentence to mark a clue. Your marks stay as you turn pages.</p>
+                {page.split('\n').flatMap(line => line.trim() ? splitPassageSentences(line) : ['']).map((line, lineIndex) => {
+                  const markIndex = pageIndex * 1000 + lineIndex;
+                  return line.trim() ? (
+                    <button
+                      key={markIndex}
+                      type="button"
+                      data-button-skin="none"
+                      className={`english-passage-line ${highlightedLines.includes(markIndex) ? 'english-passage-line--marked' : ''}`}
+                      aria-pressed={highlightedLines.includes(markIndex)}
+                      onClick={() => setHighlightedLines((previous) => (
+                        previous.includes(markIndex) ? previous.filter((entry) => entry !== markIndex) : [...previous, markIndex]
+                      ))}
+                    >
+                      {line}
+                    </button>
+                  ) : <div key={markIndex} className="english-passage-break" aria-hidden="true" />;
+                })}
+              </div>
+            ))}
+          />
 
           <GameQuestionCard title={title} subtitle={headerSubtitle}>
             <div className="space-y-2">
-              <div className="text-[10px] font-black uppercase tracking-[0.22em] text-cyan-100/75">
+              {!detective ? <div className="text-[10px] font-black uppercase tracking-[0.22em] text-cyan-100/75">
                 {activeQuestion?.prompt}
-              </div>
+              </div> : null}
               <div className="text-base font-semibold text-white md:text-lg">
                 {activeQuestion?.question}
               </div>
+              {copyMode && feedback ? <p className="detective-quote-feedback" role="status">{feedback}</p> : null}
             </div>
           </GameQuestionCard>
+          {detective && !copyMode ? <div className="detective-file-slot" data-file-state={isResolved ? lastCorrect ? 'filed' : 'rejected' : selectedIndex !== null ? 'loaded' : 'empty'} data-workbench>
+            <Archive aria-hidden="true" /><strong>{isResolved ? lastCorrect ? 'Clue filed!' : 'Check the ticked clue' : selectedIndex === null ? 'Drop clue here' : 'Clue ready'}</strong>
+            <span className="sr-only" role="status">{feedback}</span>
+            <div className="detective-case-tabs" aria-label={`${correctCount} clues filed`}>{sessionQuestions.map((question, index) => <i key={question.id} data-filed={index < correctCount}>{index < correctCount ? <Check aria-hidden="true" /> : null}</i>)}</div>
+          </div> : null}
 
-          <div className="grid grid-cols-2 gap-2 md:gap-3">
+          {copyMode ? <PassageQuotePicker key={activeQuestion.id} passage={storyPages.join('\n\n')} quote={expectedQuote} disabled={locked || isBookOpen} onSelect={setCopiedAnswer} /> : <div className="grid grid-cols-2 gap-2 md:gap-3">
             {(activeQuestion?.choices ?? []).map((choice, index) => {
               const isSelected = selectedIndex === index;
               const isCorrect = activeQuestion ? index === activeQuestion.answerIndex : false;
@@ -239,30 +300,29 @@ const EnglishReadingShell: React.FC<EnglishReadingShellProps> = ({
                   key={`${activeQuestion?.id ?? 'q'}-${choice}`}
                   type="button"
                   disabled={locked || status !== 'playing'}
-                  onClick={() => {
-                    if (locked || status !== 'playing') return;
-                    setSelectedIndex(index);
-                  }}
+                  {...bindChoice(index, choice)}
                   className={[
                     'sats-answer-btn',
+                    'lexcoria-draggable-choice',
                     'transition-[transform,filter] duration-150',
                     'disabled:cursor-not-allowed disabled:opacity-70',
                     surfaceClass,
                   ].join(' ')}
                 >
-                  <div className="text-xs font-black uppercase tracking-[0.18em] text-cyan-100/70">
+                  {!detective ? <div className="text-xs font-black uppercase tracking-[0.18em] text-cyan-100/70">
                     Option {index + 1}
-                  </div>
+                  </div> : null}
                   <div className="mt-1 text-lg font-black text-white md:text-xl">
-                    {choice}
+                    {detective && showCorrect ? <Check className="detective-proof" aria-label="Correct" /> : null}{choice}
                   </div>
                 </button>
               );
             })}
-          </div>
+          </div>}
+          {dragToken}
 
-          {feedback ? (
-            <FeedbackStrip tone={status === 'resolved' && selectedIndex === activeQuestion?.answerIndex ? 'success' : 'neutral'}>
+          {feedback && !copyMode && !detective ? (
+            <FeedbackStrip tone={status === 'resolved' && lastCorrect ? 'success' : 'neutral'}>
               {feedback}
             </FeedbackStrip>
           ) : null}
@@ -275,8 +335,13 @@ const EnglishReadingShell: React.FC<EnglishReadingShellProps> = ({
             disabled={!canSubmit || isBookOpen}
             className="h-14 w-full rounded-2xl text-base md:h-16 md:flex-1 md:text-lg"
           >
-            {status === 'playing' ? 'Submit' : '...'}
+            {status === 'playing' ? detective ? 'File clue' : 'Submit' : detective ? lastCorrect ? 'Solved!' : 'Clue missed' : '...'}
           </PrimaryActionButton>
+          {canCopy ? <SecondaryActionButton disabled={locked || isBookOpen} onClick={() => {
+            setCopiedAnswer('');
+            setFeedback('');
+            setCopyMode(previous => !previous);
+          }}>{copyMode ? 'Choices' : 'Copy answer'}</SecondaryActionButton> : null}
           <SecondaryActionButton
             onClick={onBack}
             className="h-14 w-full rounded-2xl text-base md:h-16 md:w-auto md:px-8 md:text-lg"

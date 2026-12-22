@@ -1,0 +1,138 @@
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-shell-host[data-blueprint='tense_trials'] { background-position: 48% bottom !important; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-shell-host[data-blueprint='cohesion_connector'] { background-position: 56% bottom !important; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-shell-host[data-blueprint='inference_island'] { background-position: 35% bottom !important; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-shell-host[data-blueprint='punctuation_mastery'] { background-position: 37% bottom !important; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-shell-host:is([data-blueprint='author_intent_arena'], [data-blueprint='sentence_surgery']) { background-position: center 59% !important; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-shell-host[data-blueprint='formal_fixer'] { background-position: center bottom !important; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-shell-host[data-blueprint='compare_contrast_canyon'] { background-position: center 41% !important; }
+
+#root .screen-gameplay .game-shell-host[data-blueprint='grammar_gauntlet'] .manuscript-book {
+  border-color: #d9af6e;
+  background: radial-gradient(ellipse at 44% 20%, #fff5dc, #e4be8a 100%);
+  box-shadow: inset 0 0 0 2px #ffedbd, inset 5px 0 #b58456, 0 5px 0 #654337, 0 7px 12px #291d25a0;
+}
+
+.game-shell-host[data-blueprint='tense_trials'] .tense-battle-scene {
+  background: transparent !important;
+  box-shadow: none;
+}
+
+.game-shell-host[data-blueprint='tense_trials'] .tense-battle-scene::before {
+  content: '';
+  position: absolute;
+  inset: 10% 23% 5% 27%;
+  pointer-events: none;
+  background: var(--lexcoria-royal-setpiece) center bottom / contain no-repeat;
+  filter: drop-shadow(0 5px 3px #1e251dae);
+}
+
+.game-shell-host[data-blueprint='tense_trials'] .tense-battle-scene[data-outcome='success']::before {
+  filter: drop-shadow(0 0 7px #b6f2b5ab);
+}
+
+.game-shell-host[data-blueprint='cohesion_connector'] .variety-objective > svg {
+  height: min(38%, 60px);
+  color: #ffecb2;
+  filter: drop-shadow(0 0 6px #f8a259b5);
+}
+
+.game-shell-host[data-blueprint='word_meaning_woods'] .variety-prop-art {
+  opacity: 0;
+}
+
+.game-shell-host[data-blueprint='word_meaning_woods'] .variety-objective::before {
+  content: '';
+  position: absolute;
+  inset: 36px 0 0;
+  pointer-events: none;
+  background: var(--lexcoria-royal-setpiece) center bottom / contain no-repeat;
+  filter: drop-shadow(0 4px 4px #091f17d1);
+}
+
+.game-shell-host[data-blueprint='summit_summariser'] .variety-mountain {
+  background: none;
+  border-color: transparent;
+}
+
+.game-shell-host[data-blueprint='summit_summariser'] .variety-ledge {
+  background: linear-gradient(#d9dfd5 0 2px, #8b9fa5 3px 5px, #445b6e 6px);
+  box-shadow: 0 4px 5px #152e46a3;
+}
+
+.game-shell-host[data-blueprint='summit_summariser'] .variety-ground,
+.game-shell-host[data-blueprint='word_meaning_woods'] .variety-ground,
+.game-shell-host[data-blueprint='cohesion_connector'] .variety-ground {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.game-shell-host[data-blueprint='fact_or_fiction_forge'] .reading-mission-scene {
+  background: transparent !important;
+}
+
+@media (orientation: portrait) and (min-height: 660px) {
+  .game-shell-host:is([data-blueprint='inference_island'], [data-blueprint='compare_contrast_canyon']) .reading-mission-scene {
+    max-height: none;
+  }
+
+  .game-shell-host:is([data-blueprint='inference_island'], [data-blueprint='compare_contrast_canyon']) .reading-mission-hero {
+    width: clamp(64px, 26%, 128px);
+    height: min(77%, 180px);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .game-shell-host[data-blueprint='cohesion_connector'] .variety-scene {
+    display: block;
+    order: 1;
+  }
+}
+
+.game-shell-host[data-blueprint='clause_crusher'] .bridge-river-haze {
+  background: radial-gradient(ellipse, #cbf4f064, transparent 69%);
+}
+
+#root .screen-gameplay [data-game='word_class_wars'] .word-class-empty-slot {
+  background: radial-gradient(ellipse at top, #21706b, #112d42 76%);
+  box-shadow: inset 0 0 0 2px #ae8b5485, inset 0 2px 7px #061d25;
+}
+
+#root .screen-gameplay [data-game='spellbound_forge'] .revision-dictation-bench {
+  --lexcoria-play-surface: radial-gradient(ellipse at 60% 90%, #733c32, #302d39 65%);
+}
+
+@media (orientation: portrait) {
+  #root .screen-gameplay [data-game='spellbound_forge'] .revision-dictation-bench {
+    grid-template-columns: minmax(0, 1fr) minmax(102px, 34%);
+    padding-inline: 10px;
+  }
+
+  #root .screen-gameplay [data-game='spellbound_forge'] .revision-reader-toggle {
+    max-width: none;
+    font-size: 14px;
+    line-height: 1.2;
+    text-align: center;
+  }
+}
+
+#root .screen-gameplay [data-game='noun_phrase_builder'] .lexcoria-phrase-slots {
+  background: repeating-linear-gradient(91deg, #ffebac0e 0 1px, transparent 1px 19px),
+    linear-gradient(150deg, #767067, #414751 42%, #4e3c35);
+  box-shadow: inset 0 0 0 2px #282d33, inset 0 3px #c6b89982, 0 4px #463524;
+}
+
+#root .screen-gameplay [data-game='voice_switch_vault'] .adventure-order-track {
+  background: radial-gradient(ellipse at 50% 0, #796791, #302e50 67%);
+  box-shadow: inset 0 0 0 2px #292440, inset 0 2px #d3a9d086;
+}
+
+#root .screen-gameplay [data-game='trial_of_reading'] :is(.revision-writing-bench, .revision-paper-options) {
+  background: linear-gradient(90deg, #693b34 0 4px, #b86850 4px 6px, #164b59 7px, #123845 18%, #152f42);
+  box-shadow: inset 0 0 0 1px #daa771, inset 0 2px #ffeec75e, 0 4px #352636;
+}
+
+#root .screen-gameplay [data-game='trial_of_gps'] :is(.revision-dictation-bench, .revision-paper-options, .revision-writing-bench) {
+  --lexcoria-play-surface: linear-gradient(150deg, #234f72, #14294b 58%, #203550);
+  box-shadow: inset 0 0 0 1px #d9ad68, inset 0 2px #ffe7b36e, 0 4px #382e36;
+}

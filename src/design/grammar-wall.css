@@ -1,0 +1,162 @@
+/* The live sentence is masonry: every word occupies a whole brick in a
+   continuous running bond, rather than a card laid over a wall picture. */
+#root .app-viewport.screen-gameplay:has(.grammar-wall-layout[data-game='grammar_gauntlet']) .legend-hud-title {
+  white-space: nowrap;
+}
+@media (max-width: 360px) {
+  #root .app-viewport.screen-gameplay:has(.grammar-wall-layout[data-game='grammar_gauntlet']) .legend-hud-title {
+    font-size: 16px;
+  }
+  #root .app-viewport.screen-gameplay:has(.grammar-wall-layout[data-game='grammar_gauntlet']) .legend-hud-status:has(.legend-hud-lives) {
+    flex-basis: 60px;
+  }
+}
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] {
+  display: flex !important;
+  flex-direction: column;
+  width: 100%;
+  max-width: 900px;
+  gap: 10px !important;
+  padding-inline: 4px;
+}
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] > .game-screen-top { flex: 0 0 auto; width: 100%; padding: 0 !important; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] > .game-screen-main { flex: 1 1 0; min-height: 0; width: 100%; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .game-question-card { min-height: 0 !important; padding: 14px 22px !important; }
+.grammar-wall-layout .game-question-card-inner { text-align: center; }
+.grammar-wall-layout .game-question-card-title-strip { display: none; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-prompt { margin: 0; text-align: center; text-wrap: balance; font-size: 18px !important; line-height: 1.3 !important; }
+#root .screen-gameplay .grammar-wall-main { height: 100%; min-height: 0; position: relative; display: flex; flex-direction: column; gap: 8px; }
+.grammar-wall-controls { display: grid; gap: 8px; }
+.grammar-wall-scene { flex: 1 1 0; min-height: 0; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 18px; isolation: isolate; }
+.grammar-wall-masonry {
+  display: grid;
+  grid-template-rows: repeat(var(--wall-course-count), minmax(48px, 1fr));
+  width: min(92%, 660px);
+  height: calc(var(--wall-course-count) * 48px);
+  max-height: 260px;
+  gap: 0;
+  padding: 0;
+  background: transparent;
+  filter: drop-shadow(0 4px 3px #37251655);
+}
+.grammar-wall-course { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; min-width: 0; min-height: 0; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-brick {
+  position: relative;
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 48px;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 7px clamp(5px, 1.6vw, 9px);
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: url('../assets/english/grammar-wall/word-brick.png') center / 104% 139% no-repeat #c9b18a !important;
+  box-shadow: none !important;
+  color: #29170d !important;
+  font: 700 clamp(15px, 4.1vw, 22px) / 1.2 var(--font-inscription);
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: none;
+  text-shadow: 0 1px 0 #ffe8bb, 0 -.5px #6e421f88;
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none;
+  overflow: visible;
+}
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-half { grid-column: span 1; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-brick::before,
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-brick::after { display: none !important; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-brick[data-empty='true'] {
+  background: url('../assets/english/grammar-wall/brick-opening-v2.png') center / 105% 155% no-repeat transparent !important;
+  color: transparent !important;
+  text-shadow: none;
+}
+.grammar-wall-word { display: block; max-width: 100%; overflow-wrap: normal; hyphens: none; }
+.grammar-wall-brick[data-empty='true'] .grammar-wall-word { opacity: .8; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] button.grammar-wall-brick { cursor: pointer; touch-action: manipulation; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] button.grammar-wall-brick:focus-visible { outline: 3px solid #fff3a5; outline-offset: -5px; z-index: 2; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-brick.sats-answer-btn--selected:not([data-empty='true']) { box-shadow: inset 0 0 0 3px #fff1b6 !important; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-brick.sats-answer-btn--correct { box-shadow: inset 0 0 0 3px #236645 !important; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-brick.sats-answer-btn--incorrect { box-shadow: inset 0 0 0 3px #8e2420 !important; }
+.grammar-wall-hammer { position: absolute; width: 100px; height: 100px; max-width: none; object-fit: contain; left: 26%; top: -50px; z-index: 5; pointer-events: none; transform-origin: 85% 85%; animation: grammar-wall-strike 440ms ease-in both; }
+.grammar-wall-inscription { align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 14px 18px; background: #e5c9a1; box-shadow: inset 0 0 0 4px #b18452; color: #2c1b12; font-family: var(--font-inscription); text-align: center; text-shadow: 0 1px #fff1cfaa; }
+.grammar-wall-inscription > p { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.grammar-wall-chosen-answer { padding-top: 8px; border-top: 1px solid #9c774e; font-size: 17px; line-height: 1.3; }
+.grammar-wall-main[data-round-kind='challenge'] .grammar-wall-masonry { height: auto; grid-template-rows: 44px minmax(94px, auto) 44px; max-height: none; }
+.grammar-wall-status { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; min-height: 30px; padding: 4px 10px; color: #fff6dc; border-radius: 7px; background: #103b45f2; text-align: center; font-size: 15px; line-height: 1.25; }
+.grammar-wall-status[data-result='success'] { background: #20513f; }
+.grammar-wall-status[data-result='miss'] { background: #653126; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-choices { flex: 0 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(52px, auto); gap: 8px; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-choices .sats-answer-btn { min-height: 52px !important; height: 100% !important; padding: 9px 14px !important; font-size: 17px !important; line-height: 1.25 !important; text-align: center; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-choices .grammar-wall-choice {
+  border: 0 !important; border-radius: 0 !important;
+  background: url('../assets/english/grammar-wall/word-brick.png') center / 104% 139% no-repeat !important;
+  color: #29170d !important; box-shadow: none !important;
+  font-family: var(--font-inscription);
+  text-shadow: 0 1px #ffe8bb, 0 -.5px #6e421f88;
+  transform: none !important; animation: none !important;
+}
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-choices .grammar-wall-choice::before,
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-choices .grammar-wall-choice::after { display: none !important; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-choice.sats-answer-btn--selected { outline: 3px solid #fff0b8; outline-offset: -4px; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-choice.sats-answer-btn--correct { outline: 3px solid #236645; outline-offset: -4px; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-choice.sats-answer-btn--incorrect { outline: 3px solid #8e2420; outline-offset: -4px; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-choices .sats-answer-btn > span { font: inherit !important; color: inherit !important; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-choices .sats-answer-btn:disabled { opacity: .85 !important; }
+.grammar-wall-actions { display: flex; justify-content: center; }
+.grammar-wall-actions > button { min-height: 48px; width: min(100%, 420px); }
+@keyframes grammar-wall-strike { 0% { opacity: 0; transform: rotate(-55deg) translate(10px, -12px); } 15% { opacity: 1; } 48% { opacity: 1; transform: rotate(18deg) translate(-18px, 12px); } 70% { opacity: 1; transform: rotate(0deg); } 100% { opacity: 0; transform: rotate(-20deg) translate(20px, -10px); } }
+@media (orientation: portrait) and (max-height: 700px) {
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] { gap: 6px !important; }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .game-question-card { padding: 9px 18px !important; }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-prompt { font-size: 16px !important; }
+  .grammar-wall-layout .question-subtitle { font-size: 12px !important; margin-top: 2px; }
+  #root .screen-gameplay .grammar-wall-main { gap: 5px; }
+  .grammar-wall-controls { gap: 5px; }
+  .grammar-wall-top-course, .grammar-wall-base-course { display: none; }
+  .grammar-wall-masonry { grid-template-rows: repeat(calc(var(--wall-course-count) - 2), minmax(48px, 1fr)); height: calc((var(--wall-course-count) - 2) * 48px); min-height: calc((var(--wall-course-count) - 2) * 48px); max-height: 200px; }
+  .grammar-wall-scene { padding-bottom: 7px; }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-choices { gap: 5px; grid-auto-rows: minmax(48px, auto); }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-choices .sats-answer-btn { min-height: 48px !important; padding: 6px 9px !important; font-size: 15px !important; }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-main:is([data-round-kind='repair'], [data-round-kind='transfer']) .grammar-wall-choices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-main:is([data-round-kind='repair'], [data-round-kind='transfer']) .grammar-wall-choice { padding-inline: 6px !important; font-size: 14px !important; }
+  .grammar-wall-status { min-height: 26px; font-size: 13px; }
+  .grammar-wall-inscription { padding: 10px 12px; }
+  .grammar-wall-inscription > p { font-size: 16px; }
+  .grammar-wall-chosen-answer { font-size: 14px; }
+  .grammar-wall-main[data-round-kind='challenge'] .grammar-wall-masonry { grid-template-rows: minmax(94px, auto); }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] { gap: 5px !important; }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .game-question-card { padding: 7px 16px !important; }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .game-question-card-inner { display: flex !important; flex-direction: row; align-items: center; justify-content: center; gap: 14px; }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .question-subtitle { margin: 0 !important; white-space: nowrap; }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-prompt { font-size: 16px !important; }
+  #root .screen-gameplay .grammar-wall-main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 12px; }
+  .grammar-wall-scene { height: 100%; justify-content: center; padding: 0; }
+  .grammar-wall-controls { min-width: 0; min-height: 0; align-self: center; gap: 4px; }
+  .grammar-wall-status { font-size: 12px; min-height: 24px; }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-choices { gap: 5px; grid-auto-rows: minmax(48px, auto); }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-choices .sats-answer-btn { min-height: 48px !important; padding: 5px 8px !important; font-size: 14px !important; }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-main:is([data-round-kind='repair'], [data-round-kind='transfer']) .grammar-wall-choices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-main:is([data-round-kind='repair'], [data-round-kind='transfer']) .grammar-wall-choice { padding-inline: 5px !important; }
+  #root .screen-gameplay .grammar-wall-main[data-round-kind='challenge'] { grid-template-rows: auto minmax(0, 1fr) 48px; row-gap: 4px; }
+  .grammar-wall-main[data-round-kind='challenge'] .grammar-wall-controls { display: contents; }
+  .grammar-wall-main[data-round-kind='challenge'] .grammar-wall-status { grid-area: 1 / 1; }
+  .grammar-wall-main[data-round-kind='challenge'] .grammar-wall-scene { grid-area: 2 / 1 / -1; }
+  .grammar-wall-main[data-round-kind='challenge'] .grammar-wall-choices { grid-area: 1 / 2 / 3; align-self: center; }
+  .grammar-wall-main[data-round-kind='challenge'] .grammar-wall-actions { grid-area: 3 / 2; }
+  .grammar-wall-top-course, .grammar-wall-base-course { display: none; }
+  .grammar-wall-masonry { grid-template-rows: repeat(calc(var(--wall-course-count) - 2), minmax(48px, 1fr)); height: calc((var(--wall-course-count) - 2) * 48px); }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-brick { font-size: 14px !important; padding: 6px; }
+  .grammar-wall-inscription { gap: 6px; padding: 9px 12px; }
+  .grammar-wall-inscription > p { font-size: 16px; }
+  .grammar-wall-chosen-answer { font-size: 14px; }
+  .grammar-wall-main[data-round-kind='challenge'] .grammar-wall-masonry { grid-template-rows: minmax(94px, auto); }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .grammar-wall-layout[data-game='grammar_gauntlet'] .grammar-wall-actions > button { min-height: 48px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .grammar-wall-hammer { display: none; } }

@@ -1,0 +1,170 @@
+/* The view through the frame changes with each clearing. Keep artwork outside the
+   hit-testing layer so there is a single control per toy, lily or star. */
+.wellbeing-shell {
+  --grove: url('../folio/grove/grove.webp');
+  --grove-metal: #e6b75c;
+  background: linear-gradient(#06142444,#051721a8),var(--grove) center / cover;
+}
+[data-calm-game='Peaceful Pond'], [data-path='peaceful_pond'] { --grove:url('../folio/grove/lake.webp'); }
+[data-calm-game='Bubble Breath'], [data-path='breathing_bloom'] { --grove:url('../folio/grove/night.webp'); }
+[data-calm-game='Star Path'], [data-path='constellation_connect'] { --grove:url('../folio/grove/starscape.webp'); }
+[data-calm-game='Worry Balloon'], [data-path='thought_sort'] { --grove:url('../folio/grove/balloon.webp'); }
+[data-calm-game='Leaf Drift'], [data-path='leaf_drift'] { --grove:url('../folio/grove/leaves.webp'); }
+[data-calm-game='Sleepy Room'], [data-path='candle_calm'] { --grove:url('../folio/grove/inn.webp'); }
+.wellbeing-shell .wellbeing-panel {
+  width:100%; max-width:1100px; align-self:center; border:2px solid var(--grove-metal);
+  background:linear-gradient(#0a1d3044, #06142616 75%,#03142566),var(--grove) center / cover;
+  box-shadow:0 4px 16px #02061899; border-radius:18px;
+}
+.wellbeing-shell .wellbeing-heading {
+  color:#fff4d4; background:linear-gradient(#046174,#04293a);
+  border-bottom:1px solid var(--grove-metal); text-shadow:0 2px 2px #021323;
+}
+.wellbeing-heading h1 { font-size:clamp(18px,3.6vmin,28px); }
+.wellbeing-heading p { font-size:clamp(14px,2.7vmin,21px); color:white; }
+.wellbeing-heading progress { width:clamp(52px,20vw,155px); color:#ffdb70; }
+.wellbeing-heading progress::-webkit-progress-bar { background:#04192d; border-radius:10px; }
+.wellbeing-heading progress::-webkit-progress-value { background:linear-gradient(#fff9be,#ffb84b); border-radius:10px; }
+.wellbeing-scene .grove-paths {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr));
+  padding:clamp(6px,2cqmin,20px); gap:clamp(6px,2cqmin,18px); background:#031c28aa;
+}
+.wellbeing-scene .grove-paths .wellbeing-hub-activity {
+  display:grid; grid-template-rows:minmax(0,1fr) auto auto; justify-items:center; align-items:center;
+  position:relative; min-width:0; padding:4px 3px clamp(4px,1.5cqmin,12px);
+  background:linear-gradient(#0317271c 20%, #062739ab 55%,#032534 85%),var(--grove) center / cover;
+  border-radius:clamp(10px,3cqmin,24px); border:1.5px solid var(--grove-metal);
+  color:#fff4d4; text-shadow:0 2px 2px #021323; box-shadow:inset 0 1px #fff4c9aa,0 3px 3px #0006;
+  font-size:clamp(15px,4.2cqmin,25px); line-height:1.12; text-align:center;
+}
+.grove-paths .wellbeing-hub-activity img {
+  display:block; width:96%; height:100%; min-height:0; object-fit:contain; filter:drop-shadow(0 3px 3px #0009);
+}
+.grove-paths .wellbeing-hub-activity span { font-size:.8em; color:#acefef; line-height:1.2; }
+.grove-paths .wellbeing-hub-activity:active { filter:brightness(1.25); }
+.grove-caption, .balloon-words {
+  margin:0; position:absolute; bottom:clamp(6px,4cqh,24px); left:50%; translate:-50% 0;
+  max-width:min(92%,540px); width:fit-content; text-align:center; text-wrap:balance;
+  font-size:clamp(14px,4cqmin,22px); line-height:1.22; border:1px solid #ffdb89;
+  border-radius:14px; padding:8px 15px; background:#052338f5; color:#fff3d0; box-shadow:0 4px 7px #02142177;
+}
+.bubble-pool,.nursery-floor,.grove-leaves,.grove-pond,.grove-sky,.thought-balloon-stage { position:relative; isolation:isolate; touch-action:none; }
+.bubble-pool,.nursery-floor { display:grid; place-items:center; }
+.wellbeing-scene .breathing-orb {
+  position:relative; width:min(80cqw,68cqh); height:min(80cqw,68cqh); margin-bottom:10cqh;
+  background:radial-gradient(ellipse,#7bfdfeb3,transparent 68%);
+}
+.wellbeing-scene :is(.grove-toy,.grove-cradle,.grove-leaf) {
+  display:grid; place-items:center; padding:0; background:none; border:0; box-shadow:none; align-self:center; justify-self:center;
+}
+.grove-toy img,.grove-cradle img,.grove-leaf img {
+  display:block; min-height:0; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 4px 3px #100815aa); pointer-events:none;
+}
+.wellbeing-scene .grove-cradle { position:relative; width:48%; height:min(54cqw,82cqh); opacity:1; }
+.wellbeing-scene .grove-cradle:enabled img { filter:drop-shadow(0 0 8px #ffed95); }
+.grove-toys { position:absolute; inset:0; display:grid; grid-template-columns:26% 48% 26%; grid-template-rows:repeat(3,minmax(0,1fr)); pointer-events:none; }
+.wellbeing-scene .grove-toy {
+  width:min(25cqw,30cqh); height:min(25cqw,30cqh); pointer-events:auto;
+  background:radial-gradient(#ffe587aa,transparent 68%); transition:opacity .25s, scale .3s;
+}
+.grove-toys .grove-toy:disabled { opacity:0; scale:.4; pointer-events:none; }
+.grove-sky { background:linear-gradient(#07132d40,#060c2755); }
+.grove-sky svg { filter:drop-shadow(0 0 4px #17e7ff); }
+.wellbeing-scene .grove-sky .calm-star-target {
+  display:grid; padding:0; place-items:center; width:clamp(48px,15cqmin,90px); height:clamp(48px,15cqmin,90px);
+  color:#fffada!important; background:#05153599 url('../folio/stills/haven-pathstar.webp') center / contain no-repeat!important;
+  border:1px solid #f3cf7877!important; font-size:clamp(18px,5cqmin,30px); font-weight:bold;
+  text-shadow:0 2px 3px #0b112a,1px 0 2px #0b112a,-1px 0 2px #0b112a;
+}
+.wellbeing-scene .grove-sky .calm-star-target[aria-current='step'] {
+  border:2px solid #ffec96!important; box-shadow:0 0 15px #ffce45;
+}
+.wellbeing-scene .grove-sky .calm-star-target[data-lit='true'] {
+  color:white!important; background-color:#008a9f!important; box-shadow:0 0 15px #42fbff;
+}
+.grove-glow {
+  position:absolute; width:54%; height:52%; bottom:0; left:23%;
+  background:radial-gradient(closest-side, #fff6aaed, #ffcf3877 50%, transparent);
+}
+.wellbeing-scene .grove-leaf {
+  position:absolute; width:clamp(48px,24cqmin,150px); height:clamp(48px,24cqmin,150px);
+  translate:-50% -50%; transition:left .5s ease,top .58s ease,scale .5s ease,opacity .5s ease;
+}
+.wellbeing-scene .grove-leaf[data-dragging='true'] { transition:none; }
+.grove-arrival { pointer-events:none; position:absolute; translate:-50% -50%; width:clamp(48px,24cqmin,150px); }
+.grove-pond { background:linear-gradient(#07576787,#033f5996); }
+.grove-pond>img { position:absolute; width:clamp(36px,17cqmin,120px); pointer-events:none; filter:drop-shadow(0 5px 3px #03263288); }
+.wellbeing-scene :is(.pond-ring,.pond-pad),.pond-ripple {
+  display:grid; place-items:center; padding:0; position:absolute; translate:-50% -50%; width:clamp(48px,19cqmin,108px); height:clamp(48px,19cqmin,108px);
+  border-radius:50%; border:2px dashed #fff7cd; color:white; font-size:clamp(18px,6cqmin,32px); font-weight:bold;
+  background:#0527399e; text-shadow:0 2px 3px #061621,0 0 5px #022811;
+}
+.grove-pond .pond-ring[data-ready='true'] { border-style:solid; background-color:#0c604d; box-shadow:0 0 16px #ffd564; }
+.grove-pond .pond-pad,.grove-pond .pond-ring:disabled {
+  border:0; background:transparent url('../folio/grove/lily-pad.png') center / contain no-repeat;
+  opacity:1; filter:drop-shadow(1px 4px 2px #00363c88);
+}
+.grove-pond .pond-pad[aria-pressed='true'] { filter:drop-shadow(0 0 6px #ffd34f); }
+.grove-pond .pond-ring:disabled { color:transparent; text-shadow:none; pointer-events:none; }
+.grove-pond .pond-ripple { pointer-events:none; border:2px solid #b3fffc; background:none; animation:grove-ring .8s ease-out both; }
+@keyframes grove-ring { from {scale:.3} to { scale:2.4; opacity:0;} }
+.wellbeing-scene .thought-layout {
+  grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto;
+  gap:5px; padding:clamp(5px,2cqmin,16px); background:linear-gradient(#012b4377,transparent 40%,#02183199);
+}
+.thought-layout .thought-words { grid-column:1; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(4px,1.2cqmin,10px); }
+.thought-layout .thought-actions { grid-column:1; grid-row:auto; }
+.thought-layout .thought-actions>div { grid-template-columns:1fr 1fr; }
+.thought-layout .thought-actions p,.thought-layout .thought-actions small { color:white; text-shadow:0 1px 2px #031220; font-weight:600; }
+.thought-layout .thought-actions small[hidden] { display:none; }
+.thought-layout .thought-words button,.thought-layout .thought-actions button {
+  padding:4px 2px; border-radius:12px; background:linear-gradient(#086088,#03263e); color:#fff5d6;
+  font-size:clamp(14px,3.4cqmin,20px); line-height:1.15; border:1px solid var(--grove-metal);
+}
+.thought-layout .thought-words [aria-pressed='true'] { background:linear-gradient(#ffea8d,#ffa42b); color:#032139; }
+.thought-layout .thought-actions button:disabled { background:#132d45; color:#b9c9d2; }
+.balloon-basket { position:relative; width:100%; height:100%; }
+.thought-balloon-stage .balloon-words { padding:3px 9px; bottom:0; font-size:clamp(13px,3cqmin,18px); }
+@container (max-width:370px) {
+  .thought-layout .thought-words { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@container (aspect-ratio >= 1/1) {
+  .wellbeing-scene .grove-paths { grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); }
+}
+@container (max-height:310px) {
+  .wellbeing-scene .grove-paths .wellbeing-hub-activity { grid-template-columns:minmax(0,.7fr) 1fr; grid-template-rows:auto auto; gap:0 2px; padding:2px; }
+  .grove-paths .wellbeing-hub-activity img { grid-row:1 / 3; }
+  .grove-paths .wellbeing-hub-activity strong { align-self:end; }
+  .grove-paths .wellbeing-hub-activity span { align-self:start; }
+  .wellbeing-scene .thought-layout { grid-template-columns:minmax(234px,1.4fr) minmax(72px,.7fr) minmax(112px,.9fr); grid-template-rows:minmax(0,1fr); align-items:center; gap:4px; padding:3px; }
+  .thought-layout .thought-words { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .thought-layout .thought-actions { grid-column:3; grid-row:1; }
+  .thought-layout .thought-actions>div { grid-template-columns:1fr; gap:3px; }
+  .thought-layout .thought-actions p { font-size:13px; }
+  .thought-balloon-stage { align-self:stretch; }
+  .thought-balloon-stage .balloon-words { display:none; }
+  .grove-caption { bottom:4px; padding:5px 10px; }
+}
+/* The result and the two distinct routes out must fit inside the shell overlay. */
+.grove-award {
+  position:relative; display:grid; width:min(100%,380px); max-height:100%; grid-template-rows:minmax(0,1fr) auto auto;
+  padding:clamp(10px,3vmin,22px); gap:clamp(7px,2.2vmin,15px); text-align:center; color:#fff7de;
+  background:linear-gradient(#06213855,#053340 60%),url('../folio/grove/grove.webp') center / cover;
+  border-radius:22px; border:2px solid #eab35b; box-shadow:inset 0 0 0 2px #032838, 0 12px 25px #0007;
+  font-size:clamp(15px,3.3vmin,19px);
+}
+.grove-award .grove-close { position:absolute; z-index:1; top:6px; right:6px; width:46px; height:46px; }
+.grove-medal { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:0; }
+.grove-medal img { max-width:48%; height:clamp(64px,15vh,138px); object-fit:contain; min-height:0; filter:drop-shadow(0 0 12px #fff5a898); }
+.grove-award h2 { font-size:clamp(23px,5vmin,32px); font-weight:800; color:#ffdc80; text-shadow:0 2px 3px #001829; }
+.grove-results { display:grid; gap:5px; color:#fff4d9; line-height:1.25; }
+.grove-results strong { font-size:.95em; color:#baf5e6; }
+.grove-actions { display:grid; gap:8px; }
+.grove-actions button { min-height:48px; padding:6px 15px; font-size:inherit; line-height:1.16; }
+@media (orientation:landscape) and (max-height:540px) {
+  .grove-award { width:min(100%,600px); grid-template-columns:minmax(0,1fr) minmax(0,1.9fr); grid-template-rows:minmax(54px,1fr) auto; }
+  .grove-medal { grid-row:1 / 3; }
+  .grove-results { padding-inline-end:48px; align-content:center; }
+  .grove-actions { grid-template-columns:1fr 1.45fr; gap:5px; }
+  .grove-actions button { padding-inline:6px; }
+}

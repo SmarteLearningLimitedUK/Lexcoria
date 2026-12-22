@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { stillFor } from '../folio/direction';
 import { PlayerData } from '../types';
 import AssetIcon from '../components/AssetIcon';
 import { FramedPanel } from '../layout/ScreenPrimitives';
@@ -9,27 +10,33 @@ interface AchievementTrackerProps {
   onBack: () => void;
 }
 
+const insignia: Record<string,string> = {
+  'first-session':'haven-pathstar', 'ten-sessions':'galleon', 'streak-5':'sigil',
+  'streak-10':'orrery', 'correct-100':'tower', 'topic-fractions':'battlement',
+  'topic-ratio':'evidence', 'island-1':'acropolis', 'shop-first':'coffer', 'coins-2000':'balance',
+};
+
 const AchievementTracker: React.FC<AchievementTrackerProps> = ({ player, onBack }) => {
   const achievements = useMemo(() => (
     ACHIEVEMENT_CATALOG.map((achievement) => {
       const progress = computeAchievementProgress(player, achievement);
-      const earned = (player.achievementState?.earned ?? []).includes(achievement.id);
+      const earned = Boolean(player.achievementState?.earned.includes(achievement.id) || player.achievements?.includes(achievement.id));
       return { ...achievement, progress, earned };
     })
   ), [player]);
 
-  const earnedCount = player.achievementState?.earned?.length ?? 0;
+  const earnedCount = achievements.filter(achievement => achievement.earned).length;
   const totalCount = ACHIEVEMENT_CATALOG.length;
 
   return (
-    <div className="premium-page-root relative flex h-full w-full flex-col overflow-hidden licensed-shell-bg">
+    <div className="folio-achievements premium-page-root relative flex h-full w-full flex-col overflow-hidden licensed-shell-bg">
       <div className="absolute inset-0 bg-slate-950/45" />
 
       <header className="relative z-10 flex items-center justify-between px-4 pb-2.5 pt-[calc(0.75rem+env(safe-area-inset-top))] md:px-8 md:pb-4 md:pt-6">
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={onBack}
+            onClick={onBack} aria-label="Back to map"
             className="ui-icon-button flex h-11 w-11 items-center justify-center p-0 text-white md:h-12 md:w-12"
           >
             <AssetIcon name="back" className="h-5 w-5 md:h-6 md:w-6" />
@@ -52,28 +59,30 @@ const AchievementTracker: React.FC<AchievementTrackerProps> = ({ player, onBack 
           {achievements.map((achievement) => (
             <FramedPanel
               key={achievement.id}
-              className={`rounded-[1rem] border border-cyan-100/20 bg-slate-950/60 px-3 py-2.5 text-white md:rounded-[1.4rem] md:px-4 md:py-3 ${achievement.earned ? 'shadow-[0_12px_22px_rgba(16,185,129,0.15)]' : 'opacity-85'}`}
+              className={`folio-badge rounded-[1rem] border border-cyan-100/20 bg-slate-950/60 px-3 py-2.5 text-white md:rounded-[1.4rem] md:px-4 md:py-3 ${achievement.earned ? 'shadow-[0_12px_22px_rgba(16,185,129,0.15)]' : 'opacity-85'}`}
             >
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 md:h-12 md:w-12">
-                  <AssetIcon name={(achievement.iconKey as any) || 'trophy'} className="h-5 w-5 md:h-6 md:w-6" />
+                <div className="folio-badge-icon" data-owned={achievement.earned}>
+                  <img src={stillFor(insignia[achievement.id])} alt="" draggable={false} />
                 </div>
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <div className="text-base font-black md:text-lg">{achievement.name}</div>
-                  <div className="text-[11px] font-semibold text-white/60 md:text-[12px]">
+                  <div className="folio-badge-copy">
                     {achievement.description}
                   </div>
                   <div className="mt-2">
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-white/10"
+                      role="progressbar" aria-label={achievement.name} aria-valuemin={0} aria-valuemax={achievement.target}
+                      aria-valuenow={achievement.earned ? achievement.target : Math.min(achievement.target,achievement.progress)}>
                       <div
                         className={`h-full rounded-full ${achievement.earned ? 'bg-emerald-300' : 'bg-cyan-300'}`}
                         style={{
-                          width: `${Math.min(100, Math.max(0, (achievement.progress / achievement.target) * 100))}%`,
+                          width: `${achievement.earned ? 100 : Math.min(100, Math.max(0, (achievement.progress / achievement.target) * 100))}%`,
                         }}
                       />
                     </div>
                     <div className="mt-1 text-aaa-micro text-white/50">
-                      {achievement.earned ? 'Earned' : `${achievement.progress} / ${achievement.target}`}
+                      {achievement.earned ? 'Complete' : achievement.metric==='topic_mastery'||achievement.metric==='island_completion' ? `${achievement.progress}% / ${achievement.target}%` : `${achievement.progress} / ${achievement.target}`}
                     </div>
                   </div>
                 </div>

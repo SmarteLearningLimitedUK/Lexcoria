@@ -4,16 +4,19 @@ import path from 'path';
 import { defineConfig, loadEnv } from 'vite';
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, '.', '');
-  const isVercel = process.env.VERCEL === '1';
+  // Lexcoria has one presentation and entry point: the independent iOS app.
+  const ios = true;
+  const env = { ...(ios ? loadEnv('production', '.', 'VITE_') : {}), ...loadEnv(mode, '.', 'VITE_') };
   const buildId = env.VITE_BUILD_ID ?? process.env.VITE_BUILD_ID ?? new Date().toISOString();
 
   return {
     plugins: [react(), tailwindcss()],
-    // Use absolute paths on Vercel to avoid asset resolution issues on rewritten routes.
-    // Keep relative paths for non-Vercel static uploads.
-    base: env.VITE_SITE_EMBED === 'true' ? '/english/play/' : isVercel ? '/' : './',
+    optimizeDeps: { entries: ['index.html'] },
+    base: '/',
     define: {
+      ...(ios ? Object.fromEntries(Object.entries(env).map(([key, value]) => [`import.meta.env.${key}`, JSON.stringify(value)])) : {}),
+      'import.meta.env.VITE_APP_TARGET': JSON.stringify('ios'),
+      ...(ios ? { 'import.meta.env.VITE_SITE_EMBED': 'false', 'import.meta.env.VITE_ALLOW_GAME_PREVIEW': 'false' } : {}),
       'import.meta.env.VITE_BUILD_ID': JSON.stringify(buildId),
     },
     resolve: {
@@ -27,6 +30,7 @@ export default defineConfig(({ mode }) => {
       hmr: process.env.DISABLE_HMR !== 'true',
     },
     build: {
+      outDir: ios ? 'dist-ios' : 'dist',
       rollupOptions: {
         output: {
           manualChunks: {

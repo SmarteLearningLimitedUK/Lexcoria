@@ -1,0 +1,148 @@
+/* English game/overlay adapters. Geometry and artwork are owned by the copied
+   Matharia iOS components. There is no alternate website shell. */
+:root {
+  --shell-safe-top: env(safe-area-inset-top, 0px);
+  --shell-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --shell-safe-left: env(safe-area-inset-left, 0px);
+  --shell-safe-right: env(safe-area-inset-right, 0px);
+  --font-ui: 'Matharia Rounded', sans-serif;
+  --font-display: 'Matharia Rounded', sans-serif;
+  --font-fredoka: 'Matharia Rounded', sans-serif;
+  --legend-label-size: 15px;
+  --legend-body-size: 19px;
+  --legend-question-size: 22px;
+  --legend-ink: #073649;
+  --legend-gold: #f2cc76;
+  --legend-paper: #fff4d5;
+  --legend-cyan: #b6d6db;
+  --legend-muted: #b6d6db;
+  --legend-surface: #043c4b;
+  --legend-edge: #edc266;
+  --legend-shadow: 0 8px 24px #001c3066;
+  --legend-sheen: inset 0 1px #ffffff25;
+}
+html[data-presentation='matharia'] #root .app-viewport.sat-theme-bluegold { color: var(--legend-paper); font-family: 'Matharia Rounded', sans-serif; }
+html[data-presentation='matharia'] #root [data-native-shell] .legend-hud-avatar::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: url('../assets/png/frames/concept_round_rim_v2@2x.webp') center / contain no-repeat;
+}
+html[data-presentation='matharia'] #root [data-native-shell] .legend-map-dock,
+html[data-presentation='matharia'] #root [data-native-shell] .legend-map-dock > div { display: flex; align-items: center; justify-content: center; height: 100%; gap: var(--dock-gap, 4px); }
+html[data-presentation='matharia'] #root [data-native-shell] .legend-map-dock-button {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: var(--dock-footer-height); height: var(--dock-footer-height); min-width: 44px; min-height: 44px; gap: 2px;
+  color: #fff9e6; font: 650 11px / 1 'Matharia Rounded', sans-serif; border: 0; background: none;
+}
+.legend-map-dock-button > .legend-map-dock-icon { width: 24px; height: 24px; object-fit: contain; }
+html[data-presentation='matharia'] #root [data-native-shell] .legend-dock-tile-art { display: block; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.native-choice-art { display: block; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+html[data-presentation='matharia'] #root .app-viewport.sat-theme-bluegold.screen-gameplay[data-native-shell][data-measured-scene] button:has(> .native-choice-art) {
+  position: relative; isolation: isolate; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+  color: #fff4d5 !important;
+  padding-inline: 12px;
+}
+html[data-presentation='matharia'] #root .app-viewport.sat-theme-bluegold.screen-gameplay[data-native-shell][data-measured-scene] button:has(> .native-choice-art)::before { display: none !important; }
+/* The painted rim sits inside the hit area, so answers need their own inset. */
+html[data-presentation='matharia'] #root .app-viewport.sat-theme-bluegold.screen-gameplay[data-native-shell][data-measured-scene] .sats-answer-btn:has(> .native-choice-art) {
+  padding-inline: var(--native-choice-inline-padding, 11px) !important;
+}
+.sats-answer-btn--selected > .native-choice-art { filter: brightness(1.25); }
+.sats-answer-btn--correct > .native-choice-art::after,.sats-answer-btn--incorrect > .native-choice-art::after {
+  content: ''; position: absolute; inset: 8%; border: 3px solid #92ffbd; border-radius: 8px; background: #24ce6b20;
+}
+.sats-answer-btn--incorrect > .native-choice-art::after { border-color: #ff8697; background: #e5406226; }
+html[data-presentation='matharia'] #root .app-viewport.sat-theme-bluegold.screen-gameplay[data-measured-scene] {
+  --concept-safe-top: var(--shell-safe-top);
+  --concept-safe-bottom: var(--shell-safe-bottom);
+  --concept-safe-left: var(--shell-safe-left);
+  --concept-safe-right: var(--shell-safe-right);
+  --font-ui: 'Matharia Rounded', sans-serif;
+  font-family: 'Matharia Rounded', sans-serif;
+}
+html[data-presentation='matharia'] #root .app-viewport.sat-theme-bluegold.screen-gameplay[data-measured-scene] :is(.legend-hud-bar, .legend-dock-button, .matharia-artwork-control, .game-question-card) {
+  isolation: isolate;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html[data-presentation='matharia'] #root .app-viewport.sat-theme-bluegold.screen-gameplay[data-measured-scene] [data-unified-minigame-hud][data-gameplay-docked] .legend-dock-button {
+  border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+}
+html[data-presentation='matharia'] #root .app-viewport.sat-theme-bluegold.screen-gameplay[data-measured-scene] .game-question-card {
+  overflow: visible;
+  padding-inline: clamp(18px, 5%, 34px) !important;
+  padding-block: 17px !important;
+}
+@media (max-height: 650px) {
+  html[data-presentation='matharia'] #root .app-viewport.sat-theme-bluegold.screen-gameplay[data-measured-scene] .game-question-card {
+    padding-block: 13px !important;
+  }
+}
+html[data-presentation='matharia'] #root .app-viewport.sat-theme-bluegold.screen-gameplay[data-measured-scene] .matharia-content-viewport {
+  overflow: hidden;
+}
+html[data-presentation='matharia'] #root .app-viewport.sat-theme-bluegold.screen-gameplay[data-measured-scene] .app-screen-content {
+  left: var(--shell-safe-left); right: var(--shell-safe-right); width: auto !important;
+}
+html[data-presentation='matharia'] #root .app-viewport.sat-theme-bluegold.screen-gameplay .unified-minigame-hud-enabled {
+  --shared-minigame-hud-reserved-top: var(--shared-shell-top, 82px);
+  --shared-minigame-reserved-bottom: var(--shared-shell-bottom, 76px);
+}
+html[data-presentation='matharia'] #root .screen-gameplay .unified-minigame-hud-enabled .structured-game-layout { padding-inline: .3rem !important; }
+/* The native dock owns Back; a second Exit consumes the game's action region. */
+html[data-presentation='matharia'] #root .screen-gameplay .game-screen-bottom [data-shell-back='true'] { display: none; }
+html[data-presentation='matharia'] #root .app-viewport.sat-theme-bluegold.screen-gameplay[data-measured-scene] .matharia-artwork-control {
+  position: relative;
+  color: #073649 !important;
+  font-family: 'Matharia Rounded', sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+}
+html[data-presentation='matharia'] #root .app-viewport.sat-theme-bluegold.screen-gameplay[data-measured-scene] .matharia-artwork-control.ui-button-secondary { color: #fff9e6 !important; }
+/* Dim the button artwork while keeping the label legible over bright scenery. */
+html[data-presentation='matharia'] #root .screen-gameplay[data-measured-scene] :is(.gameplay-cta-primary, .gameplay-cta-secondary):disabled {
+  opacity: 1 !important;
+}
+html[data-presentation='matharia'] #root .screen-gameplay[data-measured-scene] .gameplay-cta-primary:disabled > .artwork-frame {
+  filter: saturate(.4) brightness(.87);
+}
+html[data-presentation='matharia'] #root .screen-gameplay[data-measured-scene] .gameplay-cta-secondary:disabled > .artwork-frame {
+  filter: saturate(.45) brightness(.68);
+}
+html[data-presentation='matharia'] #root .app-viewport.sat-theme-bluegold.screen-gameplay[data-measured-scene][data-active-game='grammar_gauntlet'] .legend-hud-title {
+  white-space: nowrap !important;
+}
+
+/* ArtworkFrame is also used by non-gameplay overlays. Its rendering contract
+   is the same one used in the copied iOS question and result frames. */
+.matharia-artwork-control { position: relative; isolation: isolate; }
+.artwork-frame { display: block; position: absolute; inset: 0; width: 100%; height: 100%; border-style: solid; border-color: transparent; border-image-repeat: stretch; pointer-events: none; z-index: -1; }
+.artwork-surface { position: absolute; inset: 3%; z-index: -2; pointer-events: none; clip-path: polygon(7% 0,93% 0,100% 18%,100% 82%,93% 100%,7% 100%,0 82%,0 18%); }
+
+/* Keep the native result layout; only its detail region may scroll. */
+html[data-presentation='matharia'] #root .app-viewport .matharia-result-overlay { z-index: 300; }
+html[data-presentation='matharia'] #root .app-viewport .matharia-result-overlay .level-result-card {
+  background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  height: 100%; max-height: 100%; overflow: visible;
+}
+html[data-presentation='matharia'] #root .app-viewport .matharia-result-overlay .level-result-layout { flex: 1; min-height: 0; }
+html[data-presentation='matharia'] #root .app-viewport .matharia-result-overlay .level-result-content {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+}
+html[data-presentation='matharia'] #root .app-viewport .matharia-result-overlay :is(.level-result-actions button, .ui-close-button) {
+  border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+}
+html[data-presentation='matharia'] #root .app-viewport .matharia-result-overlay .level-result-actions .ui-button-primary { color: #073649 !important; }
+:is(.matharia-result-overlay, .matharia-briefing-layer) .adventure-backdrop img { display: block; width: 100%; height: 100%; object-fit: cover; }
+:is(.matharia-result-overlay, .matharia-briefing-layer) .vision-character svg { display: block; width: 100%; height: 100%; }
+@media (orientation: portrait) and (max-width: 760px) {
+  /* Feet meet the top of the result frame, rather than hanging above it. */
+  .matharia-result-overlay .adventure-result-hero > .vision-character { inset: 0; height: 100%; }
+}
+@media (orientation: portrait) and (max-height: 650px) {
+  /* The English correspondence surface is taller than a maths answer cluster. */
+  html[data-presentation='matharia'] #root .screen-gameplay .royal-letter-layout .adventure-workbench { padding: 4px; gap: 6px; }
+  html[data-presentation='matharia'] #root .screen-gameplay .royal-letter-layout .adventure-workbench { flex: 1 1 0; min-height: 0; height: 100%; }
+  html[data-presentation='matharia'] #root .screen-gameplay .royal-letter-layout .adventure-letter-preview { min-height: 58px; overflow-y: auto; overscroll-behavior: contain; }
+}

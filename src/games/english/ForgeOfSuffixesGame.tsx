@@ -38,6 +38,7 @@ const ForgeOfSuffixesGame: React.FC<ForgeOfSuffixesGameProps> = ({
   return (
     <EnglishGameShell
       title="Forge of Suffixes"
+      playMode="forge"
       levelId={levelId}
       questions={questions}
       onVictory={onVictory}

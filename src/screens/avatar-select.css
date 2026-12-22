@@ -1,0 +1,146 @@
+.lexcoria-hero-select {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #082139;
+}
+
+.lexcoria-hero-select-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lexcoria-hero-select-layout {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  justify-items: center;
+  gap: clamp(4px, 1.2vh, 12px);
+  width: min(100%, 800px);
+  height: 100%;
+  margin-inline: auto;
+  padding: max(8px, var(--shell-safe-top)) 12px max(12px, var(--shell-safe-bottom));
+}
+
+.lexcoria-hero-select-banner {
+  display: block;
+  width: min(100%, 410px);
+  height: clamp(65px, 16vh, 128px);
+  object-fit: contain;
+}
+
+.lexcoria-hero-select-label {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 430px);
+  padding: 10px 12px;
+  border: 1px solid #ceb46a;
+  border-radius: 16px;
+  background: #08243aee;
+  color: #fdf5d9;
+  font: 600 clamp(14px, 3.7vw, 18px) / 1.2 var(--font-ui);
+  text-align: center;
+}
+
+.lexcoria-hero-select-label input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 7px 12px;
+  border: 1px solid #8fc1da;
+  border-radius: 10px;
+  background: #07182b;
+  color: #fff8df;
+  font: 500 17px / 1.2 var(--font-ui);
+  text-align: center;
+}
+
+.lexcoria-hero-select-stage {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  min-height: 0;
+  width: min(100%, 520px);
+  column-gap: 6px;
+}
+
+.lexcoria-hero-select-figure {
+  position: relative;
+  align-self: stretch;
+  min-height: 0;
+}
+
+.lexcoria-hero-select-art {
+  position: absolute;
+  inset: 0 0 14px;
+  z-index: 1;
+  filter: drop-shadow(0 7px 7px #07132399);
+}
+
+.lexcoria-hero-select-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lexcoria-hero-select-plinth {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: min(24px, 18%);
+  object-fit: fill;
+}
+
+#root .lexcoria-hero-select-arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid #ceb46a;
+  border-radius: 13px;
+  background: linear-gradient(#17648c, #05293e);
+  color: #fff8df;
+  touch-action: manipulation;
+}
+
+.lexcoria-hero-select :is(input, button):focus-visible {
+  outline: 3px solid #fff0a7;
+  outline-offset: 3px;
+}
+
+.lexcoria-hero-select-name {
+  margin: 0;
+  color: #fff4cc;
+  font: 800 clamp(22px, 6vw, 30px) / 1.2 var(--font-display);
+  text-align: center;
+  text-shadow: 0 2px 5px #031221;
+}
+
+#root .lexcoria-hero-select-confirm {
+  width: min(100%, 290px);
+  min-height: 48px;
+  font-size: clamp(14px, 4vw, 19px);
+  white-space: normal;
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .lexcoria-hero-select-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: clamp(12px, 4vw, 40px);
+  }
+
+  .lexcoria-hero-select-stage {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: stretch;
+  }
+
+  #root .lexcoria-hero-select-confirm { grid-column: 1; grid-row: 3; }
+  .lexcoria-hero-select-name { grid-column: 2; grid-row: 3; }
+}

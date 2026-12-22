@@ -1,0 +1,67 @@
+#root .fantasy-settings-screen {
+  padding-top: var(--shared-shell-top, 80px);
+}
+
+.fantasy-settings-scroll {
+  padding: 14px clamp(12px, 4vw, 24px);
+  scroll-padding-block: 14px;
+}
+
+.fantasy-settings-controls {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 520px);
+  margin-inline: auto;
+  padding: clamp(18px, 5vw, 30px);
+  color: var(--fantasy-white);
+  font-family: 'Matharia Rounded', sans-serif;
+}
+
+.fantasy-settings-controls h1 {
+  margin: 0;
+  color: var(--fantasy-gold-light);
+  font: 700 28px / 1.15 'Matharia Rounded', sans-serif;
+  text-align: center;
+}
+
+.fantasy-settings-controls p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+#root .app-viewport .fantasy-settings-controls .fantasy-settings-action {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 8px 16px !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: #fff9e6;
+  font: 650 16px / 1.2 'Matharia Rounded', sans-serif;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+}
+
+#root .app-viewport .fantasy-settings-controls .fantasy-settings-action.ui-button-primary {
+  color: #073649 !important;
+}
+
+.fantasy-settings-panel :focus-visible {
+  outline: 3px solid var(--fantasy-focus);
+  outline-offset: 3px;
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .fantasy-settings-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 16px 22px;
+  }
+
+  .fantasy-settings-controls :is(h1, p) {
+    grid-column: 1 / -1;
+  }
+}

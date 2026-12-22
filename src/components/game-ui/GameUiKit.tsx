@@ -9,6 +9,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { playGameSound } from '../../audio/gameAudio';
+import ArtworkFrame from '../../../variants/matharia-shell/src/ArtworkFrame';
 
 type WrapperProps = {
   children: React.ReactNode;
@@ -73,9 +74,6 @@ export const GAME_UI_TOKENS = {
 
 const cn = (...parts: Array<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
-const QUESTION_CARD_SHELL = '/reference-assets/new-sheet-2026-04-22/slice_01_x21_y39_w301_h188.png';
-const QUESTION_CARD_TITLE_STRIP = '/reference-assets/new-sheet-2026-04-22/slice_15_x709_y396_w338_h68.png';
-
 type GameQuestionCardProps = {
   title?: string;
   subtitle?: React.ReactNode;
@@ -103,31 +101,19 @@ const QuestionCardFrame: React.FC<QuestionCardFrameProps> = ({
   bodyClassName,
   style,
 }) => (
-  <div className={cn('game-question-card', className)} style={style}>
-    <img
-      className="game-question-card-shell"
-      src={QUESTION_CARD_SHELL}
-      alt=""
-      aria-hidden="true"
-      draggable={false}
-    />
+  <div className={cn('game-question-card', className)} data-game-question="true" style={style}>
+    <ArtworkFrame name="frames/glacier_panel_v3" corner={.13} />
     <div className="game-question-card-inner">
       {title ? (
         <div
           className="game-question-card-title-strip"
-          style={{
-            backgroundImage: `url(${QUESTION_CARD_TITLE_STRIP})`,
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat',
-            backgroundSize: '100% 100%',
-          }}
         >
           <div className={cn('question-title text-[11px] font-black uppercase tracking-[0.18em] text-amber-100/90', titleClassName)}>
             {title}
           </div>
         </div>
       ) : null}
-      <div className={cn('game-question-copy game-question-card-copy whitespace-pre-line text-white', bodyClassName)}>
+      <div data-question-copy="true" className={cn('game-question-copy game-question-card-copy whitespace-pre-line text-white', bodyClassName)}>
         {children}
       </div>
       {subtitle ? (

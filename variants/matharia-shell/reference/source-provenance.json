@@ -1,0 +1,154 @@
+{
+  "source": "D:\\BrainZilla\\GitHub\\SATsLegends\\variants\\matharia",
+  "scope": "Copied Matharia iOS presentation; Lexcoria content, native identity and save systems remain owned by Lexcoria.",
+  "files": [
+    {
+      "file": "src/CanvasFrame.tsx",
+      "sourceSha256": "85f5c543d8584988a02277f0c93c77782003ba7573473a575cf159ba09e224e0"
+    },
+    {
+      "file": "src/ArtworkFrame.tsx",
+      "sourceSha256": "10b2565a8d3c1f3eb966d1d8b62595a49694426373654a83bf8f07f879ef3d3e"
+    },
+    {
+      "file": "src/PresentationScreenFrame.tsx",
+      "sourceSha256": "3873f5ef5f79d04fb1badc0ee6fb0dfdd4649f020f7979e3b30adc388353bcf7"
+    },
+    {
+      "file": "src/GameplayContentViewport.tsx",
+      "sourceSha256": "67289966ab54c2d31954c333f92ff7f7201b5902a580d3aeabe40f5709d8b68a"
+    },
+    {
+      "file": "src/gameplayHudDock.ts",
+      "sourceSha256": "1b65fc806f84dde0d3f280f75531a1f1fc80cbb7e11c80f515fa3a51de47a5b4"
+    },
+    {
+      "file": "src/UnifiedMiniGameHud.tsx",
+      "sourceSha256": "96f3b497ac201149218d051e3ed39f761f25578ee563812cd6afd545f74a01c6"
+    },
+    {
+      "file": "src/GameActionDock.tsx",
+      "sourceSha256": "5bb29a987c7249e752f030b3f7a63fd838f2719dbc7e63dfdba0151b1e3483a6"
+    },
+    {
+      "file": "src/HeroPortrait.tsx",
+      "sourceSha256": "93b69f8eb1bfeca92e21262a55cd0e7f922fb19dfa6ab59d5109c21f7532d0de"
+    },
+    {
+      "file": "src/font-faces.css",
+      "sourceSha256": "4d9fa41b27f8e6b1d989affaf3ada7cb28c4b38b033f9d2c0d2a53fded04b2ef"
+    },
+    {
+      "file": "src/gameplay-hud-dock.css",
+      "sourceSha256": "d36a0adedf45bd255d3b4b521b9ab0ed9b3564f4c869230012b6f816c79dca09"
+    },
+    {
+      "file": "src/sapphire-gold-dock.css",
+      "sourceSha256": "d4c2886803be3ebdc6607af6c3b2a46fe1d54cbc5000874bd1d122bfc72812d2"
+    },
+    {
+      "file": "src/measured-hud.css",
+      "sourceSha256": "7fd090f4a0cc30108e5f29965548c42636c574281388305f16d3a49c943f95fb"
+    },
+    {
+      "file": "src/measured-game-shell.css",
+      "sourceSha256": "5d3603d1369532e8428fd566f3f04ff58ca55ef19e1829d52875c55cf8166d0b"
+    },
+    {
+      "file": "src/screen-frame.css",
+      "sourceSha256": "97997b412dfe19787d2a4b8254b80377637987303e3ec1946a9b4baa80eb7d36"
+    },
+    {
+      "file": "src/shared/shared-adventure.css",
+      "sourceSha256": "d5eb9df73f1476db2c3295d4638c203ebed83281ea70a1cde0c13d961e86a606"
+    },
+    {
+      "file": "assets/png/frames/concept_hud_wide_v4@2x.webp",
+      "sourceSha256": "b31396ed4b14276226fd7d2327fcaefad1f9a29193cabafc1ce52edd05a607eb"
+    },
+    {
+      "file": "assets/png/frames/concept_round_rim_v2@2x.webp",
+      "sourceSha256": "8b0a7abad845fe2f3d1ab1006862b70bfea557ec789386ea1b6b44d858f59392"
+    },
+    {
+      "file": "assets/png/frames/glacier_panel_v3@2x.webp",
+      "sourceSha256": "0cb5d055fc06721b4a8b7a50e3f519dade42bee426eee7cf421970b052a1477f"
+    },
+    {
+      "file": "assets/png/frames/sapphire_crest_v3@2x.webp",
+      "sourceSha256": "68fa88c053b4a813ddd1b197f56534430710a666da74ca49831989a13a28e656"
+    },
+    {
+      "file": "assets/png/frames/paper1_hud_v3@2x.webp",
+      "sourceSha256": "df09b717b618a14968f8e71dd43906b7ab9e1441b778f7bb7d2c21931962156f"
+    },
+    {
+      "file": "assets/png/frames/paper2_panel_v3@2x.webp",
+      "sourceSha256": "e71bc6e0b8910cf89a604e1e8130e7f382f4f7ef3ce9bb27d0314fc988c269d8"
+    },
+    {
+      "file": "assets/png/buttons/scale_key_v4@2x.webp",
+      "sourceSha256": "611e4a677b288abe73d550de3772c70b4c33add36932a238e0de042339e6ab69"
+    },
+    {
+      "file": "assets/png/buttons/paper_gold_v3@2x.webp",
+      "sourceSha256": "a4c675da4e32d2479171a105bf9bb1b8c4902dc186b8755c72f366f4f608bc63"
+    },
+    {
+      "file": "assets/png/buttons/sapphire_answer_v3@2x.webp",
+      "sourceSha256": "cdbeca8d598c4891dff2bd9ec6fd7675f97b310bc0dd58d3d5a0f63101287deb"
+    },
+    {
+      "file": "assets/png/icons/concept_heart_full@2x.webp",
+      "sourceSha256": "25137dd9ca2352ac85422a9e0483cc20db790ea16a45ac5245fbd48c749dd19b"
+    },
+    {
+      "file": "assets/png/icons/concept_heart_empty@2x.webp",
+      "sourceSha256": "cd79d871f6e5295499132d617e84f29d0f0dbe3a37df88963bf5d4f5e34b2637"
+    },
+    {
+      "file": "assets/fonts/LICENSE",
+      "sourceSha256": "9bbd4f5f107895d5a213579b73821fadd05105241cf4360e86050199fcfd6034"
+    },
+    {
+      "file": "assets/fonts/matharia-rounded-300.woff2",
+      "sourceSha256": "607d3e6c3809e81600264222687d2838aa24cca2ed757ca8278099cab1701847"
+    },
+    {
+      "file": "assets/fonts/matharia-rounded-400.woff2",
+      "sourceSha256": "42aa02049c3874247b4a73e63be096e43dee772b20eece687621be11d3409f7b"
+    },
+    {
+      "file": "assets/fonts/matharia-rounded-500.woff2",
+      "sourceSha256": "03a42ad8ae6bf8d683da5a8ee5febfbe82ecec408ce64266c1ba04edcdc2d94a"
+    },
+    {
+      "file": "assets/fonts/matharia-rounded-600.woff2",
+      "sourceSha256": "8e0c774f6e2eb592b3e5a0e1f4ae557ee8c97b862b43e60438123654aa9490a6"
+    },
+    {
+      "file": "assets/fonts/matharia-rounded-650.woff2",
+      "sourceSha256": "4728d236a54dd50efdb7170b33ba7ebc003dc645942948e36c5bed679f69fa66"
+    },
+    {
+      "file": "assets/fonts/matharia-rounded-700.woff2",
+      "sourceSha256": "4d9f1c2eec9f609087e73e3180cc47083751b2972e2c355753d2655989049f86"
+    },
+    {
+      "file": "assets/heroes/barratt-v2.png",
+      "sourceSha256": "2da3bec39748abe1e363e0526c932402c68efb3d0f32c05225754376d4c429bc"
+    },
+    {
+      "file": "assets/heroes/bran-v2.png",
+      "sourceSha256": "61dc030499ec0afc15c6376e2e8f07865108ea01f0cff804e5c03b4b6a606276"
+    },
+    {
+      "file": "assets/heroes/mochi-v2.png",
+      "sourceSha256": "9c8061e9c87b1935d409d83e9f8da0cfc56ef992f7ea5e6545a28705e4ed68a3"
+    },
+    {
+      "file": "assets/heroes/vex-v2.png",
+      "sourceSha256": "4534dd6f17a001da5b95270565c4abde859be3d9a568c107f23dcf7a2386d620"
+    }
+  ]
+}

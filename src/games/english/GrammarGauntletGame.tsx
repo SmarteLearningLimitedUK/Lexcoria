@@ -1,13 +1,19 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { setGameplayTimeout, clearGameplayTimeout } from '../../platform/gameplayTimeout';
 import GameScreenLayout from '../../components/game-ui/GameScreenLayout';
-import { GameQuestionCard, FeedbackStrip } from '../../components/game-ui/GameUiKit';
-import { PrimaryActionButton, SecondaryActionButton } from '../../layout/ScreenPrimitives';
+import { GameQuestionCard } from '../../components/game-ui/GameUiKit';
+import { PrimaryActionButton } from '../../layout/ScreenPrimitives';
 import { emitMiniGameSessionEvent } from '../../app/gameplaySessionContract';
 import type { GameplaySessionEventHandlers, GameplaySessionState } from '../../app/gameplaySessionContract';
-import { shuffle, shuffleOptionsWithAnswerIndex } from '../../utils/questionShuffle';
-import { GRAMMAR_GAUNTLET_QUESTIONS } from '../../systems/content/english/satsSpec';
+import { useDragCast } from '../../components/game-ui/useDragCast';
+import { createGrammarAdventure } from '../../systems/content/english/grammarAdventure';
+import { recordRevisionAttempt } from '../../systems/content/english/revisionProgress';
+import { playGameSound } from '../../audio/gameAudio';
+import { triggerHaptic } from '../../haptics';
+import GrammarWall from './GrammarWall';
+import '../../design/grammar-wall.css';
 
-type GrammarGauntletGameProps = {
+type Props = {
   levelId: number;
   avatarId: string;
   useSharedTopHud?: boolean;
@@ -20,270 +26,111 @@ type GrammarGauntletGameProps = {
   sessionEvents?: GameplaySessionEventHandlers;
 };
 
-const MAX_LIVES = 3;
-
-const starsForAccuracy = (correct: number, total: number, lives: number) => {
-  const accuracy = total > 0 ? correct / total : 0;
-  if (accuracy >= 0.9 && lives >= 2) return 3;
-  if (accuracy >= 0.7) return 2;
-  return 1;
-};
-
-const GrammarGauntletGame: React.FC<GrammarGauntletGameProps> = ({
-  levelId,
-  onVictory,
-  onGameOver,
-  onBack,
-  sessionState,
-  sessionEvents,
-}) => {
-  const sessionQuestions = useMemo(() => {
-    const randomized = shuffle(GRAMMAR_GAUNTLET_QUESTIONS);
-    return randomized.map((q) => {
-      const shuffled = shuffleOptionsWithAnswerIndex(q.replacements, q.correctReplacementIndex);
-      return { ...q, replacements: shuffled.options, correctReplacementIndex: shuffled.answerIndex };
-    });
-  }, []);
-
-  const [status, setStatus] = useState<'playing' | 'resolved' | 'complete' | 'gameover'>('playing');
-  const [questionIndex, setQuestionIndex] = useState(0);
-  const [wrongWordTapped, setWrongWordTapped] = useState(false);
-  const [selectedReplacementIndex, setSelectedReplacementIndex] = useState<number | null>(null);
-  const [locked, setLocked] = useState(false);
-  const [feedback, setFeedback] = useState<string>('');
-  const [localLives, setLocalLives] = useState(MAX_LIVES);
+const GrammarGauntletGame: React.FC<Props> = ({ onVictory, onGameOver, sessionState, sessionEvents }) => {
+  const questions = useMemo(createGrammarAdventure, []);
+  const [round, setRound] = useState(0);
+  const [selectedWord, setSelectedWord] = useState<number | null>(null);
+  const [replacement, setReplacement] = useState<number | null>(null);
+  const [strike, setStrike] = useState(0);
+  const [outcome, setOutcome] = useState<boolean | null>(null);
+  const [localLives, setLocalLives] = useState(3);
+  const [correct, setCorrect] = useState(0);
   const [score, setScore] = useState(0);
-  const [correctCount, setCorrectCount] = useState(0);
-
-  const activeQuestion = sessionQuestions[Math.min(questionIndex, Math.max(0, sessionQuestions.length - 1))];
+  const submitted = useRef(false);
+  const finished = useRef(false);
+  const advance = useRef<number | null>(null);
+  const question = questions[round];
+  const words = question.sentence.split(/\s+/);
+  const wrongWordIndex = words.findIndex(word => word.replace(/[.,!?;:]/g, '') === question.wrongWord);
   const lives = sessionState?.lives ?? localLives;
-  const timeLeft = sessionState?.timeLeft;
-
+  const resolved = outcome !== null;
+  const ready = !resolved && replacement !== null && (question.kind !== 'repair' || selectedWord !== null);
+  useEffect(() => () => { if (advance.current !== null) clearGameplayTimeout(advance.current); }, []);
   useEffect(() => {
-    if (sessionState) {
-      if (sessionState.lives <= 0) {
-        setStatus('gameover');
-        emitMiniGameSessionEvent(sessionEvents, 'game_failed', {
-          score,
-          reason: 'lives',
-          metadata: { questionId: activeQuestion?.id, questionIndex },
-        });
-        onGameOver(score);
-      }
-      return;
-    }
+    if (lives > 0 || finished.current) return;
+    finished.current = true;
+    emitMiniGameSessionEvent(sessionEvents, 'game_failed', { score, reason: 'lives' });
+    onGameOver(score);
+  }, [lives, onGameOver, score, sessionEvents]);
 
-    if (lives <= 0) {
-      setStatus('gameover');
-      emitMiniGameSessionEvent(sessionEvents, 'game_failed', {
-        score,
-        reason: 'lives',
-        metadata: { questionId: activeQuestion?.id, questionIndex },
-      });
-      onGameOver(score);
-    }
-  }, [activeQuestion?.id, lives, onGameOver, questionIndex, score, sessionEvents, sessionState]);
-
-  const resetForNext = useCallback(() => {
-    setWrongWordTapped(false);
-    setSelectedReplacementIndex(null);
-    setLocked(false);
-    setFeedback('');
-    setStatus('playing');
-  }, []);
-
-  const queueAdvance = useCallback((nextQuestionIndex: number, nextCorrect: number, nextScore: number, nextLives: number) => {
-    window.setTimeout(() => {
-      if (nextLives <= 0) return;
-
-      if (nextQuestionIndex >= sessionQuestions.length) {
-        setStatus('complete');
-        const earnedStars = starsForAccuracy(nextCorrect, sessionQuestions.length, nextLives);
-        emitMiniGameSessionEvent(sessionEvents, 'game_complete', {
-          score: nextScore,
-          stars: earnedStars,
-          metadata: { correct: nextCorrect, total: sessionQuestions.length },
-        });
-        onVictory(earnedStars, nextScore);
-        return;
-      }
-
-      setQuestionIndex(nextQuestionIndex);
-      resetForNext();
-    }, 1200);
-  }, [onVictory, resetForNext, sessionEvents, sessionQuestions.length]);
-
-  const canSubmit = status === 'playing' && wrongWordTapped && selectedReplacementIndex !== null && !locked;
-
-  const handleSubmit = useCallback(() => {
-    if (!activeQuestion || !canSubmit) return;
-    setLocked(true);
-
-    const isCorrect = selectedReplacementIndex === activeQuestion.correctReplacementIndex;
-    const nextScore = score + (isCorrect ? 160 : 0);
+  const submit = useCallback(() => {
+    if (!ready || submitted.current || finished.current) return;
+    submitted.current = true;
+    const success = replacement === question.answerIndex && (question.kind !== 'repair' || selectedWord === wrongWordIndex);
+    const nextCorrect = correct + Number(success);
+    const nextScore = score + (success ? 160 : 0);
+    setOutcome(success);
+    setCorrect(nextCorrect);
     setScore(nextScore);
-
-    const nextCorrect = correctCount + (isCorrect ? 1 : 0);
-    const nextLives = sessionState ? lives : Math.max(0, lives - (isCorrect ? 0 : 1));
-    const nextQuestionIndex = questionIndex + 1;
-
-    if (isCorrect) {
-      setCorrectCount((prev) => prev + 1);
-      setFeedback('Correct.');
-      emitMiniGameSessionEvent(sessionEvents, 'correct_answer', {
-        score: nextScore,
-        metadata: { questionId: activeQuestion.id, questionIndex },
-      });
-    } else {
-      const correctWord = activeQuestion.replacements[activeQuestion.correctReplacementIndex] ?? '';
-      setFeedback(`Not quite. Correct word: ${correctWord}.`);
-      emitMiniGameSessionEvent(sessionEvents, 'incorrect_answer', {
-        score: nextScore,
-        metadata: { questionId: activeQuestion.id, questionIndex },
-      });
-      if (!sessionState) {
-        setLocalLives((prev) => Math.max(0, prev - 1));
+    if (!success && !sessionState) setLocalLives(previous => Math.max(0, previous - 1));
+    recordRevisionAttempt(question.domain, success);
+    const payload = { score: nextScore, metadata: { questionId: question.id, questionIndex: round, correct: success } };
+    emitMiniGameSessionEvent(sessionEvents, success ? 'correct_answer' : 'incorrect_answer', payload);
+    emitMiniGameSessionEvent(sessionEvents, 'puzzle_complete', payload);
+    if (!success && lives <= 1) return;
+    advance.current = setGameplayTimeout(() => {
+      if (finished.current) return;
+      if (round + 1 === questions.length) {
+        finished.current = true;
+        const accuracy = nextCorrect / questions.length;
+        const stars = accuracy >= .9 && lives >= 2 ? 3 : accuracy >= .7 ? 2 : 1;
+        emitMiniGameSessionEvent(sessionEvents, 'game_complete', { score: nextScore, stars });
+        onVictory(stars, nextScore);
+      } else {
+        setRound(previous => previous + 1);
+        setSelectedWord(null);
+        setReplacement(null);
+        setOutcome(null);
+        submitted.current = false;
       }
-    }
+    }, 1200);
+  }, [correct, lives, onVictory, question, questions.length, ready, replacement, round, score, selectedWord, sessionEvents, sessionState, wrongWordIndex]);
 
-    emitMiniGameSessionEvent(sessionEvents, 'puzzle_complete', {
-      score: nextScore,
-      metadata: { questionId: activeQuestion.id, questionIndex, correct: isCorrect },
-    });
+  const chooseReplacement = useCallback((index: number) => {
+    setReplacement(index);
+    triggerHaptic('light');
+  }, []);
+  const smashWord = (index: number) => {
+    if (resolved) return;
+    setSelectedWord(index);
+    setReplacement(null);
+    setStrike(previous => previous + 1);
+    playGameSound('place');
+    triggerHaptic('medium');
+  };
+  const { bindChoice, dragToken } = useDragCast({
+    targetSelector: question.kind === 'challenge' ? '.grammar-wall-scene' : '[data-repair-slot]',
+    disabled: resolved || (question.kind === 'repair' && selectedWord === null),
+    onSelect: chooseReplacement,
+    onCast: chooseReplacement,
+    selectOnDrag: false,
+  });
 
-    setStatus('resolved');
-    queueAdvance(nextQuestionIndex, nextCorrect, nextScore, nextLives);
-  }, [activeQuestion, canSubmit, correctCount, lives, questionIndex, queueAdvance, score, selectedReplacementIndex, sessionEvents, sessionState]);
-
-  const headerSubtitle = useMemo(() => (
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <span className="font-black text-white/90">
-        Question {Math.min(questionIndex + 1, sessionQuestions.length)}/{sessionQuestions.length}
-      </span>
-      <span className="font-black text-white/80">
-        Lives: {lives}
-      </span>
-    </div>
-  ), [lives, questionIndex, sessionQuestions.length]);
-
-  const isResolved = status === 'resolved' || status === 'complete' || status === 'gameover';
-
-  const sentenceParts = useMemo(() => {
-    if (!activeQuestion) return { before: '', wrong: '', after: '' };
-    const index = activeQuestion.sentence.indexOf(activeQuestion.wrongWord);
-    if (index < 0) return { before: activeQuestion.sentence, wrong: activeQuestion.wrongWord, after: '' };
-    return {
-      before: activeQuestion.sentence.slice(0, index),
-      wrong: activeQuestion.sentence.slice(index, index + activeQuestion.wrongWord.length),
-      after: activeQuestion.sentence.slice(index + activeQuestion.wrongWord.length),
-    };
-  }, [activeQuestion]);
-
-  return (
-    <GameScreenLayout
-      main={(
-        <div className="flex h-full min-h-0 flex-col gap-3 overflow-hidden pb-1 md:gap-4">
-          <GameQuestionCard title="Grammar Gauntlet" subtitle={headerSubtitle}>
-            <div className="space-y-2">
-              <div className="text-[10px] font-black uppercase tracking-[0.22em] text-cyan-100/75">
-                {activeQuestion?.prompt}
-              </div>
-              <div className="text-base font-semibold text-white md:text-lg">
-                Tap the incorrect word, then choose the replacement.
-              </div>
-            </div>
-          </GameQuestionCard>
-
-          <div className="rounded-[1.4rem] border border-white/15 bg-white/8 p-4 shadow-[0_18px_34px_rgba(2,6,23,0.35)]">
-            <div className="text-sm font-semibold leading-relaxed text-white/90 md:text-base">
-              <span>{sentenceParts.before}</span>
-              <button
-                type="button"
-                disabled={locked || status !== 'playing'}
-                onClick={() => {
-                  if (locked || status !== 'playing') return;
-                  setWrongWordTapped(true);
-                }}
-                className={[
-                  'sats-answer-btn mx-1 inline-flex !min-h-[48px] !w-auto items-center justify-center !rounded-xl !px-3 !py-2 !text-base !font-black !text-center',
-                  wrongWordTapped ? 'sats-answer-btn--selected' : '',
-                  'disabled:cursor-not-allowed disabled:opacity-70',
-                ].join(' ')}
-              >
-                {sentenceParts.wrong}
-              </button>
-              <span>{sentenceParts.after}</span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-2 md:gap-3">
-            {(activeQuestion?.replacements ?? []).map((replacement, index) => {
-              const isSelected = selectedReplacementIndex === index;
-              const isCorrect = activeQuestion ? index === activeQuestion.correctReplacementIndex : false;
-              const showCorrect = isResolved && isCorrect;
-              const showIncorrect = isResolved && isSelected && !isCorrect;
-
-              const surfaceClass = showCorrect
-                ? 'sats-answer-btn--correct'
-                : showIncorrect
-                  ? 'sats-answer-btn--incorrect'
-                  : isSelected
-                    ? 'sats-answer-btn--selected'
-                    : '';
-
-              return (
-                <button
-                  key={`${activeQuestion?.id ?? 'q'}-rep-${replacement}`}
-                  type="button"
-                  disabled={!wrongWordTapped || locked || status !== 'playing'}
-                  onClick={() => {
-                    if (!wrongWordTapped || locked || status !== 'playing') return;
-                    setSelectedReplacementIndex(index);
-                  }}
-                  className={[
-                    'sats-answer-btn',
-                    'transition-[transform,filter] duration-150',
-                    'disabled:cursor-not-allowed disabled:opacity-70',
-                    surfaceClass,
-                  ].join(' ')}
-                >
-                  <div className="text-xs font-black uppercase tracking-[0.18em] opacity-80">
-                    Option {index + 1}
-                  </div>
-                  <div className="mt-1 text-lg font-black md:text-xl">
-                    {replacement}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {feedback ? (
-            <FeedbackStrip tone={status === 'resolved' && selectedReplacementIndex === activeQuestion?.correctReplacementIndex ? 'success' : 'neutral'}>
-              {feedback}
-            </FeedbackStrip>
-          ) : null}
+  return <GameScreenLayout className="grammar-adventure-layout grammar-wall-layout" showEncounter={false}
+    top={<GameQuestionCard title="" subtitle={`Round ${round + 1} / ${questions.length}`}>
+      <p className="grammar-wall-prompt">{question.kind === 'repair' ? selectedWord === null ? 'Smash the wrong word.' : 'Fit a replacement brick.' : question.kind === 'transfer' ? 'Fit the missing word brick.' : <><span className="grammar-wall-large-question">Choose the correct answer brick.</span><span className="grammar-wall-small-question">{question.sentence}</span></>}</p>
+    </GameQuestionCard>}
+    main={<div className="grammar-adventure-main grammar-wall-main" data-drag-stage data-round-id={question.id} data-round-kind={question.kind} data-result={resolved ? outcome ? 'success' : 'miss' : undefined}>
+      <GrammarWall question={question} selectedWord={selectedWord} replacement={replacement} outcome={outcome} strike={strike} onSmash={smashWord} onRepair={ready && lives>0 ? submit : undefined} />
+      <div className="grammar-wall-controls">
+        <div className="grammar-wall-status" role="status" data-result={resolved ? outcome ? 'success' : 'miss' : undefined}>
+          {resolved ? outcome ? 'Wall repaired! +160 points' : question.explanation
+            : replacement !== null ? 'Swipe the hammer or tap Submit.'
+            : question.kind === 'repair' && selectedWord === null ? 'Replacement bricks' : question.kind === 'challenge' ? 'Tap a brick or drag it to the wall.' : 'Drag or tap a replacement.'}
         </div>
-      )}
-      bottom={(
-        <div className="flex w-full flex-col gap-2 md:flex-row md:gap-3">
-          <PrimaryActionButton
-            onClick={status === 'playing' ? handleSubmit : undefined}
-            disabled={!canSubmit}
-            className="h-14 w-full rounded-2xl text-base md:h-16 md:flex-1 md:text-lg"
-          >
-            {status === 'playing' ? 'Submit' : '...'}
-          </PrimaryActionButton>
-          <SecondaryActionButton
-            onClick={onBack}
-            className="h-14 w-full rounded-2xl text-base md:h-16 md:w-auto md:px-8 md:text-lg"
-          >
-            Exit
-          </SecondaryActionButton>
+        <div className="grid grid-cols-2 manuscript-choices grammar-wall-choices" role="group" aria-label="Replacement bricks">
+          {question.choices.map((choice, index) => {
+            const state = resolved ? index === question.answerIndex ? 'correct' : index === replacement ? 'incorrect' : '' : index === replacement ? 'selected' : '';
+            return <button key={`${question.id}-${index}`} type="button" {...bindChoice(index, choice)}
+              disabled={resolved || (question.kind === 'repair' && selectedWord === null)}
+              className={`sats-answer-btn lexcoria-draggable-choice grammar-wall-choice ${state ? `sats-answer-btn--${state}` : ''}`}><span>{choice}</span></button>;
+          })}
         </div>
-      )}
-    />
-  );
+        <div className="grammar-wall-actions"><PrimaryActionButton onClick={submit} disabled={!ready}>{resolved ? 'Repair checked…' : 'Submit'}</PrimaryActionButton></div>
+      </div>
+      {dragToken}
+    </div>}
+  />;
 };
 
 export default GrammarGauntletGame;

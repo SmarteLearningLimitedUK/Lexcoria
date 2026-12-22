@@ -1,7 +1,9 @@
 import React from 'react';
 import { GUI_SLICES } from '../assets/reskin/guiSlices.ts';
+import { usePostDropTap } from '../components/game-ui/useMissionDrag';
 import { GameUiShell } from '../components/game-ui/GameUiKit';
 import { playGameSound } from '../audio/gameAudio';
+import ArtworkFrame from '../../variants/matharia-shell/src/ArtworkFrame';
 
 type WrapperProps = {
   children: React.ReactNode;
@@ -214,29 +216,33 @@ export const PrimaryActionCTA: React.FC<ActionButtonProps> = ({
   onClick,
   disabled,
   type = 'button',
-}) => (
-  <button
-    type={type}
-    onClick={() => {
-      if (disabled) return;
-      playGameSound('tap');
-      onClick?.();
-    }}
-    disabled={disabled}
-    data-ui-sound="handled"
-    className={cn(
-      'ui-button-primary gameplay-cta-primary mission-action-btn mission-action-btn-primary',
-      'inline-flex min-h-[48px] items-center justify-center border-0 bg-transparent',
-      'px-4 py-2 text-[10px] font-black uppercase tracking-[0.14em]',
-      'disabled:cursor-not-allowed disabled:opacity-60',
-      'md:min-h-[48px] md:px-5 md:py-2.5 md:text-xs',
-      className,
-    )}
-    style={fillSlice(GUI_SLICES.buttonPrimary)}
-  >
-    {children}
-  </button>
-);
+}) => {
+  const postDropTap = usePostDropTap();
+  return (
+    <button
+      {...(type === 'button' ? postDropTap : {})}
+      type={type}
+      onClick={(event) => {
+        if (disabled) return;
+        playGameSound(event.currentTarget.closest('.screen-gameplay') ? 'cast' : 'tap');
+        onClick?.();
+      }}
+      disabled={disabled}
+      data-ui-sound="handled"
+      className={cn(
+        'matharia-artwork-control ui-button-primary gameplay-cta-primary mission-action-btn mission-action-btn-primary',
+        'inline-flex min-h-[48px] items-center justify-center border-0 bg-transparent',
+        'px-4 py-2 text-[10px] font-black uppercase tracking-[0.14em]',
+        'disabled:cursor-not-allowed disabled:opacity-60',
+        'md:min-h-[48px] md:px-5 md:py-2.5 md:text-xs',
+        className,
+      )}
+    >
+      <ArtworkFrame name="buttons/paper_gold_v3" corner={.1} fit="height" />
+      {children}
+    </button>
+  );
+};
 
 /**
  * Backward-compatible alias
@@ -255,6 +261,7 @@ export const SecondaryUtilityButton: React.FC<ActionButtonProps> = ({
 }) => (
   <button
     type={type}
+    data-shell-back={typeof children === 'string' && children.trim() === 'Exit' ? 'true' : undefined}
     onClick={() => {
       if (disabled) return;
       playGameSound('tap');
@@ -263,15 +270,15 @@ export const SecondaryUtilityButton: React.FC<ActionButtonProps> = ({
     disabled={disabled}
     data-ui-sound="handled"
     className={cn(
-      'ui-button-secondary gameplay-cta-secondary mission-action-btn mission-action-btn-secondary',
+      'matharia-artwork-control ui-button-secondary gameplay-cta-secondary mission-action-btn mission-action-btn-secondary',
       'inline-flex min-h-[48px] items-center justify-center border-0 bg-transparent',
       'px-3 py-1.5 text-[9.5px] font-black uppercase tracking-[0.14em]',
       'disabled:cursor-not-allowed disabled:opacity-60',
       'md:min-h-[48px] md:px-4 md:py-2 md:text-[10px]',
       className,
     )}
-    style={fillSlice(GUI_SLICES.buttonSecondary)}
   >
+    <ArtworkFrame name="buttons/scale_key_v4" corner={.1} fit="height" />
     {children}
   </button>
 );

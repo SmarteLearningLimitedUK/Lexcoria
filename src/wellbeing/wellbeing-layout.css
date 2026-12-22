@@ -1,0 +1,43 @@
+.wellbeing-shell { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; padding: var(--shared-shell-top, 78px) 8px var(--shared-shell-bottom, 76px); overflow: hidden; background: radial-gradient(circle at top, #a7f3d033, transparent 34%), linear-gradient(#071c16, #0b2d23 48%, #12382b); color: #fff; }
+.wellbeing-panel { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; min-height: 0; border: 1px solid #b4edff55; border-radius: 16px; background: linear-gradient(#0d2141ee, #08142aee); overflow: hidden; }
+.wellbeing-heading { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; flex-shrink: 0; padding: 8px 12px; background: #10294f; }
+.wellbeing-heading h1 { font-size: 19px; line-height: 1.2; font-weight: 600; margin: 0; }
+.wellbeing-heading p { grid-column: 1 / -1; grid-row: 2; font-size: 16px; line-height: 1.25; margin: 0; }
+.wellbeing-heading progress { width: 80px; height: 8px; accent-color: #ffe46e; }
+.wellbeing-scene { position: relative; display: flex; flex: 1; min-height: 0; overflow: hidden; container-type: size; }
+.wellbeing-scene > div { min-height: 0; width: 100%; }
+.wellbeing-scene :is(button, [role='button']) { min-width: 48px; min-height: 48px; touch-action: none; }
+.wellbeing-scene :is(button, [role='button']):focus-visible { outline: 3px solid #ffe46e; outline-offset: 2px; }
+.wellbeing-scene .wellbeing-hub-activity { height: auto; max-height: none; overflow: hidden; touch-action: pan-y; }
+.wellbeing-scene .breathing-orb { width: min(18rem, 70cqh); height: min(18rem, 70cqh); }
+.thought-layout { display: grid; grid-template-rows: auto minmax(80px, 1fr) auto; gap: 8px; padding: 8px; height: 100%; }
+.thought-words { display: grid; grid-template-columns: repeat(auto-fit, minmax(78px, 1fr)); gap: 4px; }
+.thought-words button { padding: 4px; font-size: 16px; line-height: 1.2; letter-spacing: normal; text-transform: capitalize; }
+.thought-balloon-stage { display: grid; place-items: center; min-height: 0; overflow: hidden; }
+.thought-balloon { width: clamp(80px, 30cqh, 160px); height: clamp(80px, 30cqh, 160px); }
+.thought-actions { display: grid; gap: 6px; align-content: center; min-width: 0; }
+.thought-actions > p { margin: 0; font-size: 15px; line-height: 1.2; text-align: center; }
+.thought-actions > div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.thought-actions button { padding: 5px; font-size: 15px; line-height: 1.2; letter-spacing: normal; }
+.thought-actions small { font-size: 13px; text-align: center; }
+.wellbeing-scene .calm-star-target { position: absolute; translate: -50% -50%; transform: none !important; display: grid; place-items: center; border: 1px solid #bfefff66 !important; border-radius: 50% !important; background: #10294fee !important; color: #fef3c7 !important; font-size: 17px; }
+.wellbeing-scene .calm-star-target[aria-current='step'] { border: 3px solid #ffe46e !important; background: #164f70 !important; }
+.pond-guidance { pointer-events: none; }
+@media (max-height: 650px) {
+  .thought-layout { grid-template-columns: minmax(80px, .65fr) minmax(0, 1.35fr); grid-template-rows: auto minmax(0, 1fr); }
+  .thought-words { grid-column: 1 / -1; }
+  .thought-actions > div { grid-template-columns: 1fr; }
+  .thought-actions small { display: none; }
+  .wellbeing-scene > div { padding: 4px; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .thought-layout { grid-template-columns: minmax(160px, 1fr) minmax(90px, .6fr) minmax(210px, 1.2fr); grid-template-rows: minmax(0, 1fr); align-items: center; }
+  .thought-words { grid-column: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .thought-actions { grid-column: 3; grid-row: 1; }
+  .thought-actions > div { grid-template-columns: 1fr 1fr; }
+  .wellbeing-heading { grid-template-columns: auto 1fr auto; padding-block: 5px; }
+  .wellbeing-heading p { grid-column: 2; grid-row: 1; }
+  .wellbeing-heading progress { width: 48px; }
+  .pond-guidance { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .wellbeing-scene *, .wellbeing-scene *::before, .wellbeing-scene *::after { animation: none !important; transition: none !important; } }

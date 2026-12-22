@@ -1,0 +1,76 @@
+#root .screen-gameplay .tense-raid-layout { gap: 7px; }
+.tense-raid-sentence { margin: 0; font-size: clamp(16px, 2.8vh, 24px); line-height: 1.2; text-wrap: balance; }
+.tense-raid-sentence strong { color: #ffdc80; }
+.tense-raid { position: relative; isolation: isolate; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; gap: 6px; height: 100%; min-height: 0; width: min(100%, 940px); margin-inline: auto; }
+.tense-raid-mission { min-width: 0; }
+.tense-raid-field { position: relative; isolation: isolate; min-height: 0; container-type: size; pointer-events: none; }
+.tense-raid-field::before { content: ''; position: absolute; inset: 4% 4% 0; border-radius: 48%; background: radial-gradient(ellipse at 50% 70%, #06374590, transparent 72%); }
+.tense-raid-relay { position: absolute; left: 50%; bottom: 21%; transform: translateX(-50%); width: min(34cqw, 68cqh, 220px); aspect-ratio: 1; display: grid; place-items: center; filter: drop-shadow(0 7px 6px #09232caf); z-index: 2; }
+.tense-raid-relay img { width: 100%; height: 100%; object-fit: contain; }
+.tense-raid-core { position: absolute; inset: 20%; display: grid; place-items: center; border-radius: 50%; border: 2px solid #fbe3a2; background: radial-gradient(circle at 50% 60%, #17737e, #071c3a 74%); color: #fff2ba; box-shadow: inset 0 0 12px #031827; }
+.tense-raid-core svg { width: 39%; height: 39%; }
+.tense-raid[data-open='true'] .tense-raid-core { background: radial-gradient(circle, #fff8cc, #4feadc 48%, #0d3c82 80%); box-shadow: 0 0 28px #88fff1; color: #062744; }
+.tense-raid-hero, .tense-raid-guardian { position: absolute; bottom: 11%; width: min(28%, 170px); height: 69%; transform: translateX(-50%); filter: drop-shadow(0 6px 4px #042331bc); }
+.tense-raid-hero { left: var(--hero-x); z-index: 3; }
+.tense-raid-guardian { left: var(--guardian-x); z-index: 1; }
+.tense-raid-guardian > svg { width: 100%; height: 100%; }
+.tense-raid-field :is(.legend-action-hero > svg, .tense-raid-guardian > svg) { overflow: hidden; }
+.tense-raid-hero::before, .tense-raid-guardian::before { content: ''; position: absolute; z-index: -1; inset: auto 3% -5px; height: 12px; border: 1px solid #eec77a; border-radius: 50%; background: linear-gradient(#8f815e, #463e39); box-shadow: 0 4px 6px #041928bb; }
+.tense-raid[data-open='true'] .tense-raid-guardian { opacity: 0; }
+.tense-raid[data-phase='crossing'] .tense-raid-hero { bottom: 33%; height: 48%; }
+.tense-raid[data-phase='crossing'] .tense-raid-hero::before { display: none; }
+.tense-raid-wires { position: absolute; inset: 73% 0 -7px; width: 100%; height: calc(27% + 7px); overflow: visible; }
+.tense-raid-wires path { fill: none; stroke: #bceeff8c; stroke-width: 3; stroke-linecap: round; }
+.tense-raid-wires [data-charged='true'] { stroke: #85ffe7; }
+.tense-raid-wires [data-routed='true'] { stroke: #ffdb70; stroke-width: 5; filter: drop-shadow(0 0 4px #ffd560); }
+.tense-raid-wires path.tense-raid-wire-pulse { stroke: #fff8da; stroke-width: 7; opacity: 0; }
+.tense-raid[data-phase='shorted'] .tense-raid-wires [data-routed='true'] { stroke: #ff8193; filter: drop-shadow(0 0 5px #ff586c); }
+.tense-raid[data-phase='powered'] .tense-raid-wires [data-routed='true'] { stroke: #abfff0; filter: drop-shadow(0 0 6px #76ffe2); }
+.tense-raid-sockets, .tense-raid-runes { display: grid; gap: 5px; min-width: 0; }
+.tense-raid-sockets { position: relative; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tense-raid-runes { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 3px; border-radius: 12px; background: #07192ccd; }
+.tense-raid :is(.tense-raid-sockets, .tense-raid-runes) button { display: flex; min-height: 48px; min-width: 0; align-items: center; justify-content: center; gap: 6px; padding: 4px; border: 1px solid #72bccc; border-radius: 10px; background: linear-gradient(#195364, #0b263b); color: #e7fcff; font-size: clamp(16px, 2.4vh, 21px); font-weight: 650; line-height: 1.12; text-align: center; hyphens: none; }
+.tense-raid-sockets button { text-transform: capitalize; box-shadow: inset 0 2px #ffffff26; }
+.tense-raid-runes button { touch-action: none; cursor: grab; }
+.tense-raid-runes button svg { flex: 0 0 15px; width: 15px; height: 16px; color: #ffda82; }
+.tense-raid :is(.tense-raid-runes, .tense-raid-sockets) button[aria-pressed='true'] { border-color: #ffdc82; background: linear-gradient(#805019, #382514); color: #fff3c4; }
+.tense-raid :is(.tense-raid-runes, .tense-raid-sockets) button:disabled { opacity: 1; cursor: default; }
+.tense-raid[data-phase='powered'] .tense-raid-runes button[aria-pressed='false'], .tense-raid[data-phase='shorted'] .tense-raid-runes button[aria-pressed='false'] { opacity: .62; }
+.tense-raid[data-phase='shorted'] .tense-raid-sockets button[aria-pressed='true'] { border-color: #ff8796; background: #6b243b; }
+.tense-raid[data-phase='powered'] .tense-raid-sockets button[aria-pressed='true'] { border-color: #8cffdf; background: #115d52; }
+.tense-raid-sockets span { display: flex; gap: 4px; }
+.tense-raid-sockets i { width: 6px; height: 6px; transform: rotate(45deg); border: 1px solid #80c3cc; background: #082437; }
+.tense-raid-sockets i[data-lit='true'] { background: #a4ffe4; box-shadow: 0 0 5px #82ffd8; }
+.tense-raid-status { margin: 0; padding: 4px 7px; border-radius: 8px; color: #e5faff; background: #071d31ef; font-size: 14px; line-height: 1.2; text-align: center; }
+#root .screen-gameplay .tense-raid-action { width: 100%; min-height: 48px; }
+.tense-raid-action svg { width: 18px; height: 18px; }
+.tense-raid-bolt { position: absolute; z-index: 4; top: 48%; left: 50%; width: 15px; height: 15px; border-radius: 50%; background: #ffe8ac; box-shadow: 0 0 17px 5px #79ffea; opacity: 0; }
+@media (orientation: landscape) and (max-height: 520px) {
+  #root .screen-gameplay .tense-raid-layout > .game-screen-top { align-self: center; }
+  .tense-raid { gap: 3px; }
+  .tense-raid-runes { padding: 0; }
+  .tense-raid-status { padding-block: 3px; }
+  .tense-raid-relay { bottom: 10%; width: min(34cqw, 89cqh); }
+  .tense-raid-hero, .tense-raid-guardian { bottom: 5%; height: 87%; }
+  .tense-raid-hero::before, .tense-raid-guardian::before { inset-inline: 20%; height: 7px; }
+  .tense-raid { grid-template-columns: minmax(0,.9fr) minmax(0,1.3fr); grid-template-rows: auto minmax(0,1fr) auto; column-gap: 10px; }
+  .tense-raid-mission { grid-column: 1; grid-row: 1; }
+  .tense-raid-field { grid-column: 1; grid-row: 2 / 4; }
+  .tense-raid-sockets { grid-column: 2; grid-row: 1; align-self: center; }
+  .tense-raid-runes { grid-column: 2; grid-row: 2; align-self: center; grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .tense-raid-status { grid-column: 2; grid-row: 3; }
+  #root .screen-gameplay :is(.tense-raid-hero,.tense-raid-guardian) { height: 80%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tense-raid-hero, .tense-raid-guardian { transition: left .65s ease, bottom .6s ease, height .6s ease, opacity .55s ease; }
+  .tense-raid[data-phase='powered'] .tense-raid-core { animation: tense-relay-flare .8s ease-out; }
+  .tense-raid[data-phase='powered'] .tense-raid-bolt { animation: tense-pulse-fire .63s ease-out; }
+  .tense-raid-wire-pulse { stroke-dasharray: 14 100; animation: tense-wire-surge .55s ease-out; }
+  .tense-raid[data-phase='shorted'] .tense-raid-bolt { animation: tense-counterstrike .65s ease-in; background: #ff8aa8; box-shadow: 0 0 17px 4px #ed516d; }
+  .tense-raid[data-phase='crossing'] .tense-raid-hero { animation: tense-cross .85s ease-out both; }
+  @keyframes tense-relay-flare { 35% { filter: brightness(1.8); box-shadow: 0 0 30px #a7fff1; } }
+  @keyframes tense-wire-surge { from { opacity: 1; stroke-dashoffset: 14; } 80% { opacity: 1; } to { opacity: 0; stroke-dashoffset: -100; } }
+  @keyframes tense-pulse-fire { 12% { opacity: 1; } 78% { opacity: 1; left: var(--guardian-x); } 100% { opacity: 0; left: var(--guardian-x); } }
+  @keyframes tense-counterstrike { from { left: var(--guardian-x); opacity: 1; } 78% { left: var(--hero-x); opacity: 1; } to { left: var(--hero-x); opacity: 0; } }
+  @keyframes tense-cross { to { opacity: .2; transform: translateX(-50%) scale(.5); } }
+}

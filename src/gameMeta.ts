@@ -5,6 +5,7 @@ export interface GameRuleSet {
   title: string;
   summary: string;
   bullets: string[];
+  literalInstructions?: boolean;
 }
 
 export interface GameMeta {
@@ -22,30 +23,30 @@ const simpleRules = (title: string, summary: string, bullets: string[]): GameRul
 
 export const GAME_META: Partial<Record<MiniGameType, GameMeta>> = {
   WORD_WARDEN: {
-    label: 'Word Warden',
+    label: 'Word Class Wars',
     focus: 'Word classes and grammar',
-    rules: simpleRules('Word Warden', 'Identify the correct word class.', [
-      'Read the sentence and look for the highlighted word.',
-      'Choose the best word class for that word.',
-      'Confirm to lock in your answer.',
+    rules: simpleRules('Word Class Wars', 'Load the three towers to stop the sentinel.', [
+      'Drag each word into its tower, or tap a word and then the tower. Check what the word does in this sentence.',
+      'Return words to the bank to change them. With a keyboard, use Space to lift, arrows for a tower and Enter to drop.',
+      'Load all three towers, then select Fire towers. Green marks words in the right tower.',
     ]),
   },
   TENSE_TOWER: {
-    label: 'Tense Tower',
+    label: 'Tense Trials',
     focus: 'Verb tense recognition',
-    rules: simpleRules('Tense Tower', 'Choose the tense or the best verb form.', [
-      'Read the sentence carefully.',
-      'Pick the option that matches the tense needed.',
-      'Confirm to continue.',
+    rules: simpleRules('Tense Trials', 'Power the time gate and drive back its guardian.', [
+      'Find the verb that completes the sentence.',
+      'Drag it to Past, Present or Future. You can also tap the verb, then a socket.',
+      'Send the pulse. Lock two circuits in each socket to open the gate.',
     ]),
   },
   CLAUSE_KEEP: {
-    label: 'Clause Keep',
+    label: 'Clause Crusher',
     focus: 'Main and subordinate clauses',
-    rules: simpleRules('Clause Keep', 'Identify the correct clause in each sentence.', [
-      'Read the full sentence first.',
-      'Choose the option that matches the prompt.',
-      'Confirm to continue.',
+    rules: simpleRules('Clause Crusher', 'Restore the bridge one span at a time.', [
+      'Tap or drag every word in the requested clause to the plan, then select Check clause.',
+      'Decide whether the clause can stand alone. On a keystone round, choose the option that answers the prompt.',
+      'Select Build bridge to check the plan. A mistake costs a heart, and you can retry the span if you have hearts left.',
     ]),
   },
   CONJUNCTION_CROSSING: {
@@ -85,12 +86,12 @@ export const GAME_META: Partial<Record<MiniGameType, GameMeta>> = {
     ]),
   },
   PUNCTUATION_PATROL: {
-    label: 'Punctuation Patrol',
+    label: 'Punctuation Panic',
     focus: 'Punctuation and sentence correctness',
-    rules: simpleRules('Punctuation Patrol', 'Choose the best punctuated sentence.', [
-      'Scan for missing or incorrect punctuation.',
-      'Pick the cleanest correct option.',
-      'Confirm below.',
+    rules: simpleRules('Punctuation Panic', 'Restore the sentence to charge a spell.', [
+      'Tap a gap to see its marks or words.',
+      'Tap a tile to place it, or drag it into the gap.',
+      'Fill every gap, then cast the spell.',
     ]),
   },
   STRONGHOLD_SPRINT: {
@@ -130,12 +131,12 @@ export const GAME_META: Partial<Record<MiniGameType, GameMeta>> = {
     ]),
   },
   SPELLING_FORGE: {
-    label: 'Spelling Forge',
+    label: 'Spellbound Forge',
     focus: 'Spelling accuracy',
-    rules: simpleRules('Spelling Forge', 'Choose the correct spelling.', [
-      'Check each option carefully.',
-      'Pick the correct spelling.',
-      'Confirm below.',
+    rules: simpleRules('Spellbound Forge', 'Listen, spell the word and forge a rune.', [
+      'Listen to the word and sentence, or ask an adult to use Reader mode.',
+      'Type the word and select Strike anvil to check your first attempt.',
+      'Repair a mistake without changing the first mark, then revisit the rule with a different word later.',
     ]),
   },
   PATTERN_TRIALS: {
@@ -321,19 +322,19 @@ export const GAME_META: Partial<Record<MiniGameType, GameMeta>> = {
   INFERENCE_ISLE: {
     label: 'Inference Isle',
     focus: 'Reading inference',
-    rules: simpleRules('Inference Isle', 'Infer the best answer from the text.', [
-      'Use clues from the passage.',
-      'Avoid unsupported guesses.',
-      'Confirm below.',
+    rules: simpleRules('Inference Isle', 'Build a theory and connect it to the strongest clue.', [
+      'Open the passage whenever you need it.',
+      'Choose a theory, then choose the detail that supports it.',
+      'Connect them and review the explanation.',
     ]),
   },
   TEXT_DETECTIVE: {
     label: 'Text Detective',
     focus: 'Direct comprehension and retrieval',
     rules: simpleRules('Text Detective', 'Answer using facts and exact details from the passage.', [
-      'Keep the passage open while you answer.',
-      'Choose the option that matches the text exactly.',
-      'Confirm below to continue.',
+      'Reopen the passage whenever you need it.',
+      'Choose a detail from the passage. When Copy answer is available, select the exact words directly from the text.',
+      'Select File clue when your answer is ready.',
     ]),
   },
   STORY_SEQUENCER: {
@@ -341,26 +342,27 @@ export const GAME_META: Partial<Record<MiniGameType, GameMeta>> = {
     focus: 'Ordering events (chronology)',
     rules: simpleRules('Story Sequencer', 'Build the correct event order from the passage.', [
       'Read the passage carefully.',
-      'Tap events in the order they happened.',
-      'Confirm below to continue.',
+      'Drag an event to its numbered slot, or tap the event and then its slot.',
+      'Move events between slots to fix the order.',
+      'Find the cause of an event before you submit.',
     ]),
   },
   FACT_OR_FICTION_FORGE: {
     label: 'Fact or Fiction Forge',
     focus: 'Fact vs opinion / true vs false',
-    rules: simpleRules('Fact or Fiction Forge', 'Decide whether a statement is factual or a judgement.', [
-      'Read the statement carefully.',
-      'Choose the best classification.',
-      'Confirm below to continue.',
+    rules: simpleRules('Fact or Fiction Forge', 'Weigh each statement against the passage.', [
+      'Open the passage and look for the relevant information.',
+      'Choose supported, contradicted or not stated; missing information is not automatically false.',
+      'Later claims ask whether the statement is a checkable fact or someone’s opinion.',
     ]),
   },
   COMPARE_CONTRAST_CANYON: {
     label: 'Compare & Contrast Canyon',
     focus: 'Comparing ideas across extracts',
-    rules: simpleRules('Compare & Contrast Canyon', 'Compare two extracts and choose the best answer.', [
-      'Read both extracts.',
-      'Look for similarities and differences.',
-      'Confirm below to continue.',
+    rules: simpleRules('Compare & Contrast Canyon', 'Connect a comparison to a detail in the passage.', [
+      'Open the passage and look for similarities and differences.',
+      'Choose the comparison, then find a supporting detail for each side.',
+      'Select Test crossing to check the complete comparison.',
     ]),
   },
   EVIDENCE_EXPLORER: {
@@ -384,10 +386,10 @@ export const GAME_META: Partial<Record<MiniGameType, GameMeta>> = {
   AUTHOR_INTENT: {
     label: 'Author Intent',
     focus: 'Author purpose',
-    rules: simpleRules('Author Intent', 'Choose why the author included the detail.', [
-      'Use the passage to justify your choice.',
-      'Pick the strongest reason.',
-      'Confirm below.',
+    rules: simpleRules('Author Intent', 'Investigate the effect of a writer’s language.', [
+      'Open the passage and think about the chosen word.',
+      'Choose its effect, then find supporting language.',
+      'Connect them and review the explanation.',
     ]),
   },
   SUMMARY_SELECT: {
@@ -409,12 +411,12 @@ export const GAME_META: Partial<Record<MiniGameType, GameMeta>> = {
     ]),
   },
   EVIDENCE_HIGHLIGHT: {
-    label: 'Evidence Highlight',
+    label: 'Evidence Hunter',
     focus: 'Highlighting evidence',
-    rules: simpleRules('Evidence Highlight', 'Pick the best supporting chunk.', [
-      'Use Read story to check.',
-      'Choose the strongest proof.',
-      'Confirm below.',
+    rules: simpleRules('Evidence Hunter', 'Pin the lines that support the clue.', [
+      'Scroll inside the passage to read all the lines.',
+      'Tap a line to pin it. Tap again to remove the pin.',
+      'Seal the evidence and review it before moving to the next clue.',
     ]),
   },
   EVIDENCE_CHAIN: {
@@ -472,57 +474,57 @@ export const GAME_META: Partial<Record<MiniGameType, GameMeta>> = {
     ]),
   },
   READING_RESCUE: {
-    label: 'Reading Rescue',
+    label: 'Trial of Reading',
     focus: 'Reading-focused mixed round',
-    rules: simpleRules('Reading Rescue', 'Rescue the meaning with careful reading choices.', [
-      'Use the text to support every answer.',
-      'Avoid guesses not backed by evidence.',
-      'Confirm below.',
+    rules: simpleRules('Trial of Reading', 'Complete a full reading practice paper.', [
+      'Open the passage whenever you need to check the text.',
+      'Follow each question’s instructions to choose an answer, copy exact words or select supporting evidence.',
+      'Select Submit for each answer. Read the explanation after checking, then move on.',
     ]),
   },
   GRAMMAR_GAUNTLET: {
     label: 'Grammar Gauntlet',
     focus: 'Grammar-focused mixed round',
-    rules: simpleRules('Grammar Gauntlet', 'A grammar-heavy run with quick decisions.', [
-      'Watch for clause and word-class clues.',
-      'Choose the strongest option each time.',
-      'Confirm below.',
+    rules: simpleRules('Grammar Gauntlet', 'Repair the sentence wall.', [
+      'Read the whole sentence and tap the brick that needs changing.',
+      'Drag or tap a replacement brick. Read the repaired sentence before you check it.',
+      'Select Submit to check the repair.',
     ]),
   },
   WORDSMITH_TRIALS: {
-    label: 'Wordsmith Trials',
+    label: 'Trial of GPS',
     focus: 'Vocabulary and word-building recap',
-    rules: simpleRules('Wordsmith Trials', 'Prove wordcraft by choosing meanings, synonyms, and correct forms.', [
-      'Use context for meaning.',
-      'Avoid near-miss synonyms.',
-      'Confirm below.',
+    rules: simpleRules('Trial of GPS', 'Complete the grammar, punctuation and spelling practice papers.', [
+      'Read how many choices each question needs, then select Submit.',
+      'For the spelling paper, listen to each word in its sentence. Type your spelling, then select Submit.',
+      'Finish both papers to see your results.',
     ]),
   },
   NOUN_PHRASE_BUILDER: {
     label: 'Noun Phrase Builder',
     focus: 'Expanded noun phrases',
     rules: simpleRules('Noun Phrase Builder', 'Build the expanded noun phrase by choosing modifiers.', [
-      'Add modifiers in the best order.',
-      'Check the full phrase reads correctly.',
-      'Confirm below to continue.',
+      'Read the target. Tap or drag in the modifiers that describe it.',
+      'Read the full phrase to check the detail and word order.',
+      'Select Lock target to check the phrase.',
     ]),
   },
   VOICE_SWITCH_VAULT: {
     label: 'Voice Switch Vault',
     focus: 'Active vs passive voice',
-    rules: simpleRules('Voice Switch Vault', 'Identify whether the sentence is active or passive.', [
-      'Find who is doing the action.',
-      'Choose active or passive.',
-      'Confirm below to continue.',
+    rules: simpleRules('Voice Switch Vault', 'Transform the sentence while keeping its meaning and tense.', [
+      'Find who performs the action and who or what receives it.',
+      'Tap or drag the phrases into order, then select Check action.',
+      'Choose who performs the action, then select Submit. Use Edit sentence to change the order first.',
     ]),
   },
   FORMAL_FIXER: {
     label: 'Formal Fixer',
     focus: 'Formal vs informal language',
-    rules: simpleRules('Formal Fixer', 'Replace informal phrases with formal equivalents.', [
-      'Spot the informal wording.',
-      'Choose the formal replacement.',
-      'Confirm below to continue.',
+    rules: simpleRules('Formal Fixer', 'Choose wording that suits the recipient and keeps the meaning.', [
+      'Read who will receive the message.',
+      'Choose a formal or friendly replacement that fits.',
+      'Send the message.',
     ]),
   },
   COHESION_CONNECTOR: {
@@ -538,9 +540,9 @@ export const GAME_META: Partial<Record<MiniGameType, GameMeta>> = {
     label: 'Punctuation Mastery',
     focus: 'Advanced punctuation',
     rules: simpleRules('Punctuation Mastery', 'Insert the correct punctuation (colon, semicolon, brackets, hyphen).', [
-      'Read for meaning and structure.',
-      'Pick the punctuation that fits best.',
-      'Confirm below to continue.',
+      'Read the whole sentence before choosing its punctuation.',
+      'Tap a slot and choose a mark. You can also drag a mark to a slot.',
+      'Fill every slot, then select Stamp plate.',
     ]),
   },
 };

@@ -8,3 +8,4 @@ export type EnglishSaveContextValue = {
 };
 
 export const EnglishSaveContext = createContext<EnglishSaveContextValue | null>(null);
+export const EnglishSaveStatusContext = createContext('Progress saved');

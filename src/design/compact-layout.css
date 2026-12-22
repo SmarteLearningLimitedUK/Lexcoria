@@ -1,0 +1,190 @@
+#root .screen-gameplay [data-game='noun_phrase_builder'] .game-screen-main > div > .grid .sats-answer-btn::before { display: none !important; }
+#root .screen-gameplay .punctuation-chip-bank { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#root .screen-gameplay .punctuation-chip-bank:has(> button:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (orientation: portrait) and (max-height: 650px) {
+  #root .screen-gameplay .grammar-adventure-layout .manuscript-mission { font-size: 16px; line-height: 1.15; }
+  #root .screen-gameplay .grammar-adventure-layout .manuscript-instruction { font-size: 14px; line-height: 1.15; margin: 3px 0; }
+  #root .screen-gameplay .grammar-adventure-layout .manuscript-page-collection,
+  #root .screen-gameplay .grammar-adventure-layout .manuscript-feedback { display: none; }
+  #root .screen-gameplay .grammar-adventure-layout .manuscript-story-stage { align-items: center; }
+  #root .screen-gameplay [data-game='noun_phrase_builder'] :is(.game-question-card-title-strip, .question-subtitle, .game-question-copy > .space-y-2 > div:first-child) { display: none; }
+  #root .screen-gameplay [data-game='noun_phrase_builder'] .game-question-copy > .space-y-2 > * { margin-top: 4px; }
+  #root .screen-gameplay [data-game='story_sequencer'] :is(.game-question-card-title-strip, .question-subtitle, .game-question-copy > .space-y-2 > div:first-child) { display: none; }
+  #root .screen-gameplay [data-game='story_sequencer'] .game-question-copy > .space-y-2 > * { margin-top: 4px; }
+}
+#root .screen-gameplay [data-game='noun_phrase_builder'] .game-screen-main > div > .grid { margin-top: 0 !important; }
+#root .screen-gameplay :is(.english-reading-layout, [data-game='story_sequencer']) .sats-answer-btn::before { display: none !important; }
+#root .screen-gameplay [data-game='noun_phrase_builder'] :is(.lexcoria-phrase-slot strong, .lexcoria-phrase-preview) { font-size: var(--legend-body-size); line-height: 1.2; }
+#root .screen-gameplay .lexcoria-book-open-copy strong { font-size: 17px; }
+#root .screen-gameplay .lexcoria-book-open-copy small { font-size: 14px; }
+.shell-overlay-host .app-modal-panel, .shell-overlay-host [aria-label='Calm activity complete'] { max-height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+.shell-overlay-host [aria-label='Calm activity complete'] { padding: 16px; }
+.shell-overlay-host .ui-close-button { width: 48px !important; height: 48px !important; min-width: 48px; min-height: 48px; }
+.results-summary { overscroll-behavior: contain; touch-action: pan-y; }
+#root .screen-gameplay .variety-game-layout .mission-socket svg { display: none !important; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .sats-answer-btn.lexcoria-connection-choice { font-size: var(--legend-body-size) !important; line-height: 1.2; padding: 4px; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .revision-paper-options { flex: 1 1 auto; min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none !important; grid-auto-rows: max-content !important; margin-top: 0; padding: 0; border: 0; background: none; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #e9c66c #142f40; touch-action: pan-y; align-content: start; gap: 8px; }
+#root .screen-gameplay .english-assessment-layout .game-question-card-title-strip { display: none; }
+#root .app-viewport.screen-gameplay .game-screen-layout.english-assessment-layout { gap: 6px !important; }
+#root .screen-gameplay .english-assessment-layout .lexcoria-book-open { min-height: 48px; padding-block: 4px; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .revision-paper-options .sats-answer-btn { font-size: var(--legend-body-size) !important; line-height: 1.25 !important; padding: 8px !important; min-height: 48px !important; height: auto !important; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .revision-paper-options .sats-answer-btn::before { display: none !important; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .revision-paper-options--long { grid-template-columns: minmax(0, 1fr); }
+#root .screen-gameplay :is(.lexcoria-statement-context, .lexcoria-paper-puzzle-intro) { font-size: var(--legend-body-size); line-height: 1.25; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .lexcoria-statement-choice { padding: 2px !important; }
+#root .screen-gameplay .lexcoria-statement-label { white-space: nowrap; }
+#root .screen-gameplay .lexcoria-statement-choice .lexcoria-statement-label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-size: 16px; }
+#root .screen-gameplay .lexcoria-statement-choice svg { display: none; }
+#root .screen-gameplay .lexcoria-statement-headings { font-size: 14px; }
+.revision-paper-options::before { content: none; }
+
+@media (orientation: portrait) and (max-height: 650px) {
+  .revision-dictation-bench { padding: 6px; }
+  .revision-dictation-bench .adventure-spelling-runes { display: none; }
+  .revision-writing-bench { padding: 6px; }
+  .revision-writing-bench textarea { height: 64px; min-height: 48px; }
+  .variety-main--summit > [data-workbench] { padding: 0; }
+  .variety-main--summit .mission-backpack { gap: 4px; margin-bottom: 3px; }
+  .variety-main--summit .mission-fact-bank { gap: 4px; }
+  #root .screen-gameplay .variety-game-layout .question-subtitle { display: none; }
+  .mission-circuit-workspace { display: grid; grid-template-columns: var(--story-gap-control-width) minmax(0, 1fr); gap: 6px; align-items: center; }
+  #root .screen-gameplay .variety-game-layout .mission-circuit-next { display: flex !important; min-width: 48px; min-height: 48px; flex-direction: column; justify-content: center; align-items: center; }
+  .mission-circuit-nodes .mission-circuit-node { display: none; }
+  .mission-circuit-nodes .mission-circuit-node[data-active='true'] { display: grid; }
+  #root .screen-gameplay .revision-paper-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  #root .screen-gameplay .revision-paper-note { display: none; }
+  #root .screen-gameplay .revision-assessment-main .lexcoria-book-open { width: 100%; min-height: 48px; }
+  #root .app-viewport.screen-gameplay .english-assessment-layout:has(.lexcoria-book-launch) { display: grid !important; grid-template-columns: 98px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) 48px; }
+  #root .screen-gameplay .english-assessment-layout:has(.lexcoria-book-launch) > .game-screen-top { grid-column: 1 / -1; grid-row: 1; }
+  #root .screen-gameplay .english-assessment-layout:has(.lexcoria-book-launch) > .game-screen-main,
+  #root .screen-gameplay .english-assessment-layout:has(.lexcoria-book-launch) .revision-assessment-main { display: contents !important; }
+  #root .screen-gameplay .english-assessment-layout:has(.lexcoria-book-launch) .revision-assessment-main > :is(.revision-paper-options, .revision-writing-bench) { grid-column: 1 / -1; grid-row: 2; height: 100%; min-height: 0; max-height: 100%; align-self: stretch; }
+  #root .screen-gameplay .english-assessment-layout:has(.lexcoria-book-launch) .lexcoria-book-launch { grid-column: 1; grid-row: 3; align-self: stretch; }
+  #root .screen-gameplay .english-assessment-layout:has(.lexcoria-book-launch) > .game-screen-bottom { grid-column: 2; grid-row: 3; }
+  #root .screen-gameplay .english-assessment-layout:has(.lexcoria-book-launch) .lexcoria-book-open { height: 48px; min-height: 48px; padding: 4px 6px; justify-content: center; transform: none; }
+  #root .screen-gameplay .english-assessment-layout:has(.lexcoria-book-launch) :is(.lexcoria-book-open-icon, .lexcoria-book-open-arrow, .lexcoria-book-open-copy small) { display: none; }
+  #root .screen-gameplay .english-assessment-layout:has(.lexcoria-book-launch) .lexcoria-book-open-copy strong { font-size: 17px; line-height: 1.1; text-align: center; }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .english-assessment-layout .revision-paper-options .sats-answer-btn { font-size: 15px !important; }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay [data-game='trial_of_reading'] .revision-paper-options { gap: 4px; }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay [data-game='trial_of_reading'] .revision-paper-options .sats-answer-btn { min-height: 48px !important; padding-block: 6px !important; }
+  #root .screen-gameplay .game-screen-layout:has(.lexcoria-connection-board) .game-question-card-title-strip { display: none; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  #root .screen-gameplay .english-reading-layout[data-game='text_detective'] .lexcoria-book-open { height: 48px; min-height: 48px; padding: 3px 6px; }
+  #root .screen-gameplay .english-reading-layout[data-game='text_detective'] .lexcoria-book-open-copy strong { font-size: 15px; white-space: nowrap; }
+  #root .screen-gameplay .english-reading-layout[data-game='text_detective'] .lexcoria-book-open-copy small { display: none; }
+  #root .screen-gameplay .english-paper-puzzle-layout .game-question-card-title-strip,
+  #root .screen-gameplay .english-paper-puzzle-layout .question-subtitle:not(:has([role='status'])) { display: none; }
+  #root .screen-gameplay .english-paper-puzzle-layout :is(.lexcoria-paper-puzzle-intro, .lexcoria-statement-context) { font-size: 16px; line-height: 1.15; }
+  #root .screen-gameplay [data-game='story_sequencer'] .lexcoria-book-open { width: 100%; height: 48px; min-height: 48px; padding: 6px 10px; gap: 6px; transform: none; }
+  #root .screen-gameplay [data-game='story_sequencer'] .lexcoria-book-open-copy { flex-direction: column; gap: 0; align-items: start; }
+  [data-game='story_sequencer'] .lexcoria-book-open-icon { width: 26px; height: 26px; }
+  [data-game='story_sequencer'] .lexcoria-book-open-icon svg { width: 18px; height: 18px; }
+  [data-game='story_sequencer'] :is(.lexcoria-book-open-arrow, .lexcoria-book-open-copy small) { display: none; }
+  [data-game='story_sequencer'] .lexcoria-book-cover-title { display: block; font-size: 14px; line-height: 1.25; letter-spacing: 0; }
+  #root .screen-gameplay [data-game='story_sequencer'] .game-question-card-title-strip { display: none; }
+  .variety-game-layout .variety-main > [data-workbench] { padding: 2px; }
+  .variety-main--summit .mission-backpack { display: none; }
+  #root .screen-gameplay .variety-game-layout[data-game='sentence_surgery'] { grid-template-columns: minmax(0, .5fr) minmax(0, 1.5fr); }
+  .variety-main--surgery .mission-clue-pieces > span { padding: 2px; line-height: 1.2; }
+  .variety-main--surgery .mission-writing-label { font-size: 16px; line-height: 1.2; }
+  .variety-main--surgery[data-result='playing'] .mission-live-sentence { display: none; }
+  .variety-main--surgery .mission-writing-label textarea { height: 52px; }
+  #root .screen-gameplay .variety-game-layout > .game-screen-top { height: 100%; overflow: hidden; }
+  #root .app-viewport.screen-gameplay .game-screen-layout.english-assessment-layout { display: grid !important; grid-template-columns: minmax(210px, .95fr) minmax(0, 1.45fr); grid-template-rows: minmax(0, 1fr) 48px 48px; gap: 6px !important; }
+  #root .screen-gameplay .game-screen-layout.english-assessment-layout > .game-screen-top { grid-column: 1; grid-row: 1; height: 100%; min-height: 0; overflow: hidden; align-self: stretch; }
+  #root .screen-gameplay .english-assessment-layout > .game-screen-main,
+  #root .screen-gameplay .english-assessment-layout .revision-assessment-main { display: contents !important; }
+  #root .screen-gameplay .game-screen-layout.english-assessment-layout .revision-assessment-main > .lexcoria-book-launch { grid-column: 1; grid-row: 2; }
+  #root .screen-gameplay .english-assessment-layout .revision-assessment-main > :is(.revision-paper-options, .revision-writing-bench) { grid-column: 2; grid-row: 1 / 3; height: 100%; }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay [data-game='trial_of_reading'] .revision-paper-options--long { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay [data-game='trial_of_reading'] .revision-paper-options .sats-answer-btn { font-size: 16px !important; line-height: 1.2 !important; padding: 6px 10px !important; }
+  #root .screen-gameplay .game-screen-layout.english-assessment-layout > .game-screen-bottom { grid-column: 1 / -1; grid-row: 3; }
+  :is(.revision-question-reader, .mission-question-reader) { max-height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+  #root .screen-gameplay .english-assessment-layout .game-question-card-title-strip { display: none; }
+  .results-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; align-items: start; gap: 12px; }
+  .results-summary > :not(.results-heading, .results-stat-grid) { grid-column: 1 / -1; }
+  .results-heading { padding-right: 10px; }
+  #root .results-heading h2 { font-size: 22px; margin-top: 4px; }
+  #root .results-heading p { font-size: 16px; line-height: 1.2; }
+  .results-summary .results-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-right: 40px; }
+  .results-stat-grid > div { padding: 4px; }
+  #root .screen-gameplay :is(.clause-construction-layout, .rune-defence-layout) { display: grid !important; grid-template-columns: minmax(0, .7fr) minmax(0, 1.5fr); grid-template-rows: minmax(0, 1fr) 48px; gap: 6px !important; }
+  #root .screen-gameplay :is(.clause-construction-layout, .rune-defence-layout) > .game-screen-top { grid-column: 1; grid-row: 1; align-self: center; }
+  #root .screen-gameplay :is(.clause-construction-layout, .rune-defence-layout) > .game-screen-main { grid-column: 2; grid-row: 1; height: 100%; }
+  #root .screen-gameplay :is(.clause-construction-layout, .rune-defence-layout) > .game-screen-bottom { grid-column: 1 / -1; grid-row: 2; }
+  #root .screen-gameplay .rune-defence-layout .defence-compact-source { display: none; }
+  .clause-bridge-scene { background: radial-gradient(ellipse at 50% 50%, #cce8d88c, #102b3d22 75%); border-radius: 12px; }
+  .clause-bridge-scene .bridge-structure { bottom: 24px; width: min(96cqw, calc((100cqh - 24px) * 2)); }
+  .clause-bridge-scene .bridge-construction-status { font-size: 12px; }
+  #root .screen-gameplay .revision-assessment-main:has(> .lexcoria-book-launch) { display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 6px; }
+  #root .screen-gameplay .revision-assessment-main > .lexcoria-book-launch { align-self: stretch; justify-content: flex-start; }
+  #root .screen-gameplay .revision-assessment-main .lexcoria-book-open { width: 100%; max-width: none; height: 48px; min-height: 48px; transform: none; }
+  #root .screen-gameplay .revision-assessment-main .lexcoria-book-open-copy { justify-content: center; }
+  #root .screen-gameplay .revision-assessment-main .lexcoria-book-open-copy small { display: none; }
+  #root .screen-gameplay .lexcoria-book-open-copy { flex-direction: row; gap: 12px; align-items: center; }
+  #root .screen-gameplay .revision-assessment-main .revision-paper-options { width: 100%; min-height: 0; }
+  #root .screen-gameplay [data-game='noun_phrase_builder'] .lexcoria-phrase-slots { background: #0b2949f5; }
+  #root .screen-gameplay [data-game='noun_phrase_builder'] .game-screen-main > div > .grid { align-content: start; background: #0b2949e8; padding: 4px; border-radius: 12px; }
+  #root .screen-gameplay .english-punctuation-mastery-playfield { align-items: center; grid-template-rows: minmax(0, 1fr); }
+  #root .screen-gameplay .english-punctuation-mastery-playfield > .game-question-card { align-self: center; }
+  #root .screen-gameplay .english-punctuation-mastery-playfield > div:nth-child(2) { align-self: center; background: #0b2949f2; }
+  #root .screen-gameplay .english-punctuation-mastery-playfield .game-question-card-title-strip { display: none; }
+  #root .screen-gameplay .english-punctuation-mastery-playfield .game-question-card-inner { gap: 3px; }
+}
+
+@media (orientation: portrait) and (max-height: 500px) {
+  .variety-main--surgery[data-result='playing'] .mission-live-sentence { display: none; }
+  .variety-main--surgery .mission-clue-pieces { margin-bottom: 4px; }
+  .variety-main--surgery .mission-clue-pieces > span { padding: 2px; }
+}
+
+@media (min-width: 700px) and (min-height: 700px) {
+  #root .app-viewport.screen-gameplay .english-assessment-layout[data-game='trial_of_reading']:has(.revision-assessment-main) {
+    max-width: 880px;
+    margin-inline: auto;
+    justify-content: center;
+    gap: 12px !important;
+  }
+
+  #root .screen-gameplay .english-assessment-layout[data-game='trial_of_reading']:has(.revision-assessment-main) > .game-screen-main {
+    flex: 0 1 auto !important;
+    container-type: inline-size;
+  }
+
+  #root .screen-gameplay [data-game='trial_of_reading'] .revision-assessment-main {
+    height: auto;
+    max-height: 100%;
+    gap: 10px;
+  }
+
+  #root .screen-gameplay [data-game='trial_of_reading'] .lexcoria-book-launch {
+    justify-content: flex-start;
+    padding-inline: 6px;
+  }
+
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay [data-game='trial_of_reading'] .revision-paper-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 10px;
+  }
+
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay [data-game='trial_of_reading'] .revision-paper-options .sats-answer-btn {
+    min-height: 56px !important;
+    padding: 12px 22px !important;
+    --native-choice-inline-padding: 22px;
+  }
+
+  #root .screen-gameplay [data-game='trial_of_reading'] .passage-quote-words {
+    /* Give the iPad reading window a basis independent of the words it
+       sizes. An intrinsic height can trigger a resize loop during feedback. */
+    flex: 0 1 auto;
+    height: min(36vh, 340px);
+  }
+
+  #root .screen-gameplay [data-game='trial_of_reading'] .revision-paper-note {
+    margin-top: 0;
+    font-size: var(--fantasy-type-label);
+    text-shadow: 0 1px 3px #071a36;
+  }
+}

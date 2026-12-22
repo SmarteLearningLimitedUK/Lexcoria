@@ -1,0 +1,294 @@
+/* A book button occupies a control row, never part of the question height. */
+@media (orientation: landscape) and (max-height: 520px) {
+  #root .app-viewport.screen-gameplay .game-screen-layout.english-assessment-layout:has(.revision-assessment-main) {
+    grid-template-columns: minmax(205px, .96fr) minmax(0, 1.44fr) !important;
+    grid-template-rows: minmax(0,1fr) 48px !important;
+    gap: 6px !important;
+  }
+  #root .app-viewport.screen-gameplay .game-screen-layout.english-assessment-layout:has(.revision-assessment-main) > .game-screen-bottom {
+    grid-column: 1 / -1; grid-row: 2;
+  }
+  #root .app-viewport.screen-gameplay .game-screen-layout.english-assessment-layout:has(.revision-assessment-main .lexcoria-book-launch) > .game-screen-bottom {
+    grid-column: 2;
+  }
+  #root .app-viewport.screen-gameplay .game-screen-layout.english-assessment-layout .revision-assessment-main > :is(.revision-paper-options, .passage-quote-picker) {
+    grid-area: 1 / 2; height: 100%; width: 100%; align-content: safe center;
+  }
+  #root .app-viewport.screen-gameplay .english-assessment-layout .revision-question-reader {
+    padding: 0; display:flex; flex-direction:column; justify-content: safe center; height:100%;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.english-assessment-layout .revision-question-reader .game-question-card,
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.variety-game-layout .mission-question-reader:has(.lexcoria-book-open) .game-question-card,
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.evidence-verdict-layout .game-question-card {
+    padding: 12px 15px !important; width:100%;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.english-assessment-layout .game-question-card-inner {
+    gap: 3px; padding:0;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.english-assessment-layout .revision-question {
+    font-size:clamp(15px,3.95vh,18px) !important; line-height:1.16 !important;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.english-assessment-layout .revision-question-meta {
+    font-size:clamp(12px,3.2vh,14px) !important; margin:4px 0 0; line-height:1.16 !important;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.english-assessment-layout .question-subtitle {
+    font-size:clamp(12px,3.2vh,14px) !important; line-height:1.16 !important; margin:0;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.english-assessment-layout[data-game] .revision-paper-options {
+    grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.english-assessment-layout[data-game] .revision-paper-options .sats-answer-btn {
+    font-size:clamp(15px,3.9vh,17px) !important; line-height:1.14 !important;
+    padding:7px 11px !important; min-height:48px !important;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .variety-game-layout .mission-question-reader:has(.lexcoria-book-open) {
+    padding:0; width:100%;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .variety-game-layout .mission-question-reader .lexcoria-book-open {
+    height:44px; min-height:44px; width:100%; padding:4px 8px; justify-content:center; gap:5px;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .variety-game-layout .mission-question-reader .lexcoria-book-open :is(.lexcoria-book-open-arrow,small) {
+    display:none;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .variety-game-layout .mission-question-reader .lexcoria-book-open strong {
+    font-size:14px; line-height:1.1; text-align:center;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .variety-game-layout .mission-question-reader:has(.lexcoria-book-open) .variety-mission-copy {
+    font-size:clamp(15px,4vh,17px) !important; line-height:1.13 !important; margin:0 0 4px;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.evidence-verdict-layout {
+    grid-template-rows:48px minmax(0,1fr) minmax(0,1fr) 48px !important;
+    gap:3px 7px !important;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.evidence-verdict-layout > .game-screen-top {
+    grid-area:1/1/3; align-self:center;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.evidence-verdict-layout .verdict-field {
+    grid-area:3/1/5;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.evidence-verdict-layout .evidence-verdict-board {
+    grid-area:2/2/4; padding:5px; gap:4px;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.evidence-verdict-layout > .game-screen-bottom {
+    grid-area:4/2;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.evidence-verdict-layout .game-question-copy > p {font-size:clamp(15px,4vh,17px) !important;line-height:1.13 !important;}
+}
+@media (orientation: landscape) and (max-height: 360px) {
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .variety-game-layout .mission-question-reader .lexcoria-book-open-icon {display:none;}
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .variety-game-layout .mission-question-reader .lexcoria-book-open-copy {justify-content:center;}
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.evidence-verdict-layout .reading-mission-claim {font-size:13px; margin:0;}
+}
+@media (orientation: landscape) and (max-height: 360px) {
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.english-assessment-layout p.revision-question[data-length="long"] {
+    font-size:14px !important; line-height:1.12 !important;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.variety-game-layout .mission-question-reader:has(.lexcoria-book-open) .question-subtitle {
+    font-size:12px !important; line-height:1.1 !important; margin:0;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.variety-game-layout .mission-question-reader:has(.lexcoria-book-open) .game-question-card-inner {
+    padding:0; gap:2px;
+  }
+}
+/* Display long choices in whole rows. An always-visible rail gives a tap
+   alternative to a swipe, and announces the part of the list in view. */
+/* The scroll snap area includes transforms. Keep the brass edges still
+   when a finger releases or a trackpad moves over the first row. */
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .english-assessment-layout .revision-paper-options .sats-answer-btn {
+  transform:none;
+}
+.paper-answer-lines { display:contents; }
+.paper-answer-rail { display:none; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.english-assessment-layout[data-game] .revision-paper-options[data-paged="true"] {
+  display:grid; grid-template-columns:minmax(0,1fr) 48px !important; align-content:start;
+  gap:var(--paper-choice-gap); padding:0; scrollbar-width:none;
+  scroll-snap-type:y mandatory; overflow-x:hidden; overflow-y:auto;
+}
+.revision-paper-options[data-paged]::-webkit-scrollbar { display:none; }
+.revision-paper-options[data-paged] .paper-answer-lines {
+  display:flex; flex-direction:column; min-width:0; gap:var(--paper-choice-gap);
+}
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout.english-assessment-layout[data-game] .revision-paper-options[data-paged] .paper-answer-lines .sats-answer-btn {
+  flex:none; width:100%; min-height:var(--paper-choice-height,48px) !important;
+  padding:8px 14px !important; line-height:1.18 !important; scroll-snap-align:start;
+}
+.revision-paper-options[data-paged] .paper-answer-rail {
+  position:sticky; top:0; height:var(--paper-choice-window); align-self:start;
+  display:flex; flex-direction:column; align-items:stretch; justify-content:center; gap:4px;
+  background:linear-gradient(#0b3953,#052035); color:#ffedbe; border-radius:12px;
+  box-shadow:inset 0 0 0 1px #cbab67; font-variant-numeric:tabular-nums;
+}
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout .paper-answer-rail span {
+  font-size:12px; line-height:1.25; text-align:center; font-weight:700; letter-spacing:0; white-space:nowrap;
+}
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-screen-layout .paper-answer-rail button {
+  display:grid; place-items:center; width:100%; min-height:44px; height:44px; padding:0;
+  border:1px solid #deb25d; border-radius:12px; background:linear-gradient(#086485,#032e49);
+  color:#fff3cf; touch-action:manipulation;
+}
+.paper-answer-rail button:disabled { opacity:.55; }
+.paper-answer-rail button:focus-visible { outline:3px solid #fff5ab; outline-offset:-4px; }
+.paper-answer-rail button:not(:disabled):active { filter:brightness(1.3); }
+
+/* Flash the brass trim in place. A scaled slot on a tablet used to cover
+   the neighbouring event during the 380 ms placement animation. */
+@media (prefers-reduced-motion:no-preference) {
+  #root .screen-gameplay .story-playback-rail .lexcoria-sequence-slot--filled {
+    animation: story-secure-cargo 380ms ease-out;
+  }
+  @keyframes story-secure-cargo {
+    45% { filter:brightness(1.32); box-shadow:inset 0 0 0 3px #fff2a3, inset 0 0 16px #ffde7f9e; }
+  }
+}
+
+/* Press the Matharia tile inside the button. The dock itself stays aligned
+   even on a 320pt landscape screen where each target is exactly 44pt. */
+html[data-presentation='matharia'] #root .screen-gameplay [data-testid='shared-bottom-hud'] .legend-dock-button:active {
+  scale:1;
+}
+@media (prefers-reduced-motion:no-preference) {
+  #root .screen-gameplay .legend-dock-button:active > .legend-dock-tile-art { scale:.96; }
+}
+/* Keep each tap target full-sized during its press. */
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .paper-answer-rail button {
+  transform:none !important; scale:1 !important;
+}
+#root .screen-gameplay .passage-quote-picker.revision-writing-bench > p[role="status"] {
+  display:block; flex:none; margin:0; font-size:14px; line-height:1.18; text-align:center; color:#fff3cf;
+}
+#root .screen-gameplay .passage-quote-picker.revision-writing-bench {
+  padding:6px 9px; gap:5px;
+}
+/* Tuck the state ring just inside the gold rim. An 8% inset used to put
+   vertical bars through the first and last words of long answers. */
+#root .screen-gameplay .sats-answer-btn:is(.sats-answer-btn--incorrect,.sats-answer-btn--correct) > .native-choice-art::after {
+  inset:3px; border-width:2px; border-radius:10px;
+}
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .english-assessment-layout .paper-answer-lines .sats-answer-btn {
+  display:flex !important; flex-direction:row !important; justify-content:flex-start; align-items:center; gap:6px;
+  --native-choice-inline-padding:14px; text-align:left !important;
+}
+#root .screen-gameplay .paper-answer-label {
+  flex:1; min-width:0; font:inherit; overflow-wrap:anywhere; text-align:left;
+}
+#root .screen-gameplay .paper-answer-mark { flex:none; color:#d0eaf9; }
+#root .screen-gameplay .sats-answer-btn--selected .paper-answer-mark { color:#362200; fill:#ffde72; }
+#root .screen-gameplay .sats-answer-btn--correct .paper-answer-mark { color:#062e23; fill:#97ffd7; }
+#root .screen-gameplay .sats-answer-btn--incorrect .paper-answer-mark { color:#350512; fill:#ff9fab; }
+#root .screen-gameplay .sats-answer-btn--selected > .native-choice-art::after {
+  content:''; position:absolute; inset:4px; border:2px solid #ffe193; border-radius:10px;
+}
+#root .screen-gameplay .revision-review-sheet {
+  position:relative; isolation:isolate; background:transparent; border:none; box-shadow:none;
+  color:#fffbeb; gap:12px; padding:clamp(22px,4vmin,34px);
+}
+#root .screen-gameplay .revision-review-sheet h2 {
+  margin:0; line-height:1.14; color:#ffdc88; font-size:clamp(19px,3.3vmin,26px); text-align:center;
+}
+#root .screen-gameplay .revision-review-scroll {
+  line-height:1.36; padding:4px; touch-action:pan-y; color:#fff9e7;
+  scrollbar-color:#ffcc76 #063246; scrollbar-width:thin; text-align:left;
+}
+@media (orientation:landscape) and (max-height:520px) {
+  /* Match the gameplay frame. The controls stay in their own column while
+     the pupil reads the answer and supporting detail. */
+  #root .screen-gameplay .revision-review-sheet {
+    display:grid; align-items:center; justify-content:center;
+    grid-template-columns:minmax(174px,.85fr) minmax(0,1.8fr);
+    grid-template-rows:minmax(0,1fr) auto 48px minmax(0,1fr);
+    gap:8px 14px; padding:16px 22px; height:min(100%,254px);
+  }
+  #root .screen-gameplay .revision-review-sheet h2 { grid-area:2/1; }
+  #root .screen-gameplay .revision-review-sheet .revision-review-scroll {
+    grid-area:1/2/5/3; align-self:safe center; max-height:100%; padding:4px 4px 4px 14px; border-left:1px solid #ffd78a85;
+  }
+  #root .screen-gameplay .revision-review-sheet > button {grid-area:3/1; margin:0; width:100%;}
+}
+@media (max-width:359px) {
+  #root .screen-gameplay .legend-hud-status:has(.legend-hud-practice):has(.legend-save-status--compact svg) {
+    flex-direction:row !important; align-items:center !important; gap:3px !important;
+  }
+}
+/* Keep the press and the explorer on stage, even on a short landscape phone.
+   The title and action have independent rows so the press can use the full
+   space left underneath the instruction. */
+@media (orientation:landscape) and (max-height:520px) {
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .variety-game-layout[data-game="sentence_surgery"] {
+    grid-template-rows:max-content minmax(0,1fr) 48px !important;
+    gap:4px 8px !important;
+  }
+  #root .screen-gameplay .variety-game-layout[data-game="sentence_surgery"] > .game-screen-top {
+    grid-area:1/1 !important; display:block !important; width:100%; align-self:start;
+  }
+  #root .screen-gameplay .variety-game-layout[data-game="sentence_surgery"] > .game-screen-top::after {content:none;}
+  #root .screen-gameplay .variety-game-layout[data-game="sentence_surgery"] .mission-question-reader {
+    width:100%; padding:0;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .variety-game-layout[data-game="sentence_surgery"] .game-question-card {
+    width:100%; padding:12px 16px !important;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .variety-game-layout[data-game="sentence_surgery"] .game-question-card-inner {
+    padding:0; gap:3px;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .variety-game-layout[data-game="sentence_surgery"] .variety-mission-copy {
+    font-size:clamp(15px,4vh,17px) !important; line-height:1.12 !important;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .variety-game-layout[data-game="sentence_surgery"] .question-subtitle {
+    font-size:clamp(12px,3.2vh,14px) !important; line-height:1.1 !important; margin:0;
+  }
+  #root .screen-gameplay .variety-game-layout[data-game="sentence_surgery"] :is(.game-screen-main,.variety-main--surgery) {display:contents !important;}
+  #root .screen-gameplay .variety-game-layout[data-game="sentence_surgery"] .variety-scene {
+    display:block !important; width:100%; height:100%; grid-area:2/1/4/2;
+  }
+  #root .screen-gameplay .variety-game-layout[data-game="sentence_surgery"] [data-workbench] {
+    grid-area:1/2/3/3; align-self:center; max-height:100%; margin:0;
+  }
+  #root .screen-gameplay .variety-game-layout[data-game="sentence_surgery"] > .game-screen-bottom {
+    grid-area:3/2 !important;
+  }
+}
+@media (orientation:landscape) and (max-height:520px) {
+  /* Fit long pieces and tiny words on one rail, without hinting at the
+     right order. Empty sockets are identical until a piece is fitted. */
+  #root .screen-gameplay .campaign-press-board :is(.campaign-sentence-sockets,.campaign-sentence-parts) {
+    display:flex; flex-direction:row; gap:5px; flex-wrap:nowrap; align-items:stretch; margin:0;
+  }
+  #root .screen-gameplay .campaign-press-board .campaign-sentence-part {
+    flex:1 1 auto; min-width:min-content;
+    min-height:48px; padding:8px 11px; line-height:1.12; font-size:clamp(14px,3.85vh,17px);
+  }
+  #root .screen-gameplay .campaign-press-board .campaign-sentence-sockets .campaign-sentence-part:not(.is-filled) {
+    min-inline-size:44px; flex-basis:44px;
+  }
+  #root .screen-gameplay .campaign-press-board .campaign-sentence-part:not(.is-filled) small {
+    font-size:16px; opacity:1;
+  }
+  #root .screen-gameplay .campaign-press-board .campaign-sentence-part:not(.is-filled) small + span { display:none; }
+  #root .screen-gameplay .variety-main--surgery:not([data-result="playing"]) .mission-clue-pieces {display:none !important;}
+  #root .screen-gameplay .variety-game-layout .mission-diagnosis-board {
+    padding:6px 8px !important; gap:5px;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .variety-game-layout .mission-diagnosis-board .sats-answer-btn {
+    font-size:clamp(15px,4vh,17px) !important; line-height:1.14 !important;
+    padding-block:8px !important; --native-choice-inline-padding:14px; min-height:46px;
+  }
+}
+@media (orientation:portrait) and (max-height:670px) {
+  #root .screen-gameplay .variety-game-layout[data-game="sentence_surgery"] .campaign-press-board-heading {display:none;}
+  #root .screen-gameplay .variety-game-layout[data-game="sentence_surgery"] .mission-question-reader {padding:0; width:100%;}
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .variety-game-layout[data-game="sentence_surgery"] .game-question-card {
+    padding:12px 18px !important; width:100%;
+  }
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .variety-game-layout[data-game="sentence_surgery"] .variety-mission-copy {
+    font-size:clamp(15px,2.62vh,17px) !important; line-height:1.15 !important;
+  }
+  #root .screen-gameplay .variety-game-layout .campaign-press-board {
+    padding:5px 7px !important; gap:5px;
+  }
+  #root .screen-gameplay .campaign-press-board :is(.campaign-sentence-sockets,.campaign-sentence-parts) { gap:4px; margin:0; }
+  #root .screen-gameplay .campaign-press-board .campaign-sentence-part {
+    min-height:45px; padding:7px 10px; gap:4px; font-size:14px; line-height:1.1;
+  }
+  #root .screen-gameplay .campaign-press-board .campaign-sentence-part.is-filled small {display:none;}
+  #root .screen-gameplay .campaign-press-board .campaign-sentence-part.is-filled span {font-family:'Matharia Rounded', sans-serif;}
+}

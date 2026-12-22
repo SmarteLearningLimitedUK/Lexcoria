@@ -1,0 +1,186 @@
+#root .screen-gameplay .action-game-layout {
+  display: flex !important; flex-direction: column; width: 100%; max-width: 1100px; min-height: 0; gap: 7px !important;
+}
+.action-stage-art > img, .action-machine-build, .action-machine-build > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.action-stage-art.adventure-stage-machine--bridge > img { opacity: .2; filter: grayscale(1); }
+.action-machine-build { transition: clip-path .8s; }
+.action-stage-art .adventure-machine-inscription { bottom: 0; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .punctuation-chip-bank .sats-answer-btn::before { display: none !important; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .punctuation-chip-bank .sats-answer-btn { font-size: var(--legend-body-size) !important; line-height: 1.1 !important; white-space: normal !important; }
+#root .screen-gameplay .lexcoria-encounter-scene:has(.action-stage-art) .lexcoria-encounter-health { top: 0; }
+#root .screen-gameplay .action-game-layout > .game-screen-top { flex: 0 0 auto; width: 100%; padding: 0 !important; }
+#root .screen-gameplay .action-game-layout > .game-screen-main { flex: 1; min-height: 0; width: 100%; }
+#root .screen-gameplay .action-game-layout > .game-screen-bottom { flex: 0 0 auto; width: 100%; }
+#root .screen-gameplay .action-game-layout .game-question-card { padding: 7px 12px !important; }
+#root .screen-gameplay .action-game-layout .game-question-card-inner { gap: 3px; }
+#root .screen-gameplay .action-game-layout .game-question-card-title-strip { display: none; }
+.action-mission { margin: 0; font-size: var(--legend-body-size); line-height: 1.25; text-align: center; }
+.action-source-sentence { margin: 5px 0 0; font-size: var(--legend-body-size); line-height: 1.25; color: #fff0b0; text-align: center; }
+.clause-construction-main { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 0; gap: 8px; }
+.clause-bridge-scene { position: relative; flex: 1; min-height: 90px; isolation: isolate; overflow: hidden; }
+.bridge-structure { position: absolute; left: 3%; right: 3%; bottom: 7%; height: 65%; }
+.bridge-structure > img { position: absolute; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+.bridge-scaffold { opacity: .18; filter: grayscale(1) brightness(1.6); }
+.bridge-built-piece { animation: action-span-lower .8s cubic-bezier(.2,.7,.4,1) both; filter: drop-shadow(0 8px 5px #061b3880); }
+.bridge-plan-preview { opacity: .48; filter: sepia(1) saturate(3) drop-shadow(0 0 7px #ffe46f); }
+.adventure-actor-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+#root .screen-gameplay .adventure-actor-options button { min-width: 0; min-height: 48px; white-space: normal; }
+.adventure-actor-model { margin: 4px 0 0; color: #fff4b3; font-weight: 700; line-height: 1.15; }
+.defence-charge-beacons { position: absolute; top: 4px; left: 5px; z-index: 2; display: flex; gap: 4px; pointer-events: none; }
+.defence-charge-beacons i { display: grid; place-items: center; width: 20px; height: 20px; border: 1px solid #84c2e7; border-radius: 50%; color: #8194a4; background: #112c4c; font-style: normal; }
+.defence-charge-beacons i[data-loaded='true'] { color: #fff6ad; background: #b87810; box-shadow: 0 0 10px #ffda50; }
+.revision-dictation-bench[data-forge-state='ready'] .adventure-spelling-runes { filter: drop-shadow(0 0 5px #ffcf48); }
+.revision-dictation-bench[data-forge-state='forged'] .adventure-spelling-runes { filter: drop-shadow(0 0 9px #7effbd); }
+@media (prefers-reduced-motion: no-preference) {
+  .lexcoria-sequence-rail[data-outcome='correct'] .lexcoria-sequence-slot,
+  .adventure-order-track[data-vault-state='opened'] .adventure-order-slot,
+  .adventure-main[data-result='success'] .adventure-actor-options .sats-answer-btn--correct { animation: adventure-rune-awaken .45s ease-out both; }
+  .lexcoria-sequence-rail[data-outcome='correct'] .lexcoria-sequence-slot:nth-child(2), .adventure-order-track[data-vault-state='opened'] .adventure-order-slot:nth-child(2) { animation-delay: .1s; }
+  .lexcoria-sequence-rail[data-outcome='correct'] .lexcoria-sequence-slot:nth-child(3), .adventure-order-track[data-vault-state='opened'] .adventure-order-slot:nth-child(3) { animation-delay: .2s; }
+  .lexcoria-sequence-rail[data-outcome='correct'] .lexcoria-sequence-slot:nth-child(4) { animation-delay: .3s; }
+  @keyframes adventure-rune-awaken { from { filter: brightness(1); } 50% { filter: brightness(1.8) drop-shadow(0 0 7px #ffed78); } to { filter: brightness(1); } }
+}
+.bridge-traveller { position: absolute; bottom: 49%; width: clamp(64px, 14vw, 160px); height: 52%; max-height: 205px; transform: translateX(-50%); transition: left .95s cubic-bezier(.25,.1,.3,1); z-index: 3; }
+.bridge-hero { width: 100%; height: 100%; filter: drop-shadow(0 7px 4px #031d3e99); animation: action-hero-cross .95s ease-out; }
+.legend-action-hero { width: 100%; height: 100%; transform-origin: center bottom; }
+.legend-action-hero > svg, .legend-action-hero > img { display: block; width: 100%; height: 100%; object-fit: contain; overflow: visible; }
+.legend-action-hero-head { transform-box: fill-box; transform-origin: 65% 75%; animation: action-hero-look 3.8s ease-in-out infinite; }
+.legend-action-hero[data-reaction='attack'] { animation: action-hero-cast .6s both; }
+.legend-action-hero[data-reaction='hit'] { animation: action-hero-hit .5s both; }
+.bridge-saboteur { position: absolute; right: 2%; bottom: 45%; height: 43%; max-width: 18%; object-fit: contain; filter: drop-shadow(0 7px 3px #05162e77); animation: action-enemy-breathe 2.8s ease-in-out infinite; }
+.bridge-river-haze { position: absolute; inset: 35% 0 0; background: radial-gradient(ellipse at 50% 95%, #d5f5ff44, transparent 65%); animation: action-river-mist 6s ease-in-out infinite alternate; pointer-events: none; }
+.bridge-construction-status { position: absolute; left: 25%; right: 25%; bottom: 0; padding: 5px 10px; border: 1px solid #8fe1ff; border-radius: 8px; color: #fff0aa; background: #091d3fea; font-size: 12px; text-align: center; }
+.bridge-construction-status > div { height: 4px; margin-top: 4px; border-radius: 3px; background: #31547b; overflow: hidden; }
+.bridge-construction-status i { display: block; height: 100%; background: #ffdc5d; transition: width .7s; }
+.bridge-build-burst, .bridge-gate-open { position: absolute; top: 10%; right: 16%; font-size: 70px; color: #fff1a3; text-shadow: 0 0 25px #ffc83a; pointer-events: none; animation: action-build-flare 1s both; }
+.bridge-ink-bolt { position: absolute; right: 10%; top: 30%; color: #c878ff; font-size: 45px; text-shadow: 0 0 16px #3e09bc; animation: action-ink-strike .7s both; }
+.clause-building-controls { flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.clause-plan-drop { display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 64px; padding: 8px 16px; border: 2px dashed #a8e7ff; border-radius: 12px; background: #092442f2; color: #dff7ff; text-align: center; font-size: var(--legend-body-size); line-height: 1.2; }
+.clause-plan-drop svg { flex: 0 0 24px; }
+.clause-plan-drop[data-filled='true'] { border-style: solid; border-color: #ffe06e; color: #ffeaa2; }
+.clause-plan-drop[data-outcome='correct'] { border-color: #60f7a9; background: #07543ef2; }
+.clause-plan-drop[data-outcome='incorrect'] { border-color: #ff8876; background: #6c2436f2; }
+.clause-stone-bank { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 7px; padding: 8px; border-radius: 12px; background: #071c38ed; }
+#root .screen-gameplay .clause-stone-bank .clause-stone { display: block; width: auto !important; flex: 0 1 auto; min-width: 48px !important; min-height: 48px !important; height: auto !important; padding: 10px 13px !important; font-size: var(--legend-body-size) !important; line-height: 1.2 !important; touch-action: none; text-align: center; }
+#root .screen-gameplay .clause-rune-bank .clause-stone { width: 100% !important; }
+#root .screen-gameplay .clause-stone::before { display: none !important; }
+.clause-rune-bank { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.action-game-actions { display: grid; grid-template-columns: minmax(0, 1fr) 48px; gap: 8px; width: 100%; }
+.action-game-actions > button { min-height: 48px; }
+.action-reset { display: grid; place-items: center; width: 48px; min-height: 48px; border: 2px solid #8bd9f2; border-radius: 10px; background: #105488; color: white; }
+.action-reset:disabled { opacity: .55; }
+#root .screen-gameplay .rune-defence-layout .adventure-main { display: flex; flex-direction: column; height: 100%; min-height: 0; gap: 7px; justify-content: flex-end; padding: 0; }
+.rune-defence-arena { position: relative; flex: 1; min-height: 100px; max-height: 350px; overflow: hidden; }
+.defence-hero { position: absolute; left: 5%; bottom: 12%; width: 24%; height: 85%; max-height: 220px; filter: drop-shadow(0 6px 4px #06183477); }
+.defence-ground-shadow { position: absolute; left: 6%; right: 7%; bottom: 10%; height: 12%; background: radial-gradient(ellipse, #041f3744, transparent 65%); }
+.defence-enemy-wave { position: absolute; inset: 0; animation: action-wave-enter 1.1s ease-out both; }
+.defence-enemy-wave img { position: absolute; right: 6%; bottom: 10%; width: 27%; height: 88%; max-height: 230px; object-fit: contain; filter: drop-shadow(0 7px 4px #06183477); animation: action-enemy-breathe 2.4s ease-in-out infinite; }
+.defence-enemy-wave img + img { right: 31%; width: 18%; height: 65%; animation-delay: -.8s; }
+.defence-wave-status { position: absolute; inset: 0 12% auto; display: flex; justify-content: space-between; gap: 6px; padding: 5px 9px; border-radius: 8px; background: #071c3de8; color: #fff0ac; font-size: 12px; }
+.defence-compact-source { display: none; }
+.rune-defence-arena[data-outcome='firing'] .defence-enemy-wave { animation: action-enemy-defeat 1.1s .55s both; }
+.rune-defence-arena[data-outcome='breached'] .defence-enemy-wave { animation: action-enemy-breach .9s both; }
+.rune-defence-arena[data-outcome='breached'] .defence-hero { animation: action-hero-hit .5s .4s both; }
+#root .screen-gameplay .rune-defence-layout .adventure-workbench { flex: 0 0 auto; width: 100%; max-width: none; padding: 7px 9px; border: 0; background: #091f42eb; box-shadow: 0 3px 10px #03152b66; }
+#root .screen-gameplay .rune-defence-layout .adventure-workbench-heading { display: none; }
+#root .screen-gameplay .rune-defence-layout .adventure-source-sentence { display: block; margin: 0 0 7px; padding: 5px 8px; border-left: 3px solid #ffe36c; font-size: var(--legend-body-size); text-align: center; }
+#root .screen-gameplay .word-class-tower-board .word-class-word-bank { min-height: 48px; margin: 0; padding: 0; }
+#root .screen-gameplay .word-class-tower-board .adventure-chambers { gap: 8px; margin-top: 6px; }
+#root .screen-gameplay .word-class-tower-board .word-class-drop-zone { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; min-height: 155px; padding: 4px; border: 1px solid #5b97b055; border-radius: 9px; background: transparent; overflow: hidden; gap: 3px; }
+.word-class-tower-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; filter: drop-shadow(0 5px 3px #02142f77); }
+#root .screen-gameplay .word-class-tower-board .word-class-drop-zone > svg { display: none; }
+#root .screen-gameplay .word-class-tower-board .word-class-drop-zone > strong { position: relative; z-index: 1; align-self: stretch; border-radius: 5px; padding: 4px 2px; background: #082242f2; color: #fff0ae; font-size: var(--legend-body-size); line-height: 1.2; text-align: center; }
+#root .screen-gameplay .word-class-tower-board .word-class-empty-slot { position: relative; z-index: 1; display: grid; place-items: center; min-height: 48px; width: 100%; border: 1px dashed #a3eaff; border-radius: 7px; background: #092c56c9; color: #ddf5ff; font-size: 12px; }
+#root .screen-gameplay .word-class-tower-board .word-class-drag-tile { position: relative; z-index: 2; min-height: 48px !important; height: 48px !important; padding: 4px 5px !important; font-size: var(--legend-body-size) !important; }
+.word-class-tower-board .word-class-drop-zone[data-loaded='true'] .word-class-tower-art { filter: drop-shadow(0 0 10px #62eaff); }
+.word-class-tower-board .word-class-drop-zone[data-loaded='true'] .word-class-tower-art { animation: action-tower-charge .4s both; }
+.rune-defence-layout [data-result='success'] .word-class-tower-art { animation: action-tower-recoil .45s both; }
+#root .screen-gameplay .word-class-tower-board .word-class-drop-zone[data-drop-active='true'] { outline: 3px solid #ffe978; outline-offset: -3px; }
+#root .screen-gameplay .word-class-word-bank { position: relative; }
+#root .screen-gameplay .word-class-drag-board .word-class-tap-target { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; border-radius: inherit; }
+#root .screen-gameplay .word-class-drag-board .word-class-tap-target:focus-visible, #root .screen-gameplay .word-class-drag-board .word-class-drag-tile[aria-pressed='true'] { outline: 3px solid #ffe978; outline-offset: -3px; }
+#root .screen-gameplay .word-class-drag-board .word-class-drag-tile { position: relative; z-index: 3; }
+#root .screen-gameplay .rune-defence-layout .adventure-board-status { min-height: 15px; margin-top: 5px; font-size: 11px; }
+#root .screen-gameplay .rune-defence-layout .adventure-board-status .adventure-feedback-explanation { display: none; }
+#root .screen-gameplay .rune-defence-layout .revision-footer { display: grid; grid-template-columns: minmax(0, 1fr) 48px auto; gap: 7px; }
+#root .screen-gameplay .rune-defence-layout .adventure-reset-action { min-width: 48px; width: 48px; max-width: 48px; }
+@media (max-width: 600px) {
+  #root .screen-gameplay .word-class-tower-board .word-class-drop-zone { min-height: 145px; }
+  .bridge-construction-status { left: 15%; right: 15%; font-size: 11px; }
+  .bridge-traveller { width: 24%; height: 60%; }
+  .defence-wave-status { left: 0; right: 0; font-size: 10px; }
+  #root .screen-gameplay .word-class-tower-board .word-class-drop-zone > strong { font-size: var(--legend-body-size); }
+}
+@media (orientation: portrait) and (max-height: 650px) {
+  #root .screen-gameplay .action-game-layout { gap: 4px !important; }
+  #root .screen-gameplay .action-game-layout .game-question-card { padding: 4px 7px !important; }
+  #root .screen-gameplay .action-game-layout .question-subtitle { display: none; }
+  .action-mission { font-size: var(--legend-body-size); }
+  .action-source-sentence { font-size: var(--legend-body-size); margin-top: 3px; }
+  .clause-bridge-scene { min-height: 76px; }
+  .clause-plan-drop { min-height: 48px; padding: 4px 6px; font-size: var(--legend-body-size); }
+  .clause-building-controls, .clause-construction-main { gap: 4px; }
+  .clause-stone-bank { padding: 4px; gap: 4px; }
+  #root .screen-gameplay .clause-stone-bank .clause-stone { padding: 6px 7px !important; font-size: var(--legend-body-size) !important; }
+  .bridge-construction-status { padding: 2px 6px; font-size: 10px; }
+  .rune-defence-arena { min-height: 76px; }
+  #root .screen-gameplay .word-class-tower-board .word-class-drop-zone { min-height: 100px; }
+  #root .screen-gameplay .rune-defence-layout .adventure-workbench { padding: 4px; }
+  #root .screen-gameplay .rune-defence-layout .adventure-board-status { display: none; }
+  #root .screen-gameplay .rune-defence-layout .adventure-source-sentence { font-size: var(--legend-body-size); line-height: 1.2; margin-bottom: 4px; }
+}
+@media (orientation: portrait) and (max-height: 600px) {
+  .clause-bridge-scene { min-height: 36px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #root .screen-gameplay .action-game-layout { padding-bottom: 0 !important; gap: 4px !important; }
+  #root .screen-gameplay .action-game-layout .game-question-card { padding: 3px 7px !important; }
+  #root .screen-gameplay .action-game-layout .question-subtitle { display: none; }
+  .action-mission, .action-source-sentence { font-size: var(--legend-body-size); line-height: 1.2; margin-top: 0; }
+  .clause-construction-main { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: minmax(0, 1fr) 48px; gap: 4px 6px; }
+  .clause-bridge-scene { grid-column: 1; grid-row: 1; min-height: 0; height: 100%; }
+  .clause-building-controls { display: contents; }
+  .clause-construction-main .clause-plan-drop { grid-column: 1; grid-row: 2; }
+  .clause-construction-main .clause-stone-bank { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+  .clause-plan-drop { min-height: 48px; padding: 3px 5px; font-size: var(--legend-body-size); gap: 4px; }
+  .clause-plan-drop svg { flex-basis: 16px; width: 16px; }
+  .clause-stone-bank { padding: 0; gap: 3px; background: #071c38d9; }
+  #root .screen-gameplay .clause-stone-bank .clause-stone { padding: 4px 5px !important; font-size: var(--legend-body-size) !important; }
+  .bridge-construction-status { left: 0; right: 0; font-size: 10px; padding: 2px 5px; }
+  .bridge-construction-status > div { margin-top: 2px; }
+  #root .screen-gameplay .rune-defence-layout .adventure-main { display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr); gap: 5px; }
+  .rune-defence-arena { min-height: 0; height: 100%; }
+  .defence-wave-status { font-size: 9px; flex-direction: column; gap: 0; }
+  .defence-hero { width: 40%; }
+  .defence-compact-source { position: absolute; display: block; top: 27px; left: 0; right: 0; margin: 0; padding: 3px 5px; border-radius: 5px; background: #071c3deb; color: #fff0b0; font-size: var(--legend-body-size); line-height: 1.2; text-align: center; }
+  .rune-defence-layout .defence-hero, .rune-defence-layout .defence-enemy-wave img { height: 40%; bottom: 0; }
+  .defence-enemy-wave img { width: 39%; }
+  .defence-enemy-wave img + img { display: none; }
+  #root .screen-gameplay .rune-defence-layout .adventure-workbench { height: 100%; padding: 0 3px; display: flex; flex-direction: column; justify-content: center; }
+  #root .screen-gameplay .rune-defence-layout .adventure-main[data-adventure-kind='sort'] .adventure-workbench { padding: 0; min-height: 0; }
+  #root .screen-gameplay .rune-defence-layout .adventure-source-sentence { font-size: var(--legend-body-size); line-height: 1.1; margin-bottom: 3px; padding: 2px 4px; }
+  #root .screen-gameplay .word-class-tower-board .word-class-drop-zone { min-height: 68px; padding: 1px; gap: 1px; }
+  #root .screen-gameplay .word-class-tower-board .word-class-word-bank { border: 0; }
+  #root .screen-gameplay .word-class-tower-board .word-class-drop-zone > strong { padding: 1px; font-size: var(--legend-body-size); }
+  #root .screen-gameplay .word-class-tower-board .word-class-drag-tile { font-size: var(--legend-body-size) !important; }
+  #root .screen-gameplay .word-class-tower-board .adventure-chambers { margin-top: 2px; gap: 4px; }
+  #root .screen-gameplay .rune-defence-layout .adventure-board-status { display: none; }
+  #root .screen-gameplay .rune-defence-layout .game-question-copy { font-size: var(--legend-body-size); line-height: 1.2; }
+}
+@keyframes action-span-lower { from { transform: translateY(-40px); opacity: 0; filter: brightness(2); } to { transform: none; opacity: 1; } }
+@keyframes action-hero-cross { 0%,100% { transform: translateY(0); } 45% { transform: translateY(-16px) rotate(4deg); } }
+@keyframes action-hero-look { 0%,100% { transform: rotate(-1deg); } 45% { transform: rotate(1.7deg); } }
+@keyframes action-hero-cast { 25% { transform: translate(-8px,3px) rotate(-4deg); } 60% { transform: translate(15px,-3px) rotate(5deg); } 100% { transform: none; } }
+@keyframes action-enemy-breathe { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px) rotate(-1deg); } }
+@keyframes action-river-mist { to { transform: translateX(4%) translateY(-5%); opacity: .55; } }
+@keyframes action-build-flare { 0% { opacity: 0; transform: scale(.2); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.7) rotate(45deg); } }
+@keyframes action-ink-strike { from { transform: translateX(0); } to { transform: translateX(-350px) scale(.2); opacity: 0; } }
+@keyframes action-wave-enter { from { transform: translateX(16%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes action-tower-charge { from { transform: translateY(3px); filter: brightness(1.7); } to { transform: none; } }
+@keyframes action-tower-recoil { 30% { transform: translateY(6px) rotate(-3deg); filter: brightness(1.6); } to { transform: none; } }
+@keyframes action-enemy-defeat { 0% { filter: brightness(2); } 40% { transform: translateX(8%) rotate(8deg); opacity: 1; } 100% { transform: translateX(14%) translateY(35px) scale(.75); opacity: 0; } }
+@keyframes action-enemy-breach { to { transform: translateX(-48%); opacity: 0; } }
+@keyframes action-hero-hit { 25%,75% { filter: brightness(2) sepia(1) saturate(7); transform: translateX(-10px); } 50%,100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .action-game-layout *, .action-game-layout *::before, .action-game-layout *::after { animation: none !important; transition: none !important; }
+}

@@ -1,10 +1,11 @@
-import React, { Suspense, useMemo } from 'react';
+import React, { Suspense } from 'react';
 import { motion } from 'motion/react';
 import AvatarSelect from '../screens/AvatarSelect';
 import WorldMap from '../screens/WorldMap';
 import IslandLevels from '../screens/IslandLevels';
 import ParentDashboard from '../screens/ParentDashboard';
 import PlayerProfile from '../screens/PlayerProfile';
+import SettingsScreen from '../screens/SettingsScreen';
 import CharacterShop from '../screens/CharacterShop';
 import AchievementTracker from '../screens/AchievementTracker';
 import WellbeingHub from '../wellbeing/WellbeingHub';
@@ -23,8 +24,9 @@ import {
 import { getMiniGame, MiniGameRegistryKey } from '../games';
 import { GameScreen, IslandData, LevelData, PlayerData } from '../types';
 import { getLevelGameTitle } from '../utils/gameNames';
-import splashPoster from '../assets/casual_ui/splashrep1.png';
+import WelcomeScreen from '../screens/WelcomeScreen';
 import { LEVEL_TIMERS_DISABLED } from './testingFlags';
+import { GameExperienceContext, getGameExperience } from '../components/game-ui/GameExperienceContext';
 import {
   bindMiniGameSessionHandlers,
   emitMiniGameSessionEvent,
@@ -59,7 +61,6 @@ interface AppRouterProps {
   onAvatarSelect: (avatarId: string) => void;
   onAvatarConfirm: () => void;
   onGoHome: () => void;
-  onBackToSplash: () => void;
   onSelectIsland: (island: IslandData) => void;
   onSelectLevel: (level: LevelData) => void;
   onBackToIslandLevels: () => void;
@@ -71,9 +72,6 @@ interface AppRouterProps {
   calmTokens: number;
   onGameplayVictory: (stars: number, XP: number) => void;
   onGameplayOver: (XP: number) => void;
-  onOpenShop: () => void;
-  onOpenAchievements: () => void;
-  onOpenParentReport: () => void;
   onUpdatePlayer: (updater: (prev: PlayerData) => PlayerData) => void;
 }
 
@@ -98,7 +96,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   onAvatarSelect,
   onAvatarConfirm,
   onGoHome,
-  onBackToSplash,
   onSelectIsland,
   onSelectLevel,
   onBackToIslandLevels,
@@ -110,9 +107,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   calmTokens,
   onGameplayVictory,
   onGameplayOver,
-  onOpenShop,
-  onOpenAchievements,
-  onOpenParentReport,
   onUpdatePlayer,
 }) => {
   const renderGameplay = () => {
@@ -184,7 +178,7 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       case 'APOSTROPHE_OUTLAWS':
         return renderFromRegistry('ApostropheOutlawsGame', sharedProps);
       case 'PUNCTUATION_PATROL':
-        return renderFromRegistry('PunctuationPatrolGame', sharedProps);
+        return renderFromRegistry('PunctuationPatrolGame', { ...sharedProps, levelId: selectedLevel.miniGameLevel ?? 1 });
       case 'STRONGHOLD_SPRINT':
         return renderFromRegistry('StrongholdSprintGame', sharedProps);
       case 'PREFIX_PATROL':
@@ -312,29 +306,7 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   switch (screen) {
     case 'splash':
       return (
-        <div className="relative h-full w-full overflow-hidden">
-          <motion.img
-            initial={{ opacity: 0, scale: 0.985 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            src={splashPoster}
-            alt="SATs Legends splash screen"
-            className="absolute inset-0 h-full w-full object-cover"
-            style={{ objectPosition: '50% 0%' }}
-            draggable={false}
-          />
-
-          <div className="absolute bottom-[7.5%] left-1/2 h-14 w-56 -translate-x-1/2 sm:h-16 sm:w-64">
-            <button
-              type="button"
-              onClick={onStartAdventure}
-              aria-label="Start"
-              className="ui-button-primary flex h-full w-full items-center justify-center border-0 bg-transparent px-4 py-0 text-lg font-black uppercase tracking-[0.12em] text-[#16233d] sm:text-xl"
-            >
-              Start
-            </button>
-          </div>
-        </div>
+        <WelcomeScreen avatarId={player.avatarId} playerName={player.playerName} onStart={onStartAdventure} />
       );
     case 'profile_setup':
     case 'avatar_selection':
@@ -344,7 +316,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
           onSelect={onAvatarSelect}
           draftName={draftName}
           onDraftNameChange={setDraftName}
-          onBackToSplash={onBackToSplash}
           onConfirm={onAvatarConfirm}
         />
       );
@@ -354,9 +325,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         <WorldMap
           player={player}
           onSelectIsland={onSelectIsland}
-          onOpenShop={onOpenShop}
-          onOpenAchievements={onOpenAchievements}
-          onOpenParentReport={onOpenParentReport}
         />
       );
 
@@ -397,50 +365,54 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       );
 
     case 'wellbeing_activity': {
-      if (!wellbeingActivityId) return null;
-      const SelectedWellbeingActivity = WELLBEING_BY_ID[wellbeingActivityId]?.component;
-      return SelectedWellbeingActivity ? (
-        <SelectedWellbeingActivity onComplete={onCompleteWellbeingActivity} onExit={onExitWellbeing} />
-      ) : null;
+      const activity = wellbeingActivityId ? WELLBEING_BY_ID[wellbeingActivityId] : undefined;
+      if (!activity) return null;
+      const SelectedWellbeingActivity = activity.component;
+      return (
+        <SelectedWellbeingActivity title={activity.title} onComplete={onCompleteWellbeingActivity} onExit={onExitWellbeing} />
+      );
     }
 
-    case 'gameplay':
-      const hideMiniGameTimer = useMemo(() => {
-        if (screen !== 'gameplay' || !selectedLevel) return false;
-        if (LEVEL_TIMERS_DISABLED) return true;
-        return selectedLevel.gameType === 'basketball_rebounder';
-      }, [screen, selectedLevel]);
-
-    const shellStyle = {
+    case 'gameplay': {
+      const hideMiniGameTimer = Boolean(selectedLevel && (LEVEL_TIMERS_DISABLED || selectedLevel.gameType === 'basketball_rebounder'));
+      const experience = getGameExperience(selectedLevel?.blueprintKey);
+      const shellStyle = {
+        '--lexcoria-scene-background': `url("${experience.background}")`,
+        '--lexcoria-scene-portrait': `url("${experience.backgroundPortrait ?? experience.background}")`,
+        '--lexcoria-scene-landscape': `url("${experience.backgroundLandscape ?? experience.background}")`,
+        '--lexcoria-royal-setpiece': experience.setPiece ? `url("${experience.setPiece}")` : undefined,
         '--game-shell-top-inset': '0.8rem',
         '--game-shell-bottom-inset': hideMiniGameTimer || LEVEL_TIMERS_DISABLED ? '3.6rem' : '4rem',
       } as React.CSSProperties;
 
       return (
-        <div
-          className={`game-shell-host unified-minigame-hud-enabled ${gameplayTypeClass} ${usesQuestionMatchFrame ? 'question-match-shell' : ''} relative flex h-[100dvh] max-h-[100dvh] w-full min-h-0 flex-col overflow-hidden md:h-full md:max-h-full`.trim()}
-          data-island={selectedIsland?.id}
-          style={shellStyle}
-        >
+        <GameExperienceContext.Provider value={{ ...experience, avatarId: player.avatarId, streak: sessionState.streak, peril: sessionState.lives === 1 }}>
+          <div
+            className={`game-shell-host unified-minigame-hud-enabled ${gameplayTypeClass} ${usesQuestionMatchFrame ? 'question-match-shell' : ''} relative flex h-[100dvh] max-h-[100dvh] w-full min-h-0 flex-col overflow-hidden md:h-full md:max-h-full`.trim()}
+            data-island={selectedIsland?.id}
+            data-experience={experience.kind}
+            data-blueprint={selectedLevel?.blueprintKey}
+            style={shellStyle}
+          >
             <div className="game-shell-contract relative z-[2] flex h-full max-h-full w-full min-h-0 flex-col overflow-hidden">
-
-            <div
-              className="structured-game-layout relative flex h-full max-h-full w-full min-h-0 flex-1 flex-col overflow-hidden"
-              style={{
-                paddingTop: 'var(--game-shell-top-inset)',
-                paddingBottom: 'var(--game-shell-bottom-inset)',
-                paddingLeft: '0.3rem',
-                paddingRight: '0.3rem',
-              }}
-            >
-              <GameplayContentViewport>
-                {renderGameplay()}
-              </GameplayContentViewport>
+              <div
+                className="structured-game-layout relative flex h-full max-h-full w-full min-h-0 flex-1 flex-col overflow-hidden"
+                style={{
+                  paddingTop: 'var(--game-shell-top-inset)',
+                  paddingBottom: 'var(--game-shell-bottom-inset)',
+                  paddingLeft: '0.3rem',
+                  paddingRight: '0.3rem',
+                }}
+              >
+                <GameplayContentViewport>
+                  {renderGameplay()}
+                </GameplayContentViewport>
+              </div>
             </div>
-
           </div>
-        </div>
+        </GameExperienceContext.Provider>
       );
+    }
 
     case 'parent_dashboard':
       return <ParentDashboard player={player} onBack={onGoHome} />;
@@ -449,21 +421,7 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       return <PlayerProfile player={player} onBack={onGoHome} />;
 
     case 'settings':
-      return (
-        <GameScreenShell className="my-auto flex items-center justify-center">
-          <FramedPanel variant="surface" className="flex w-full max-w-md flex-col gap-4 p-4 text-center md:max-w-2xl md:gap-6 md:p-8">
-            <PremiumHeaderBar eyebrow="Adventure menu" title={screen === 'profile' ? 'Profile' : 'Settings'} className="justify-center text-center" />
-            <RewardPanel className="mx-auto max-w-xl">
-              <p className="text-sm font-black leading-relaxed text-amber-950 md:text-base">
-                This screen is parked for the next premium UI pass. The main adventure flow is live and fully playable.
-              </p>
-            </RewardPanel>
-            <PrimaryActionButton onClick={onGoHome} className="mx-auto rounded-[1.25rem] px-8 py-3 text-base md:rounded-2xl md:px-10 md:py-4 md:text-lg">
-              Return to map
-            </PrimaryActionButton>
-          </FramedPanel>
-        </GameScreenShell>
-      );
+      return <SettingsScreen onBack={onGoHome} />;
 
     default:
       return (

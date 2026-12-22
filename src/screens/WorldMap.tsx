@@ -1,571 +1,138 @@
-import React, { useMemo, useState } from 'react';
-import { X } from 'lucide-react';
+import crest from '../assets/production/lexcoria-crest.webp';
+import ArtworkFrame from '../../variants/matharia-shell/src/ArtworkFrame';
+import { lands } from '../folio/direction';
+import Folio from '../folio/Folio';
+import React, { useId, useMemo, useRef, useState } from 'react';
+import { BookOpen, Castle, Check, Crown, Feather, LibraryBig, LockKeyhole, Sparkles, Star, X } from 'lucide-react';
 import { IslandData, PlayerData } from '../types';
-import { ISLANDS } from '../constants';
-import lexcoriaMapPoster from '../assets/maps/lexcoria-background.png';
-import AssetIcon from '../components/AssetIcon';
-import ParentGateOverlay from '../components/ParentGateOverlay';
+import { ISLANDS, ISLAND_FOCUS } from '../constants';
+import grammarIsland from '../assets/maps/english-gps-island.webp';
+import readingIsland from '../assets/maps/english-reading-island.webp';
+import wordcraftIsland from '../assets/maps/english-wordcraft-island.webp';
+import trialsIsland from '../assets/maps/english-trials-island.webp';
+import islandAtlas from '../assets/maps/legend-island-atlas.webp';
+import { useDialogFocus } from '../components/game-ui/useDialogFocus';
 import { UNLOCK_ALL_LEVELS } from '../app/testingFlags';
+import '../design/lexcoria-map.css';
 
 interface WorldMapProps {
   player: PlayerData;
   onSelectIsland: (island: IslandData) => void;
-  onOpenShop: () => void;
-  onOpenAchievements: () => void;
-  onOpenParentReport: () => void;
 }
 
-type IslandState = {
-  island: IslandData;
-  isUnlocked: boolean;
-  completion: number;
-  earnedBrainpower: number;
-  totalPossibleBrainpower: number;
+const ISLAND_ART: Record<number, { image: string; icon: typeof BookOpen; chapter: string; atlasRegion?: [number, number, number, number] }> = {
+  1: { image: grammarIsland, icon: Castle, chapter: 'Grammar & punctuation' },
+  2: { image: readingIsland, icon: BookOpen, chapter: 'Reading adventures' },
+  3: { image: wordcraftIsland, icon: Feather, chapter: 'Spelling & wordcraft' },
+  4: { image: trialsIsland, icon: Crown, chapter: 'The final trials' },
+  5: { image: islandAtlas, icon: LibraryBig, chapter: 'Editing & evidence', atlasRegion: [445, 1325, 442, 449] },
 };
 
-type IslandHotspot = {
-  islandId: number;
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-};
-
-type IslandLabel = {
-  islandId: number;
-  x: number;
-  y: number;
-};
-
-type IslandAccentFrame = {
-  width: string;
-  height: string;
-  top: string;
-  left: string;
-};
-
-const MAP_WIDTH_PX = 768;
-const MAP_HEIGHT_PX = 2500;
-
-const ISLAND_HOTSPOTS: IslandHotspot[] = [
-  {
-    islandId: 4,
-    // Moon island
-    x: 27,
-    y: 19,
-    width: 35,
-    height: 12,
-  },
-  {
-    islandId: 3,
-    // Cloud island
-    x: 68,
-    y: 31,
-    width: 35,
-    height: 13,
-  },
-  {
-    islandId: 2,
-    // Open book island
-    x: 65,
-    y: 55,
-    width: 49,
-    height: 13,
-  },
-  {
-    islandId: 1,
-    // Stack of books tower
-    x: 51,
-    y: 76,
-    width: 31,
-    height: 16,
-  },
-];
-
-const ISLAND_LABELS: IslandLabel[] = [
-  // Moon (boss papers)
-  { islandId: 4, x: 36, y: 27 },
-  // Cloud island
-  { islandId: 3, x: 68, y: 39 },
-  // Open book island
-  { islandId: 2, x: 64, y: 57 },
-  // Stack of books tower
-  { islandId: 1, x: 51, y: 85 },
-];
-
-const ISLAND_ACCENT_FRAMES: Partial<Record<number, IslandAccentFrame>> = {
-  1: { left: '50%', top: '52%', width: '78%', height: '88%' }, // stack of books tower
-  2: { left: '50%', top: '52%', width: '84%', height: '82%' }, // open book island
-  3: { left: '50%', top: '48%', width: '80%', height: '86%' }, // cloud island
-  4: { left: '50%', top: '48%', width: '82%', height: '88%' }, // moon island (boss papers)
-};
-
-const getIslandAccentFrame = (islandId: number): IslandAccentFrame => (
-  ISLAND_ACCENT_FRAMES[islandId] ?? {
-    left: '50%',
-    top: '50%',
-    width: '68%',
-    height: '68%',
-  }
-);
-
-const renderIslandAccent = (islandId: number) => {
-  if (islandId >= 1 && islandId <= 4) {
-    return (
-      <div
-        className="world-map-island-breathe pointer-events-none absolute inset-0 z-10"
-        style={{
-          animationDuration: `${6.2 + (islandId % 4) * 0.6}s`,
-          animationDelay: `${(islandId % 5) * 0.18}s`,
-        }}
-      >
-        <div
-          className="world-map-island-halo"
-          style={{
-            animationDuration: `${7.4 + (islandId % 3) * 0.45}s`,
-            animationDelay: `${(islandId % 7) * 0.12}s`,
-          }}
-        />
-      </div>
-    );
-  }
-
-  switch (islandId) {
-    case 8:
-      return (
-        <div className="world-map-core-smoke pointer-events-none absolute inset-0 z-10">
-          <div className="world-map-core-smoke-puff world-map-core-smoke-puff-a" />
-          <div className="world-map-core-smoke-puff world-map-core-smoke-puff-b" />
-          <div className="world-map-core-smoke-puff world-map-core-smoke-puff-c" />
-        </div>
-      );
-    case 6:
-      return (
-        <div className="world-map-volcano-accent pointer-events-none absolute inset-0 z-10">
-          <div className="world-map-volcano-flame world-map-volcano-flame-primary" />
-          <div className="world-map-volcano-flame world-map-volcano-flame-secondary" />
-          <div className="world-map-volcano-smoke" />
-        </div>
-      );
-    case 5:
-      return (
-        <>
-          {[0, 1, 2].map(index => (
-            <span
-              key={`operations-beam-${index}`}
-              className="world-map-light-beam"
-              style={{
-                left: `${24 + index * 16}%`,
-                top: `${14 + index * 3}%`,
-                transform: `rotate(${index * 7 - 8}deg)`,
-                animationDelay: `${index * 0.8}s`,
-                animationDuration: `${4.6 + index * 0.4}s`,
-              }}
-            />
-          ))}
-          {[0, 1].map(index => (
-            <span
-              key={`operations-bird-${index}`}
-              className="world-map-orbit world-map-orbit-birds"
-              style={{ animationDelay: `${index * 1.15}s`, animationDuration: `${7.1 + index * 0.5}s` }}
-            >
-              <span className="world-map-bird" />
-            </span>
-          ))}
-        </>
-      );
-    case 3:
-      return (
-        <>
-          {[0, 1, 2, 3].map(index => (
-            <span
-              key={`geometry-snow-${index}`}
-              className="world-map-snowflake"
-              style={{
-                left: `${16 + index * 12}%`,
-                top: `${8 + (index % 2) * 12}%`,
-                animationDelay: `${index * 0.42}s`,
-                animationDuration: `${3.6 + (index % 3) * 0.4}s`,
-              }}
-            />
-          ))}
-          {[0, 1].map(index => (
-            <span
-              key={`geometry-wisp-${index}`}
-              className="world-map-wind-wisp"
-              style={{
-                left: `${22 + index * 24}%`,
-                top: `${28 + index * 7}%`,
-                animationDelay: `${index * 0.95}s`,
-                animationDuration: `${5.6 + index * 0.5}s`,
-              }}
-            />
-          ))}
-        </>
-      );
-    case 2:
-      return (
-        <>
-          {[0, 1, 2].map(index => (
-            <span
-              key={`fraction-butterfly-${index}`}
-              className="world-map-butterfly"
-              style={{
-                left: `${18 + index * 19}%`,
-                top: `${22 - index * 2}%`,
-                animationDelay: `${index * 0.85}s`,
-                animationDuration: `${5.2 + index * 0.4}s`,
-              }}
-            />
-          ))}
-          {[0, 1, 2].map(index => (
-            <span
-              key={`fraction-bubble-${index}`}
-              className="world-map-bubble"
-              style={{
-                left: `${24 + index * 18}%`,
-                bottom: `${8 + index * 2}%`,
-                animationDelay: `${index * 0.7}s`,
-                animationDuration: `${4.4 + index * 0.4}s`,
-              }}
-            />
-          ))}
-        </>
-      );
-    case 4:
-      return (
-        <>
-          {[0, 1, 2].map(index => (
-            <span
-              key={`data-dust-${index}`}
-              className="world-map-dust-devil"
-              style={{
-                left: `${22 + index * 18}%`,
-                bottom: `${12 + (index % 2) * 8}%`,
-                animationDelay: `${index * 1.1}s`,
-                animationDuration: `${4.5 + index * 0.4}s`,
-              }}
-            />
-          ))}
-          {[0, 1].map(index => (
-            <span
-              key={`data-wisp-${index}`}
-              className="world-map-wind-wisp"
-              style={{
-                left: `${26 + index * 26}%`,
-                top: `${18 + index * 10}%`,
-                animationDelay: `${index * 1.2}s`,
-                animationDuration: `${5.8 + index * 0.4}s`,
-              }}
-            />
-          ))}
-        </>
-      );
-    case 7:
-      return (
-        <>
-          {[0, 1, 2].map(index => (
-            <span
-              key={`ratio-steam-puff-${index}`}
-              className="world-map-volcano-smoke"
-              style={{
-                left: `${20 + index * 18}%`,
-                top: `${2 + index * 2}%`,
-                width: `${12 + index * 2}%`,
-                height: `${12 + index * 2}%`,
-                animationDuration: `${3.6 + index * 0.35}s`,
-              }}
-            />
-          ))}
-          {[0, 1, 2].map(index => (
-            <span
-              key={`ratio-bubble-${index}`}
-              className="world-map-bubble"
-              style={{
-                left: `${18 + index * 22}%`,
-                bottom: `${6 + index * 2}%`,
-                animationDelay: `${index * 0.6}s`,
-                animationDuration: `${4.5 + index * 0.35}s`,
-              }}
-            />
-          ))}
-        </>
-      );
-    case 1:
-      return (
-        <>
-          {[0, 1, 2].map(index => (
-            <span
-              key={`acro-symbol-${index}`}
-              className="absolute text-[0.95rem] font-black text-amber-100 drop-shadow-[0_2px_8px_rgba(15,23,42,0.45)]"
-              style={{
-                left: `${22 + index * 18}%`,
-                top: `${12 + (index % 2) * 9}%`,
-                animationDelay: `${index * 0.7}s`,
-                animationDuration: `${4.4 + index * 0.45}s`,
-              }}
-            >
-              {['+', '÷', '%'][index]}
-            </span>
-          ))}
-          {[0, 1, 2].map(index => (
-            <span
-              key={`acro-star-${index}`}
-              className="world-map-orbit world-map-orbit-stars"
-              style={{ animationDelay: `${index * 0.68}s`, animationDuration: `${6.2 + index * 0.4}s` }}
-            >
-              <span className="world-map-star" />
-            </span>
-          ))}
-        </>
-      );
-    default:
-      return (
-        <div
-          className="world-map-island-breathe pointer-events-none absolute inset-0 z-10"
-          style={{
-            animationDuration: `${6.2 + (islandId % 4) * 0.6}s`,
-            animationDelay: `${(islandId % 5) * 0.18}s`,
-          }}
-        >
-          <div
-            className="world-map-island-halo"
-            style={{
-              animationDuration: `${7.4 + (islandId % 3) * 0.45}s`,
-              animationDelay: `${(islandId % 7) * 0.12}s`,
-            }}
-          />
-        </div>
-      );
-  }
-};
-
-const WorldMap: React.FC<WorldMapProps> = ({
-  player,
-  onSelectIsland,
-  onOpenShop,
-  onOpenAchievements,
-  onOpenParentReport,
-}) => {
-  const [selectedIslandId, setSelectedIslandId] = useState<number | null>(null);
-  const [showParentGate, setShowParentGate] = useState(false);
-  const islandStates = useMemo<IslandState[]>(() => (
-    ISLANDS.map(island => {
-      // Brainpower is the sum of earned stars (0-3) across all eligible levels.
-      // Practice levels do not contribute to the total possible Brainpower.
-      const nonPracticeLevels = island.levels.filter(level => level.isPractice !== true);
-      const brainpowerLevels = nonPracticeLevels.length > 0 ? nonPracticeLevels : island.levels;
-
-      const earnedBrainpower = brainpowerLevels.reduce((sum, level) => {
-        const starKey = `${island.id}-${level.id}`;
-        const stars = player.levelStars[starKey] || 0;
-        return sum + Math.max(0, Math.min(3, stars));
-      }, 0);
-
-      const totalPossibleBrainpower = brainpowerLevels.length * 3;
-      const completion = totalPossibleBrainpower > 0
-        ? Math.round((Math.min(earnedBrainpower, totalPossibleBrainpower) / totalPossibleBrainpower) * 100)
-        : 0;
-
-      return {
-        island,
-        isUnlocked: UNLOCK_ALL_LEVELS || player.unlockedIslands.includes(island.id),
-        completion,
-        earnedBrainpower,
-        totalPossibleBrainpower,
-      };
-    })
-  ), [player]);
-
-  const selectedIslandState = islandStates.find(entry => entry.island.id === selectedIslandId) ?? null;
-  const useUnifiedHud = typeof document !== 'undefined'
-    && Boolean(document.querySelector('[data-unified-minigame-hud="true"]'));
-  const actionDock = (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[env(safe-area-inset-bottom)] z-50 flex justify-center">
-      <div className="pointer-events-auto flex items-center gap-2 rounded-[1.2rem] border border-cyan-100/30 bg-slate-950/70 px-3 py-2 shadow-[0_12px_24px_rgba(2,6,23,0.4)]">
-        <button
-          type="button"
-          onClick={onOpenShop}
-          className="ui-icon-button flex h-12 w-12 items-center justify-center text-white"
-          aria-label="Open player profile"
-        >
-          <AssetIcon name="user" className="h-5 w-5" />
-        </button>
-        <button
-          type="button"
-          onClick={onOpenAchievements}
-          className="ui-icon-button flex h-12 w-12 items-center justify-center text-white"
-          aria-label="Open achievements"
-        >
-          <AssetIcon name="trophy" className="h-5 w-5" />
-        </button>
-        <button
-          type="button"
-          onClick={() => setShowParentGate(true)}
-          className="ui-icon-button flex h-12 w-12 items-center justify-center text-white"
-          aria-label="Open parent portal"
-        >
-          <AssetIcon name="doc" className="h-5 w-5" />
-        </button>
-      </div>
-    </div>
+function IslandArtwork({ art, className }: { art: (typeof ISLAND_ART)[number]; className?: string }) {
+  const clipId = useId();
+  if (!art.atlasRegion) return <img className={className} src={art.image} alt="" draggable={false} />;
+  const [x, y, width, height] = art.atlasRegion;
+  return (
+    <svg className={className} viewBox={art.atlasRegion.join(' ')} focusable="false" aria-hidden="true">
+      <defs><clipPath id={clipId}><rect x={x} y={y} width={width} height={height} /></clipPath></defs>
+      <image href={art.image} width="887" height="1774" clipPath={`url(#${clipId})`} />
+    </svg>
   );
+}
+
+const WorldMap: React.FC<WorldMapProps> = ({ player, onSelectIsland }) => {
+  const [selectedIslandId, setSelectedIslandId] = useState<number | null>(null);
+  const islandTrigger = useRef<HTMLButtonElement | null>(null);
+  const closeDetails = () => {
+    setSelectedIslandId(null);
+    const trigger = islandTrigger.current;
+    requestAnimationFrame(() => { if (trigger?.isConnected) trigger.focus({ preventScroll: true }); });
+  };
+  const dialogRef = useDialogFocus(selectedIslandId !== null, closeDetails);
+  const islandStates = useMemo(() => ISLANDS.map(island => {
+    const nonPracticeLevels = island.levels.filter(level => level.isPractice !== true);
+    const brainpowerLevels = nonPracticeLevels.length > 0 ? nonPracticeLevels : island.levels;
+    const earnedBrainpower = brainpowerLevels.reduce((sum, level) => (
+      sum + Math.max(0, Math.min(3, player.levelStars[`${island.id}-${level.id}`] || 0))
+    ), 0);
+    const totalPossibleBrainpower = brainpowerLevels.length * 3;
+    return {
+      island, earnedBrainpower, totalPossibleBrainpower,
+      completion: totalPossibleBrainpower ? Math.round(earnedBrainpower / totalPossibleBrainpower * 100) : 0,
+      isUnlocked: UNLOCK_ALL_LEVELS || player.unlockedIslands.includes(island.id),
+      hasUnfinishedLevels: island.levels.some(level => !(player.completedLevels[island.id] || []).includes(level.id)),
+    };
+  }), [player]);
+  const recommendedIslandId = islandStates.find(state => state.isUnlocked && state.hasUnfinishedLevels)?.island.id;
+  const selected = islandStates.find(state => state.island.id === selectedIslandId);
 
   return (
-    <div className="lexcoria-map-scene relative w-full overflow-visible">
-      <div
-        className="lexcoria-map-canvas relative mx-auto w-full overflow-hidden"
-        style={{ aspectRatio: `${MAP_WIDTH_PX} / ${MAP_HEIGHT_PX}` }}
-      >
-        <img
-          src={lexcoriaMapPoster}
-          alt="Lexcoria world map"
-          className="absolute inset-0 h-full w-full object-cover"
-          draggable={false}
-        />
-
-        <div className="absolute inset-0 z-20">
-          {ISLAND_LABELS.map((label) => {
-            const islandState = islandStates.find(({ island }) => island.id === label.islandId);
-            if (!islandState) return null;
-
-            return (
-              <button
-                key={`label-${label.islandId}`}
-                type="button"
-                onClick={() => setSelectedIslandId(islandState.island.id)}
-                className={[
-                  'lexcoria-island-label pointer-events-auto absolute z-30',
-                  'rounded-full border border-white/20 bg-slate-950/55 px-3 py-2',
-                  'text-[11px] font-black uppercase tracking-[0.14em] text-white shadow-[0_10px_20px_rgba(2,6,23,0.35)]',
-                  'backdrop-blur-sm transition-[transform,filter] duration-150 active:scale-[0.98]',
-                ].join(' ')}
-                style={{
-                  left: `${label.x}%`,
-                  top: `${label.y}%`,
-                  transform: 'translate(-50%, -50%)',
-                  filter: islandState.isUnlocked ? 'none' : 'grayscale(0.25)',
-                  opacity: islandState.isUnlocked ? 1 : 0.85,
-                }}
-                aria-label={`Select ${islandState.island.name}`}
-              >
-                {islandState.island.name}
-              </button>
-            );
-          })}
-
-          {ISLAND_HOTSPOTS.map((hotspot) => {
-            const islandState = islandStates.find(({ island }) => island.id === hotspot.islandId);
-            if (!islandState) return null;
-            const { island, isUnlocked } = islandState;
-
-            return (
-              <div
-                key={`hotspot-${island.id}`}
-                className="absolute"
-                style={{
-                  left: `${hotspot.x}%`,
-                  top: `${hotspot.y}%`,
-                  width: `${hotspot.width}%`,
-                  height: `${hotspot.height}%`,
-                  transform: 'translate(-50%, -50%)',
-                }}
-              >
-                <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                  {(() => {
-                    const accentFrame = getIslandAccentFrame(hotspot.islandId);
-                    return (
-                  <div
-                    className="absolute overflow-hidden"
-                    style={{
-                      ...accentFrame,
-                      transform: 'translate(-50%, -50%)',
-                    }}
-                  >
-                    {renderIslandAccent(hotspot.islandId)}
-                  </div>
-                    );
-                  })()}
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedIslandId(island.id)}
-                  aria-label={`${island.name}${isUnlocked ? '' : ', locked'}`}
-                  className="absolute inset-0 z-20 border border-transparent bg-transparent transition-all focus:outline-none"
-                  data-button-skin="none"
-                  style={{ opacity: 1 }}
-                />
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {selectedIslandState ? (
-        <div className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+4.8rem)] z-40 flex justify-center px-4">
-          <div className="pointer-events-auto relative w-full max-w-[20rem] px-4 py-4 text-white backdrop-blur-sm licensed-overlay-card">
-            <button
-              type="button"
-              onClick={() => setSelectedIslandId(null)}
-              aria-label="Close island details"
-              className="ui-close-button absolute right-2 top-2 flex h-8 w-8 items-center justify-center text-white/90"
-            >
-              <X className="h-4 w-4" />
-            </button>
-            <div className="text-center text-aaa-h2 text-cyan-50">
-              {selectedIslandState.island.name}
-            </div>
-            <div className="mt-1 text-center text-aaa-micro text-cyan-100/82 opacity-90 font-bold">
-              {selectedIslandState.earnedBrainpower}/{selectedIslandState.totalPossibleBrainpower} brainpower collected
-            </div>
-            <div className="mt-2 h-2.5 overflow-hidden rounded-full border border-white/20 bg-slate-950/60">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-cyan-300 via-sky-300 to-emerald-300 transition-all duration-300"
-                style={{ width: `${selectedIslandState.completion}%` }}
-              />
-            </div>
-            <div className="mt-1 text-center text-aaa-sm text-amber-100">
-              {selectedIslandState.completion}% progress
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                if (selectedIslandState.isUnlocked) onSelectIsland(selectedIslandState.island);
-              }}
-              disabled={!selectedIslandState.isUnlocked}
-              className={`mt-3 w-full rounded-full px-4 py-3 text-aaa-sm transition-all ${
-                selectedIslandState.isUnlocked
-                  ? 'ui-button-primary'
-                  : 'cursor-not-allowed bg-slate-700/80 text-slate-200 opacity-75'
-              }`}
-            >
-              {selectedIslandState.isUnlocked ? 'Explore Island' : 'Island Locked'}
-            </button>
+    <section className="lexcoria-atlas" aria-label="Lexcoria world map">
+      <div className="lexcoria-atlas-content">
+        <header className="lexcoria-atlas-heading">
+          <h1><img src={crest} className="folio-map-logo" alt="SATs Legends Lexcoria" width="1753" height="897" draggable={false} /></h1>
+          <span className="lexcoria-atlas-instruction">Choose an island to explore</span>
+        </header>
+        <div className="lexcoria-atlas-ocean">
+          <svg className="lexcoria-atlas-route" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path className="lexcoria-atlas-route-portrait" d="M250 160 C430 70 890 100 750 180 C580 320 80 330 250 495 S925 395 750 540 Q690 690 500 835" />
+            <path className="lexcoria-atlas-route-wide" d="M100 420 C200 420 200 590 300 590 S400 420 500 420 S600 590 700 590 S800 420 900 420" />
+          </svg>
+          <div className="lexcoria-atlas-motes" aria-hidden="true">
+            {Array.from({ length: 8 }, (_, index) => <i key={index} style={{ '--mote-index': index } as React.CSSProperties} />)}
+          </div>
+          <div className="lexcoria-atlas-islands">
+            {islandStates.map(({ island, isUnlocked, completion, earnedBrainpower, totalPossibleBrainpower }, index) => {
+              const art = ISLAND_ART[island.id];
+              const IslandIcon = art.icon;
+              const isRecommended = island.id === recommendedIslandId;
+              return (
+                <button key={island.id} type="button" className="lexcoria-atlas-island lexcoria-island-label" data-button-skin="none"
+                  data-map-island-id={island.id} data-island-locked={!isUnlocked} data-island-recommended={isRecommended}
+                  aria-label={`Select ${island.name}`} aria-haspopup="dialog" aria-describedby={`island-status-${island.id}`}
+                  onClick={event => { islandTrigger.current = event.currentTarget; event.currentTarget.focus({ preventScroll: true }); setSelectedIslandId(island.id); }} style={{ '--island-index': index } as React.CSSProperties}>
+                  <span className="lexcoria-atlas-terrain" aria-hidden="true">
+                    <span className="lexcoria-atlas-shore" />
+                    <IslandArtwork className="lexcoria-atlas-sprite" art={art} />
+                    {completion > 0 ? <span className="lexcoria-atlas-restoration" style={{ opacity: .25 + completion / 100 * .65 }} /> : null}
+                    <span className="lexcoria-atlas-crest"><IslandIcon /></span>
+                  </span>
+                  <span className="lexcoria-atlas-nameplate">
+                    <strong>{island.name}</strong>
+                    <span id={`island-status-${island.id}`}>
+                      {!isUnlocked ? <><LockKeyhole /> Locked</> : completion === 100 ? <><Check /> Complete</> : isRecommended ? <><Sparkles /> Up next</> : 'Explore'}
+                      <span className="lexcoria-atlas-stars"><Star /> {earnedBrainpower}/{totalPossibleBrainpower}</span>
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
-      ) : null}
-
-      {useUnifiedHud ? null : actionDock}
-
-      <ParentGateOverlay
-        isOpen={showParentGate}
-        onClose={() => setShowParentGate(false)}
-        onUnlock={() => {
-          setShowParentGate(false);
-          onOpenParentReport();
-        }}
-      />
-    </div>
+      </div>
+      {selected && (
+        <div className="lexcoria-atlas-detail-backdrop" onClick={event => { if (event.target === event.currentTarget) closeDetails(); }}>
+          <div ref={dialogRef} className="lexcoria-atlas-detail legend-dialog" role="dialog" aria-modal="true" aria-labelledby="lexcoria-island-title" tabIndex={-1}>
+            <div className="lexcoria-atlas-detail-art" aria-hidden="true">
+              <Folio scene={lands[selected.island.id - 1]} progress={selected.completion / 100} />
+            </div>
+            <button type="button" className="lexcoria-atlas-close ui-close-button" aria-label="Close island details" onClick={closeDetails}><X /></button>
+            <div className="lexcoria-atlas-detail-copy">
+              <p className="lexcoria-atlas-chapter">Island {selected.island.id} · {ISLAND_ART[selected.island.id].chapter}</p>
+              <h2 id="lexcoria-island-title">{selected.island.name}</h2>
+              <p>{ISLAND_FOCUS[selected.island.id]?.skills}</p>
+              <div className="lexcoria-atlas-progress-copy"><span><Star /> {selected.earnedBrainpower}/{selected.totalPossibleBrainpower} brainpower</span><strong>{selected.completion}%</strong></div>
+              <div className="lexcoria-atlas-progress" role="progressbar" aria-label="Island completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={selected.completion}><span style={{ width: `${selected.completion}%` }} /></div>
+              <button type="button" className="ui-button-primary lexcoria-atlas-explore" disabled={!selected.isUnlocked} onClick={() => { if (selected.isUnlocked) onSelectIsland(selected.island); }}>
+                <ArtworkFrame name="buttons/paper_gold_v3" corner={.1} fit="height" />
+                {selected.isUnlocked ? 'Explore Island' : 'Island Locked'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
   );
 };
 
 export default WorldMap;
-
-
-
-
-
-
-
-
-

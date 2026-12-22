@@ -1,0 +1,25 @@
+/* A shared origin for the stage, its transparent still and the active cast. */
+#root .folio > :is(.folio-star,.folio-rival) {
+  display: none; pointer-events:none; position:absolute; left:0; bottom:0;
+  margin:0; padding:0; transform-origin:50% 96%; z-index:2; isolation:isolate;
+}
+#root .folio[data-realm-ready="true"] > :is(.folio-star,.folio-rival) {
+  display:block;
+}
+#root .folio > :is(.folio-star,.folio-rival) > img {
+  display:block; position:absolute; inset:0; width:100%; height:100%;
+  max-width:none; max-height:none; object-fit:contain; object-position:center bottom;
+  filter:drop-shadow(0 1px 1px #1e122bb8);
+}
+#root .folio .folio-star > img:not(:first-child),
+#root .folio .folio-star[data-pose="mining_contact"] > img:first-child,
+#root .folio .folio-star[data-pose="victory"]:has(.folio-triumph) > img:first-child {
+  visibility:hidden;
+}
+#root .folio .folio-star[data-pose="mining_contact"] > img.folio-contact,
+#root .folio .folio-star[data-pose="victory"] > img.folio-triumph {
+  visibility:visible;
+}
+#root .folio[data-cue="error"] .folio-star > img,
+#root .folio[data-cue="reward"] .folio-rival > img {filter:drop-shadow(0 0 4px #ff762ba8);}
+#root .folio[data-cue="reward"] .folio-star > img {filter:drop-shadow(0 0 4px #fdd367a8);}

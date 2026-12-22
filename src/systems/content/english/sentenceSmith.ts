@@ -23,7 +23,7 @@ export const SENTENCE_SMITH_QUESTIONS: SentenceSmithQuestion[] = [
     gameType: 'SENTENCE_SMITH',
     prompt: 'Fix the sentence by choosing the best correction.',
     sentence: 'I went home I was tired.',
-    choices: ['Add conjunction/comma', 'Remove word', 'Change tense', 'Leave it'],
+    choices: ['Join with “because”', 'Remove word', 'Change tense', 'Leave it'],
     answerIndex: 0,
   },
 ];

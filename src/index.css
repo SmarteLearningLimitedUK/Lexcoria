@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  --font-fredoka: "Fredoka", sans-serif;
-  --font-display: "Baloo 2", "Fredoka", sans-serif;
+  --font-fredoka: "Fredoka Variable", "Fredoka", sans-serif;
+  --font-ui: "Fredoka Variable", "Fredoka", sans-serif;
+  --font-sans: "Fredoka Variable", "Fredoka", sans-serif;
+  --font-display: "Baloo 2", "Fredoka Variable", "Fredoka", sans-serif;
 }
 
 @layer utilities {
@@ -119,11 +121,10 @@ body {
 .iphone-game-viewport {
   position: fixed;
   inset: 0;
-  height: 100svh;
-  height: 100dvh;
-  min-height: 100svh;
-  min-height: 100dvh;
-  max-height: 100dvh;
+  top: var(--visual-viewport-offset-top, 0px);
+  height: var(--visual-viewport-height, 100dvh);
+  min-height: 0;
+  max-height: var(--visual-viewport-height, 100dvh);
   overflow: hidden;
   background: #020617;
 }
@@ -211,8 +212,13 @@ button {
 }
 
 button:not(:disabled):active {
-  transform: translateY(2px) scale(0.985);
   filter: brightness(0.97);
+}
+
+/* A 44px gameplay target must keep its full footprint through a hold and
+   release. The playfield lights the face or animates its artwork instead. */
+button:not(:disabled):active:where(:not(.screen-gameplay *)) {
+  transform: translateY(2px) scale(0.985);
 }
 
 button:disabled {
@@ -5007,13 +5013,13 @@ button.avatar-hero-arrow:not(:disabled):active {
   margin-top: 0.4rem;
 }
 
-.screen-gameplay .unified-minigame-hud-enabled .game-shell-zone-actions,
 .screen-gameplay .unified-minigame-hud-enabled .unified-global-dock {
   margin-top: 0.2rem !important;
 }
 
 /* A single global dock is rendered by App.tsx during gameplay. */
 .screen-gameplay .unified-minigame-hud-enabled .game-shell-zone-actions {
+  margin-top: 0 !important;
   display: none !important;
 }
 
@@ -5182,8 +5188,10 @@ button.avatar-hero-arrow:not(:disabled):active {
 }
 
 .sats-answer-btn:active {
-  transform: translateY(1px);
   filter: brightness(0.96);
+}
+.sats-answer-btn:active:where(:not(.screen-gameplay *)) {
+  transform: translateY(1px);
 }
 
 .sats-answer-btn--selected {
@@ -5675,7 +5683,8 @@ button.avatar-hero-arrow:not(:disabled):active {
   text-wrap: balance;
   overflow-wrap: anywhere;
   word-break: normal;
-  hyphens: auto;
+  -webkit-hyphens: none;
+  hyphens: none;
   color: #ffffff;
 }
 
@@ -5683,7 +5692,8 @@ button.avatar-hero-arrow:not(:disabled):active {
   text-wrap: balance;
   overflow-wrap: anywhere;
   word-break: normal;
-  hyphens: auto;
+  -webkit-hyphens: none;
+  hyphens: none;
 }
 
 .game-question-card .question-subtitle {

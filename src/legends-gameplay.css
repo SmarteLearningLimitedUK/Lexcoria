@@ -1,0 +1,426 @@
+#root .app-viewport.sat-theme-bluegold.screen-gameplay {
+  --sat-button-primary-skin: linear-gradient(160deg, #fff786, #ffcf22 48%, #ffae05);
+  --sat-button-secondary-skin: linear-gradient(160deg, #2eafff, #1179cc 52%, #084e98);
+}
+
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-shell-host[data-experience] {
+  background: linear-gradient(180deg, #06223b20, transparent 35%, #041a344d), var(--lexcoria-scene-background) center / cover no-repeat !important;
+}
+
+#root .screen-gameplay .game-screen-layout {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+#root .screen-gameplay .game-screen-layout:not(.english-paper-puzzle-layout) {
+  display: flex;
+  flex-direction: column;
+  max-width: 1100px;
+  gap: 8px !important;
+}
+
+#root .screen-gameplay .english-game-layout:not(.english-paper-puzzle-layout) > .game-screen-top {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  min-height: 0;
+  max-height: none;
+  flex: 0 0 auto;
+}
+
+#root .screen-gameplay .game-screen-main > div:has(> .game-question-card):has(> .grid.grid-cols-2) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px !important;
+}
+
+#root .screen-gameplay .game-screen-layout:not(.english-paper-puzzle-layout) .game-screen-main .grid.grid-cols-2 {
+  width: 100%;
+  margin-left: 0;
+  margin-block: auto 0;
+  max-height: none !important;
+  grid-auto-rows: minmax(56px, auto);
+  align-self: stretch;
+}
+
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-question-card,
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .mission-panel-shell {
+  border: 2px solid #7acbfa !important;
+  border-radius: 13px !important;
+  background: linear-gradient(155deg, #1b587e, #0b294d 75%) !important;
+  box-shadow: inset 0 2px #ffffff3b, 0 4px 0 #071b32, 0 6px 14px #03182c55 !important;
+}
+
+#root .screen-gameplay .game-question-card .question-title { color: #77f2ff !important; }
+#root .screen-gameplay .game-question-card .question-subtitle { color: #fff5c7 !important; }
+#root .screen-gameplay .game-question-card { flex-shrink: 0; }
+#root .screen-gameplay .lexcoria-workbench-feedback { color: #fff09b !important; }
+#root .screen-gameplay .game-question-card-title-strip { margin-bottom: 0; }
+#root .screen-gameplay .game-question-card .question-subtitle { margin-top: 2px; }
+#root .screen-gameplay .english-game-layout::before { content: none; }
+
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .sats-answer-btn {
+  border-color: #8bddff !important;
+  background: linear-gradient(165deg, #239ee9, #1372c5 55%, #084c99) !important;
+  box-shadow: inset 0 2px #ffffff77, inset 0 -3px #062e6866, 0 4px #052c62, 0 7px 12px #041a3459 !important;
+}
+
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .sats-answer-btn--selected {
+  border-color: #fff7b0 !important;
+  background: linear-gradient(155deg, #fff18a, #ffcc20 60%, #f9a400) !important;
+  color: #35290c !important;
+}
+
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .sats-answer-btn--correct {
+  border-color: #aaffc7 !important;
+  background: linear-gradient(155deg, #7fffb4, #21c678 60%, #089451) !important;
+  color: #073e21 !important;
+}
+
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .sats-answer-btn--incorrect {
+  border-color: #ffbbbd !important;
+  background: linear-gradient(155deg, #ff8c99, #ef3f58 60%, #bc163e) !important;
+  color: #fff !important;
+}
+
+#root .screen-gameplay .game-screen-layout .game-screen-main > .lexcoria-encounter-scene {
+  display: block;
+  z-index: 2;
+  inset-inline: 0;
+  bottom: auto;
+  overflow: hidden;
+}
+
+#root .screen-gameplay .game-screen-layout .game-screen-main > .lexcoria-encounter-scene[data-visible='false'],
+#root .screen-gameplay .english-paper-puzzle-layout .game-screen-main > .lexcoria-encounter-scene { display: none; }
+
+#root .screen-gameplay .game-screen-main > .lexcoria-encounter-scene .lexcoria-encounter-character {
+  top: 32px;
+  bottom: auto;
+  left: 8%;
+  width: 34%;
+  height: calc(100% - 42px);
+  background-size: contain;
+  filter: drop-shadow(0 8px 5px #051b3977);
+}
+
+#root .screen-gameplay .game-screen-layout[data-arena-size='full'] .game-screen-main > .lexcoria-encounter-scene .lexcoria-encounter-character {
+  background-size: 180% auto;
+  background-position: center;
+}
+
+#root .screen-gameplay .game-screen-main > .lexcoria-encounter-scene :is(.lexcoria-encounter-foe, .lexcoria-forge-prop) {
+  top: 38px;
+  right: 8%;
+  bottom: auto;
+  width: 34%;
+  height: calc(100% - 50px);
+  filter: drop-shadow(0 8px 5px #051b3977);
+}
+
+#root .screen-gameplay .game-screen-main > .lexcoria-encounter-scene .lexcoria-encounter-health {
+  display: block;
+  top: 3px;
+  right: 13%;
+  bottom: auto;
+  width: 24%;
+  max-width: 170px;
+  padding: 4px 6px;
+  background: #082a4eed;
+  border: 1px solid #ffdc57;
+  box-shadow: 0 3px #06172e;
+}
+
+#root .screen-gameplay .lexcoria-encounter-health span { font-size: 9px; color: #fff4b8; }
+#root .screen-gameplay .lexcoria-encounter-health i.is-lit { background: #ffce25; box-shadow: 0 0 5px #ffe252; }
+#root .screen-gameplay .lexcoria-encounter-glow { opacity: .3; }
+
+#root .screen-gameplay .game-screen-main > .lexcoria-cast-button {
+  display: none;
+  top: calc(var(--arena-top) + var(--arena-height) - 53px);
+  right: 2%;
+  bottom: auto;
+  min-height: 48px;
+  height: 48px;
+}
+
+.lexcoria-scene-book {
+  position: absolute;
+  top: 15%;
+  right: 6%;
+  display: flex;
+  width: 38%;
+  height: 75%;
+  min-height: 48px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  filter: drop-shadow(0 9px 5px #081d3966);
+}
+
+.lexcoria-scene-book-pages {
+  position: relative;
+  display: flex;
+  width: min(100%, 310px);
+  height: 65%;
+  min-height: 48px;
+  max-height: 180px;
+  transform: perspective(700px) rotateX(18deg) rotate(-5deg);
+  transition: transform .25s ease;
+  border-bottom: 7px solid #763021;
+  border-radius: 7px 7px 12px 12px;
+}
+
+.lexcoria-scene-book-pages i {
+  width: 50%;
+  background: repeating-linear-gradient(180deg, transparent 0 18px, #98795230 19px 20px), linear-gradient(90deg, #fff4ca, #fffbee 80%, #cab585);
+  border: 3px solid #deaa49;
+  border-radius: 20% 5px 4px 8px;
+}
+
+.lexcoria-scene-book-pages i + i { transform: scaleX(-1); }
+.lexcoria-scene-book-pages svg { position: absolute; inset: 25% 35%; width: 30%; height: 50%; color: #9b6b28; }
+.lexcoria-scene-book-label { padding: 4px 10px; border: 1px solid #ffe47a; border-radius: 8px; background: #073159; color: #ffec83; font-size: clamp(11px, 1.8vh, 16px); font-weight: 900; }
+.lexcoria-scene-book:hover .lexcoria-scene-book-pages { transform: perspective(700px) rotateX(5deg) rotate(0deg) translateY(-4px); }
+.lexcoria-scene-book:focus-visible { outline: 3px solid #ffdf43; outline-offset: -4px; border-radius: 15px; }
+
+.lexcoria-sentence-bench {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  border: 3px solid #b87830;
+  border-radius: 13px;
+  background: linear-gradient(155deg, #fff5d5, #f4ddb0);
+  box-shadow: inset 0 2px #fff, 0 5px #653720, 0 9px 15px #04213e66;
+}
+
+.lexcoria-word-stone {
+  min-height: 48px;
+  min-width: 48px;
+  padding: 5px 10px;
+  border: 2px solid #92d9ed;
+  border-radius: 9px;
+  background: linear-gradient(155deg, #289bcc, #12538b);
+  box-shadow: inset 0 2px #ffffff59, 0 3px #08365b;
+  color: white;
+  font: inherit;
+  font-size: clamp(14px, 2vh, 18px);
+  font-weight: 800;
+  touch-action: manipulation;
+}
+
+.lexcoria-phrase-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  flex: 0 0 auto;
+  gap: 6px;
+  padding: 7px;
+  border: 2px solid #ddac4a;
+  border-radius: 12px;
+  background: #0a2e4eed;
+  box-shadow: inset 0 2px #ffffff26, 0 4px #06172e;
+}
+
+.lexcoria-phrase-preview {
+  padding: 5px 8px;
+  border: 1px solid #84d2e966;
+  border-radius: 8px;
+  background: #051d3888;
+  color: #fff3bf;
+  font-size: clamp(14px, 1.8vh, 18px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.lexcoria-phrase-slot {
+  display: flex;
+  min-width: 0;
+  min-height: 56px;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border: 2px dashed #86cdd8;
+  border-radius: 8px;
+  background: #0d3857;
+  color: #d2faff;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.lexcoria-phrase-slot span { flex: 0 0 auto; color: #ffe572; font-weight: 900; }
+.lexcoria-phrase-slot:disabled { opacity: 1; }
+.lexcoria-phrase-slot.sats-answer-btn--selected { border-style: solid; }
+.lexcoria-phrase-slot.sats-answer-btn--selected span { color: inherit; }
+#root .screen-gameplay .lexcoria-sequence-rail { display: grid; flex: 0 0 auto; gap: 5px; }
+#root .screen-gameplay .lexcoria-sequence-slot { border-color: #dfb855; background: linear-gradient(160deg, #fff2c7, #eed69d); color: #493c27; }
+#root .screen-gameplay .lexcoria-sequence-slot--filled { background: linear-gradient(155deg, #ffeb75, #ffc125); color: #39270b; }
+#root .screen-gameplay .lexcoria-sequence-slot small { white-space: normal; overflow-wrap: anywhere; font-size: 10px; }
+#root .screen-gameplay .lexcoria-connection-token { box-shadow: inset 0 2px #ffffff70, 0 4px #061d3a, 0 6px 12px #061d3a77; }
+#root .screen-gameplay .lexcoria-connection-stage { border-color: #e8b949; }
+#root .screen-gameplay .lexcoria-statement-table { border-color: #e8b949; background: #092e4df5; }
+#root .screen-gameplay .lexcoria-gesture-hint { color: #fff8d7; background: #082949e8; border-color: #a0e9ff; }
+#root .screen-gameplay .lexcoria-book-open { background: linear-gradient(155deg, #ffec78, #ffb92b); border-color: #fff0a3; color: #34290d; }
+
+@media (min-width: 800px) and (min-height: 540px) {
+  #root .screen-gameplay .game-screen-layout:not(.english-paper-puzzle-layout) { padding: 12px 20px; }
+  #root .screen-gameplay .english-game-layout[data-arena-size='full']:not(.english-reading-layout) .game-screen-main > .lexcoria-cast-button { display: inline-flex; }
+  #root .screen-gameplay .english-game-layout[data-arena-size='full'] .lexcoria-encounter-foe,
+  #root .screen-gameplay .english-game-layout[data-arena-size='full'] .lexcoria-forge-prop { height: calc(100% - 94px); }
+  #root .screen-gameplay .game-screen-layout[data-arena-size='full'] .game-screen-main > .lexcoria-encounter-scene .lexcoria-encounter-character { background-size: auto 170%; }
+}
+
+@media (max-height: 620px) {
+  #root .screen-gameplay .game-question-card { padding: 7px 9px !important; }
+  #root .screen-gameplay .game-question-card :is(.text-base, .text-lg) { font-size: 14px; line-height: 1.2; }
+  #root .screen-gameplay .game-screen-main .grid.grid-cols-2 .sats-answer-btn .text-base { font-size: 13px; line-height: 1.2; }
+  #root .screen-gameplay .mission-panel-shell { flex: 0 0 auto; padding: 5px 8px !important; font-size: 12px; line-height: 1.25; }
+  #root .screen-gameplay .lexcoria-sentence-bench { padding: 6px; gap: 4px; }
+  #root .screen-gameplay .lexcoria-word-stone { padding-inline: 6px; font-size: var(--legend-body-size); }
+  #root .screen-gameplay .lexcoria-phrase-slot { min-height: 48px; font-size: 11px; }
+  #root .screen-gameplay .game-screen-layout:not(.english-paper-puzzle-layout) .game-screen-main .grid.grid-cols-2 { grid-auto-rows: minmax(48px, auto); }
+}
+
+@media (min-width: 600px) and (orientation: landscape) and (max-height: 520px) {
+  #root .screen-gameplay .game-screen-layout:not(.english-paper-puzzle-layout) .game-screen-main > div:has(> .game-question-card):has(> .grid.grid-cols-2) { display: grid; }
+  #root .screen-gameplay .game-screen-layout:not(.english-paper-puzzle-layout) .game-screen-main > div:has(> .game-question-card):has(> .grid.grid-cols-2) > .grid.grid-cols-2 { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lexcoria-scene-book-pages { transition: none; }
+}
+
+#root .screen-gameplay :is(.english-topic-layout, .english-assessment-layout, .english-dictation-layout) .game-screen-main {
+  container-type: size;
+}
+.revision-topic-grid {
+  height: 100%;
+  align-content: end;
+  grid-template-rows: repeat(2, minmax(48px, auto));
+}
+#root .screen-gameplay .revision-topic-grid .sats-answer-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  min-height: 72px;
+  font-size: clamp(12px, 2.8vw, 17px);
+  line-height: 1.25;
+  padding: 10px;
+}
+.revision-topic-grid :is(small, span) { font-size: .75em; color: #d4f7ff; }
+.revision-footer, .revision-topic-actions { display: flex; gap: 6px; width: 100%; }
+#root .screen-gameplay :is(.revision-footer, .revision-topic-actions) > button {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 48px;
+  min-height: 48px;
+  height: 48px;
+  padding: 5px;
+  font-size: clamp(11px, 2.6vw, 15px);
+  line-height: 1.15;
+  overflow-wrap: normal;
+}
+.revision-assessment-main { display: flex; flex-direction: column; height: 100%; min-height: 0; gap: 6px; }
+.revision-question { font-size: var(--legend-body-size); line-height: 1.25; text-wrap: pretty; }
+.revision-question-meta { margin-top: 5px; font-size: 12px; line-height: 1.2; color: #fff3b0; }
+#root .screen-gameplay .revision-paper-options { margin-top: auto; flex: 0 0 auto; }
+#root .screen-gameplay .revision-paper-options .sats-answer-btn {
+  min-height: 56px;
+  padding: 10px;
+  font-size: clamp(13px, 3.2vw, 18px);
+  line-height: 1.25;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.revision-writing-bench, .revision-dictation-bench, .revision-results {
+  position: relative;
+  z-index: 5;
+  border: 2px solid #7acbfa;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #144d78, #082644);
+  box-shadow: inset 0 2px #ffffff25, 0 4px #071d36;
+  padding: 12px;
+}
+.revision-writing-bench { margin-top: auto; }
+.revision-answer-label { display: flex; flex-direction: column; gap: 5px; font-size: 14px; font-weight: 800; }
+.revision-written-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px;
+  border: 2px solid #88d4ff;
+  border-radius: 9px;
+  background: #f7fbff;
+  color: #122c47;
+  font: 600 17px/1.3 system-ui, sans-serif;
+  resize: none;
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+}
+textarea.revision-written-input { height: clamp(70px, 20cqh, 140px); }
+.revision-written-input:focus-visible { outline: 3px solid #ffe561; outline-offset: 2px; }
+.revision-writing-bench > p, .revision-paper-note { font-size: 11px; line-height: 1.2; color: #e5f5ff; }
+.revision-paper-note { position: relative; z-index: 5; margin-top: 3px; text-align: center; flex: 0 0 auto; }
+.revision-dictation-bench { margin-block: auto 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; font-size: 14px; line-height: 1.25; }
+.revision-dictation-bench > :not(.revision-listen):not(.revision-reader-toggle) { grid-column: 1 / -1; }
+.revision-rule-label { font-size: 12px; color: #fff09b; font-weight: 900; }
+#root .screen-gameplay .revision-listen { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px; font-size: var(--legend-body-size); }
+.revision-reader-toggle { min-height: 48px; max-width: 84px; border: 1px solid #88d4ff; border-radius: 9px; padding: 6px; background: #0b365a; font-size: 14px; }
+.revision-rule-tip { color: #fff2a4; }
+.revision-results { margin-top: auto; }
+.revision-results > p { display: flex; justify-content: space-between; gap: 8px; padding-block: 8px; border-bottom: 1px solid #82c9f144; font-size: 14px; }
+.revision-results > .revision-result-advice { font-size: 12px; border: 0; }
+.revision-review-modal { position: fixed; inset: 0; z-index: 250; display: grid; place-items: center; padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); background: #03192bd9; }
+.revision-review-sheet { display: flex; flex-direction: column; gap: 14px; width: min(100%, 620px); max-height: 100%; min-height: 0; padding: 18px; background: #fff7df; color: #382b20; border: 3px solid #e3ad56; border-radius: 16px; box-shadow: 0 12px 50px #0008; }
+.revision-review-sheet h2 { font-size: 20px; font-weight: 900; }
+.revision-review-scroll { min-height: 0; overflow-x: hidden; overflow-y: auto; overflow-wrap: anywhere; overscroll-behavior: contain; font: 600 16px/1.6 system-ui, sans-serif; }
+.revision-review-sheet > button { min-height: 48px; flex-shrink: 0; }
+@media (max-height: 620px) {
+  #root .screen-gameplay .revision-paper-options .sats-answer-btn { padding: 7px; font-size: var(--legend-body-size); line-height: 1.2; }
+  .revision-dictation-bench { padding: 8px; gap: 5px; font-size: 12px; }
+  .revision-rule-label, .revision-rule-tip { font-size: 11px; }
+  .revision-question { font-size: var(--legend-body-size); }
+  #root .screen-gameplay .revision-topic-grid .sats-answer-btn { min-height: 48px; padding: 6px; font-size: var(--legend-body-size); }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .revision-assessment-main { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(0, 3fr); align-items: end; column-gap: 12px; }
+  .revision-assessment-main > .lexcoria-book-launch { grid-column: 1; grid-row: 1; align-self: center; }
+  #root .screen-gameplay .revision-paper-options { grid-column: 2; grid-row: 1; margin: 0; }
+  .revision-assessment-main:not(:has(.lexcoria-book-launch)) { display: flex; }
+  .revision-writing-bench { grid-column: 2; grid-row: 1; padding: 6px; }
+  .revision-writing-bench textarea { height: 48px; min-height: 48px; padding: 6px; }
+  .revision-writing-bench > p { display: none; }
+  .revision-assessment-main > .revision-paper-note { display: none; }
+  .revision-dictation-bench { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; margin: 0; }
+  #root .screen-gameplay .revision-dictation-bench > .revision-answer-label { grid-column: 1 / 2; grid-row: 1 / 4; }
+  .revision-dictation-bench > .revision-rule-label { display: none; }
+  #root .screen-gameplay .revision-dictation-bench > p:not(.revision-rule-label) { grid-column: 2 / -1; }
+  .revision-dictation-bench > .revision-listen { grid-column: 2; }
+  .revision-dictation-bench > .revision-reader-toggle { grid-column: 3; }
+  #root .screen-gameplay .revision-topic-grid { align-content: center; }
+  .english-dictation-layout .revision-paper-note { display: none; }
+  .revision-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px; gap: 6px; }
+  .revision-results h2 { grid-column: 1 / -1; font-size: 14px; line-height: 1.2; }
+  .revision-results > p { flex-direction: column; justify-content: start; gap: 3px; padding: 2px; font-size: 12px; line-height: 1.2; }
+  .revision-results > .revision-result-advice { display: none; }
+}
+@container (max-height: 220px) {
+  .revision-dictation-bench { gap: 4px; padding: 6px; }
+  .revision-dictation-bench > .revision-rule-label { display: none; }
+  .revision-written-main > .revision-paper-note { display: none; }
+  .revision-dictation-bench .revision-answer-label { font-size: 12px; }
+  .revision-dictation-bench .revision-rule-tip { font-size: 10px; line-height: 1.15; }
+}

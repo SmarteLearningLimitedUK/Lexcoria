@@ -1,6 +1,9 @@
 import React from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import AssetIcon from '../components/AssetIcon';
+import ShellOverlay from '../components/game-ui/ShellOverlay';
+import { useDialogFocus } from '../components/game-ui/useDialogFocus';
+import ArtworkFrame from '../../variants/matharia-shell/src/ArtworkFrame';
+import { stillFor } from '../folio/direction';
 
 interface WellbeingCompleteModalProps {
   isOpen: boolean;
@@ -18,52 +21,40 @@ const WellbeingCompleteModal: React.FC<WellbeingCompleteModalProps> = ({
   onContinue,
   onPlayAnother,
   onBackToHub,
-}) => (
-  <AnimatePresence>
+}) => {
+  const dialogRef = useDialogFocus(isOpen, onBackToHub);
+  return <ShellOverlay><AnimatePresence>
     {isOpen ? (
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[150] flex items-center justify-center bg-slate-950/72 px-4 backdrop-blur-lg"
+        className="shell-overlay-scrim"
       >
         <motion.div
+          ref={dialogRef} role="dialog" aria-modal="true" aria-label="Calm activity complete" tabIndex={-1}
           initial={{ y: 18, scale: 0.96, opacity: 0 }}
           animate={{ y: 0, scale: 1, opacity: 1 }}
           exit={{ y: 18, scale: 0.98, opacity: 0 }}
-          className="relative w-full max-w-sm rounded-[1.8rem] border border-cyan-100/18 bg-[linear-gradient(180deg,rgba(14,40,79,0.98),rgba(8,23,49,0.98))] p-5 text-center text-white shadow-[0_24px_60px_rgba(2,6,23,0.42)]"
+          className="grove-award"
         >
-          <button
-            type="button"
-            onClick={onBackToHub}
-            className="ui-close-button absolute right-4 top-4"
-            aria-label="Close"
-          >
-            <span aria-hidden="true">×</span>
-          </button>
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[radial-gradient(circle,rgba(167,243,208,0.36),rgba(125,211,252,0.15))] text-3xl shadow-[0_0_28px_rgba(167,243,208,0.18)]">
-            ?
+          <button type="button" onClick={onBackToHub} className="ui-close-button grove-close" aria-label="Close">×</button>
+          <div className="grove-medal">
+            <img alt="" src={stillFor('haven-amber')}/>
+            <h2>Well done!</h2>
           </div>
-          <div className="mt-3 text-2xl font-black text-cyan-50">Well done</div>
-          <div className="mt-1 text-sm font-semibold text-cyan-100/80">{title} complete. Feeling a little steadier?</div>
-          <div className="mt-3 rounded-full border border-emerald-200/28 bg-emerald-400/10 px-3 py-2 text-[11px] font-black uppercase tracking-[0.14em] text-emerald-100">
-            {rewardLabel}
+          <div className="grove-results">
+            <p>{title} complete</p>
+            <strong>{rewardLabel}</strong>
           </div>
-          <div className="mt-5 flex flex-col gap-2">
-            <button type="button" onClick={onContinue} className="ui-button-success px-4 py-3 text-sm font-black uppercase tracking-[0.14em]">
-              Continue
-            </button>
-              <button type="button" onClick={onPlayAnother} className="ui-button-secondary px-4 py-3 text-sm font-black uppercase tracking-[0.14em]">
-              Play Another Wellbeing Activity
-              </button>
-              <button type="button" onClick={onBackToHub} className="ui-button-secondary px-4 py-3 text-sm font-black uppercase tracking-[0.14em]">
-              Back To Mind Garden
-              </button>
+          <div className="grove-actions">
+            <button type="button" onClick={onContinue} className="matharia-artwork-control ui-button-primary"><ArtworkFrame name="buttons/paper_gold_v3" corner={.1} fit="height"/>Continue</button>
+            <button type="button" onClick={onPlayAnother} className="matharia-artwork-control ui-button-secondary"><ArtworkFrame name="buttons/scale_key_v4" corner={.1} fit="height"/>Back to Calm Grove</button>
           </div>
         </motion.div>
       </motion.div>
     ) : null}
-  </AnimatePresence>
-);
+  </AnimatePresence></ShellOverlay>;
+};
 
 export default WellbeingCompleteModal;

@@ -82,29 +82,31 @@ export const ACHIEVEMENT_CATALOG: AchievementDefinition[] = [
     iconKey: 'star',
   },
   {
+    // Save keys from the shared shell stay stable so a returning player keeps
+    // earned and claimed badges. Measure the live Lexcoria blueprint tags.
     id: 'topic-fractions',
-    name: 'Fraction Focus',
-    description: 'Reach 80% accuracy in fractions.',
+    name: 'Grammar Guardian',
+    description: 'Reach 80% accuracy in Grammar Gauntlet.',
     category: 'topic',
     metric: 'topic_mastery',
     target: 80,
-    topicId: 'fractions',
+    topicId: 'grammar_gauntlet',
     iconKey: 'gem',
   },
   {
     id: 'topic-ratio',
-    name: 'Ratio Ready',
-    description: 'Reach 80% accuracy in ratio.',
+    name: 'Evidence Expert',
+    description: 'Reach 80% accuracy in Evidence Hunter.',
     category: 'topic',
     metric: 'topic_mastery',
     target: 80,
-    topicId: 'ratio',
+    topicId: 'evidence_hunter',
     iconKey: 'gem',
   },
   {
     id: 'island-1',
-    name: 'Acropolis Clear',
-    description: 'Complete every level in Arithmetic Acropolis.',
+    name: 'Grounds Keeper',
+    description: 'Complete every level in GPS Grounds.',
     category: 'island',
     metric: 'island_completion',
     target: 100,
@@ -149,8 +151,10 @@ const computeTopicAccuracy = (telemetry: PlayerTelemetry | null, topicId?: strin
 
 const computeGameCompletion = (player: PlayerData, islandId?: number) => {
   if (!islandId) return 0;
-  const completed = player.completedLevels[islandId]?.length ?? 0;
-  const total = ISLANDS.find((island) => island.id === islandId)?.levels.length ?? 0;
+  const levels = ISLANDS.find(island => island.id === islandId)?.levels ?? [];
+  const cleared = new Set(player.completedLevels[islandId] ?? []);
+  const total = levels.length;
+  const completed = levels.filter(level => cleared.has(level.id)).length;
   if (!total) return 0;
   return Math.round((completed / total) * 100);
 };
@@ -187,7 +191,7 @@ export const reconcileAchievementState = (player: PlayerData): PlayerAchievement
   const current = player.achievementState ?? defaultAchievementState();
   const next: PlayerAchievementState = {
     ...current,
-    earned: [...current.earned],
+    earned: [...new Set([...(player.achievements ?? []), ...current.earned])],
     progress: { ...current.progress },
     claimed: [...current.claimed],
     updatedAt: Date.now(),

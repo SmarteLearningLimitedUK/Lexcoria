@@ -18,6 +18,7 @@ export type WellbeingOrigin =
   | 'manual';
 
 export interface WellbeingActivityComponentProps {
+  title: string;
   onComplete: () => void;
   onExit: () => void;
 }

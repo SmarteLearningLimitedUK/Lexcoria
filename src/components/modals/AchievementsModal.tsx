@@ -1,5 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import ShellOverlay from '../game-ui/ShellOverlay';
+import { useDialogFocus } from '../game-ui/useDialogFocus';
 import AssetIcon from '../AssetIcon';
 import { PlayerData } from '../../types';
 import { ACHIEVEMENT_CATALOG } from '../../systems/progression/achievementCatalog';
@@ -17,15 +19,17 @@ interface AchievementsModalProps {
 }
 
 const AchievementsModal: React.FC<AchievementsModalProps> = ({ isOpen, onClose, player }) => {
+  const dialogRef = useDialogFocus(isOpen, onClose);
   const unlockedCount = player.achievementState?.earned?.length || 0;
   const totalCount = ACHIEVEMENT_CATALOG.length;
   const progress = Math.round((unlockedCount / totalCount) * 100) || 0;
 
   return (
-    <AnimatePresence>
+    <ShellOverlay><AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-3 backdrop-blur-md md:p-4">
+        <div className="shell-overlay-scrim">
           <motion.div
+            ref={dialogRef} role="dialog" aria-modal="true" aria-label="Achievements" tabIndex={-1}
             initial={{ scale: 0.8, opacity: 0, y: 50 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.8, opacity: 0, y: 50 }}
@@ -47,7 +51,7 @@ const AchievementsModal: React.FC<AchievementsModalProps> = ({ isOpen, onClose, 
               <PremiumHeaderBar eyebrow="Collection" title="Your Badges" className="w-full" />
               <RewardPanel className="mb-4 mt-3 w-full max-w-xl md:mb-6">
                 <p className="text-center text-[9px] font-black uppercase tracking-[0.18em] text-amber-900/70 md:text-sm md:tracking-widest">
-                  Collect them all to become a Math Master
+                  Collect them all to become a Word Master
                 </p>
               </RewardPanel>
 
@@ -100,7 +104,7 @@ const AchievementsModal: React.FC<AchievementsModalProps> = ({ isOpen, onClose, 
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence></ShellOverlay>
   );
 };
 

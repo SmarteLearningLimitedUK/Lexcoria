@@ -1,0 +1,75 @@
+/* One viewport boundary for all games; independent of their illustrated planes. */
+html[data-presentation='matharia'] #root [data-native-shell] {
+ --dock-safe-top:var(--concept-safe-top,env(safe-area-inset-top,0px));
+ --dock-safe-bottom:var(--concept-safe-bottom,env(safe-area-inset-bottom,0px));
+ --dock-safe-left:var(--concept-safe-left,env(safe-area-inset-left,0px));
+ --dock-safe-right:var(--concept-safe-right,env(safe-area-inset-right,0px));
+ --dock-height:calc(100dvh - var(--dock-safe-top) - var(--dock-safe-bottom));
+ --dock-width:calc(100vw - var(--dock-safe-left) - var(--dock-safe-right));
+ --dock-header-top:8px;
+ --dock-header-height:clamp(44px,calc(var(--dock-height)*.105),74px);
+ --dock-header-width:min(calc(var(--dock-width) - 120px),650px);
+ --dock-header-offset:0px;
+ --dock-avatar:calc(var(--dock-header-height)*1.08);
+ --dock-title-size:clamp(14px,4vh,24px);
+ --dock-stat-size:clamp(14px,3.7vh,22px);
+ --dock-heart-size:clamp(15px,4.2vh,22px);
+ --dock-icon-size:clamp(15px,4.2vh,22px);
+ --dock-status-direction:row;
+ --dock-pause-size:44px;
+ --dock-pause-top:var(--dock-header-top);
+ --dock-pause-right:max(8px,calc((var(--dock-width) - var(--dock-header-width))/2 - 26px));
+ --dock-footer-height:clamp(50px,calc(var(--dock-height)*.14),64px);
+ --dock-footer-width:min(calc(var(--dock-width) - 24px),520px);
+ --dock-footer-bottom:12px;
+}
+html[data-presentation='matharia'] #root .iphone-game-viewport[data-screen-orientation='portrait'] [data-native-shell] {
+ --dock-header-top:var(--portrait-hud-top);
+ --dock-header-offset:0px;
+ --dock-header-height:var(--portrait-hud-height);
+ /* Pause was removed; use its former gutter for readable title/status padding. */
+ --dock-header-width:var(--portrait-dock-width);
+ --dock-avatar:var(--dock-header-height);
+ --dock-title-size:clamp(14px,4.2vw,24px);
+ --dock-stat-size:clamp(13px,calc(var(--dock-header-height)*.23),18px);
+ --dock-heart-size:clamp(13px,calc(var(--dock-header-height)*.24),19px);
+ --dock-icon-size:var(--dock-stat-size);
+ --dock-status-gap:1px;
+ --dock-status-direction:column;
+ --dock-pause-size:var(--portrait-pause-size);
+ --dock-pause-top:calc(var(--dock-header-top) + (var(--dock-header-height) - var(--dock-pause-size))/2);
+ --dock-pause-right:max(8px,calc((var(--dock-width) - var(--dock-header-width))/2 - 26px));
+ --dock-footer-height:clamp(54px,calc(var(--dock-height)*.07),76px);
+ --dock-footer-width:min(650px,calc(var(--dock-width) - 80px));
+ [data-testid='shared-top-hud'] > div:last-child {translate:0 -1px;}
+ .legend-hud-practice > svg {width:var(--dock-icon-size);height:var(--dock-icon-size);flex:none;}
+}
+@media(max-height:720px) and (orientation:portrait) {
+ html[data-presentation='matharia'] #root .iphone-game-viewport[data-screen-orientation='portrait'] [data-native-shell] {
+  --dock-avatar:calc(var(--dock-header-height) - 10px);
+  --dock-title-size:14px;
+ }
+}
+@media (orientation:landscape) and (max-height:360px) {
+ html[data-presentation='matharia'] #root [data-native-shell] {
+  --dock-header-top:3px;
+  --dock-header-height:44px;
+  --dock-avatar:42px;
+  --dock-footer-height:44px;
+  --dock-footer-bottom:8px;
+ }
+}
+html[data-presentation='matharia'] #root [data-native-shell][data-measured-scene] [data-unified-minigame-hud][data-gameplay-docked] .legend-hud-bar::before {display:none;}
+
+/* A solid centre below each painted frame keeps light labels readable during
+   decode or if WebKit discards a canvas. It never changes control geometry. */
+html[data-presentation='matharia'] #root .screen-gameplay .artwork-frame {
+ &[data-frame-name='frames/concept_hud_wide_v4'],
+ &[data-frame-name='buttons/scale_key_v4'],
+ &[data-frame-name='buttons/sapphire_answer_v3'] {
+  background:linear-gradient(#073c58 0 0) center / 88% 80% no-repeat border-box;
+ }
+ &[data-frame-name='frames/concept_hud_wide_v4'] {
+  background-size:94% 74%;
+ }
+}

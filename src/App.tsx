@@ -1,8 +1,16 @@
 ﻿import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { AnimatePresence } from 'motion/react';
+import PresentationScreenFrame from '../variants/matharia-shell/src/PresentationScreenFrame';
+import { DockTile } from '../variants/matharia-shell/src/GameActionDock';
+import { campaignFor } from './games/english/englishCampaign';
 import { TreePine } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { IS_IOS_APP, useNativeAppBackgrounded } from './platform/nativeApp';
+import { clearGameplayTimeouts, setGameplayPaused } from './platform/gameplayTimeout';
+import { useSafeViewport } from './platform/useSafeViewport';
 import { GAME_META, GameRuleSet } from './gameMeta';
 import { getLevelGameTitle } from './utils/gameNames';
+import { getEarlierIslandLevels, getNextIslandLevel } from './utils/islandLevelOrder';
 import { GAME_HUD_RESTART_EVENT } from './gameHudEvents';
 import { triggerHaptic } from './haptics';
 import { getBlueprintRuleSet } from './systems/content/islandBlueprint';
@@ -13,7 +21,11 @@ import DailyQuestsModal from './components/modals/DailyQuestsModal';
 import AchievementsModal from './components/modals/AchievementsModal';
 import LevelResultsModal from './components/results/LevelResultsModal';
 import UnifiedMiniGameHud from './components/UnifiedMiniGameHud';
+import PracticeIntroPopup from './components/game-ui/PracticeIntroPopup';
+import GlobalWorkpadDialog from './components/game-ui/GlobalWorkpadDialog';
+import { useShellMusic } from './audio/useShellMusic';
 import AssetIcon from './components/AssetIcon';
+import { CHARACTER_AVATARS, DEFAULT_AVATAR_ID } from './assets/characters';
 import { IslandData, LevelData, PlayerData } from './types';
 import { AppRouter } from './app/AppRouter';
 import { useScreenFlow } from './app/useScreenFlow';
@@ -23,6 +35,7 @@ import {
   GLOBAL_MINIGAME_HUD_DURATION_SECONDS,
   useGameplaySession,
 } from './app/useGameplaySession';
+import { runLength } from './app/heroRun';
 import { GameplaySessionEventHandlers, GameplaySessionEventPayload, GameplaySessionState } from './app/gameplaySessionContract';
 import { useMiniGameLifecycle } from './app/useMiniGameLifecycle';
 import { LevelResultState } from './app/types';
@@ -47,9 +60,12 @@ import { useProgressionStore } from './store/useProgressionStore';
 import { LevelProgress } from './lib/progression/types';
 import { getXpRequiredForLevel } from './lib/progression/getXpRequiredForLevel';
 import { CACHE_BUSTER } from './cacheBuster';
-import { playGameSound } from './audio/gameAudio';
+import { attachGameSoundLifecycle, playGameSound, stopGameSounds } from './audio/gameAudio';
 
 const App: React.FC = () => {
+  const safeViewport = useSafeViewport();
+  const nativeBackgrounded = useNativeAppBackgrounded();
+  const navigate = useNavigate();
   const [stageScale, setStageScale] = useState(1);
   const [stageRenderMultiplier, setStageRenderMultiplier] = useState(1);
   const [questionCardScale, setQuestionCardScale] = useState(1);
@@ -95,16 +111,6 @@ const App: React.FC = () => {
     hydrateFromLegacy,
     setAvatarId: setProgressionAvatarId,
   } = useProgressionStore();
-
-  const [sessionMetrics, setSessionMetrics] = useState({
-    correct: 0,
-    incorrect: 0,
-    hintsUsed: 0,
-  });
-
-  const resetSessionMetrics = useCallback(() => {
-    setSessionMetrics({ correct: 0, incorrect: 0, hintsUsed: 0 });
-  }, []);
 
   const mapProgressionToPlayer = useCallback((levels: Record<string, LevelProgress>) => {
     const completedLevels: Record<number, number[]> = {};
@@ -203,11 +209,33 @@ const App: React.FC = () => {
   const [wellbeingCompletion, setWellbeingCompletion] = useState<WellbeingCompletionState | null>(null);
   const [storedLevelResult, setStoredLevelResult] = useState<LevelResultState | null>(null);
   const [gameplayRestartKey, setGameplayRestartKey] = useState(0);
-  const [focusStreak, setFocusStreak] = useState(0);
+  const [gameplayHelpOpen, setGameplayHelpOpen] = useState(false);
+  const [gameplayWorkpadOpen, setGameplayWorkpadOpen] = useState(false);
+  useEffect(() => {
+    setGameplayPaused('utility-dialog', gameplayHelpOpen || gameplayWorkpadOpen);
+    return () => setGameplayPaused('utility-dialog', false);
+  }, [gameplayHelpOpen, gameplayWorkpadOpen]);
+  const [gameplayWorkpadValue, setGameplayWorkpadValue] = useState('');
+  const [gameplayHelpPrompt, setGameplayHelpPrompt] = useState('');
+  useEffect(() => {
+    setGameplayHelpOpen(false);
+    setGameplayWorkpadOpen(false);
+    setGameplayWorkpadValue('');
+  }, [screen, selectedLevel?.blueprintKey, selectedLevel?.id, gameplayRestartKey]);
   const legacyHydrationAppliedRef = useRef(false);
   const lastIncorrectLifeLossRef = useRef<{ signature: string; at: number }>({ signature: '', at: 0 });
+  const gameplayAttemptKey = `${screen}:${selectedIsland?.id}:${selectedLevel?.id}:${Boolean(selectedLevel?.isPractice)}:${gameplayRestartKey}`;
+  // A game can settle inside the same event as the last answer, or after
+  // its animation. Both paths must see the last judgement exactly once.
+  const attempt = useMemo(() => Symbol(gameplayAttemptKey), [gameplayAttemptKey]);
+  const terminalRun = useRef({ attempt, result:false, telemetry:false, correct:0, incorrect:0, hintsUsed:0 });
+  React.useLayoutEffect(() => {
+    terminalRun.current = { attempt, result:false, telemetry:false, correct:0, incorrect:0, hintsUsed:0 };
+    lastIncorrectLifeLossRef.current = { signature: '', at: 0 };
+  }, [attempt]);
   const levelFailCountsRef = useRef<Record<string, number>>({});
   const handleGameOverRef = useRef<(XP: number) => void>(() => {});
+  const settleExhaustedAttempt = useCallback(() => handleGameOverRef.current(0), []);
   const [wellbeingSignals, setWellbeingSignals] = useState<WellbeingSignals>({
     consecutiveFails: 0,
     gamesPlayedSinceBreak: 0,
@@ -292,15 +320,22 @@ const App: React.FC = () => {
   const {
     globalMiniGameHudTimeLeft,
     globalMiniGameLives,
-    consumeLife,
+    isMuted,
+    resolveMove, adventure, answerFeedback, getLives,
+    getElapsedMs,
   } = useGameplaySession({
     screen,
     selectedLevel,
-    onLifeDepleted: () => handleGameOverRef.current(0),
-    onTimeDepleted: () => handleGameOverRef.current(0),
+    attemptKey: gameplayAttemptKey,
+    paused: nativeBackgrounded || gameplayHelpOpen || gameplayWorkpadOpen || Boolean(levelResult),
+    onLifeDepleted: settleExhaustedAttempt,
+    onTimeDepleted: settleExhaustedAttempt,
   });
 
   useMiniGameLifecycle({ screen, selectedLevel });
+  useEffect(() => attachGameSoundLifecycle(), []);
+  useEffect(() => { stopGameSounds(); }, [screen]);
+  useEffect(() => () => clearGameplayTimeouts(), [gameplayAttemptKey]);
 
   useEffect(() => {
     if (screen !== 'gameplay') return undefined;
@@ -311,10 +346,11 @@ const App: React.FC = () => {
 
       const button = target.closest('button');
       if (!button) return;
+      if (button.classList.contains('revision-listen')) { stopGameSounds(); return; }
       if (button.hasAttribute('data-ui-sound')) return;
       if (button.hasAttribute('disabled')) return;
 
-      playGameSound('tap');
+      playGameSound(button.closest('.reading-book-overlay, .lexcoria-book-launch, .lexcoria-scene-book') ? 'page' : 'tap');
     };
 
     document.addEventListener('click', handleGameplayClick, true);
@@ -327,7 +363,8 @@ const App: React.FC = () => {
     timeLeft: globalMiniGameHudTimeLeft,
     totalTime: GLOBAL_MINIGAME_HUD_DURATION_SECONDS,
     lives: globalMiniGameLives,
-  }), [globalMiniGameHudTimeLeft, globalMiniGameLives]);
+    streak: adventure.streak,
+  }), [globalMiniGameHudTimeLeft, globalMiniGameLives, adventure.streak]);
 
   const resolveLevelTitle = useCallback(() => {
     if (!selectedLevel) return 'Level over';
@@ -342,6 +379,7 @@ const App: React.FC = () => {
     timeMs: number,
   ): LevelResultState | null => {
     if (!selectedIsland || !selectedLevel) return null;
+    const sessionMetrics = terminalRun.current;
 
     return {
       type,
@@ -376,17 +414,18 @@ const App: React.FC = () => {
     resolveLevelTitle,
     selectedIsland,
     selectedLevel,
-    sessionMetrics.hintsUsed,
-    sessionMetrics.incorrect,
   ]);
 
   const handleGameOver = useCallback((XP: number) => {
+    const sessionMetrics = terminalRun.current;
+    if (!selectedIsland || !selectedLevel || sessionMetrics.attempt !== attempt || sessionMetrics.result) return;
+    sessionMetrics.result = true;
+    playGameSound('fail');
     triggerHaptic('error');
     if (selectedLevel?.isPractice) {
-      if (!selectedIsland || !selectedLevel) return;
       const totalAttempts = sessionMetrics.correct + sessionMetrics.incorrect;
       const accuracy = totalAttempts > 0 ? sessionMetrics.correct / totalAttempts : 0;
-      const timeMs = Math.max(0, (sessionState.totalTime - sessionState.timeLeft) * 1000);
+      const timeMs = getElapsedMs();
       const practiceResult = buildPracticeLevelResult('gameover', XP, accuracy, timeMs);
       if (practiceResult) setLevelResult(practiceResult);
       return;
@@ -394,12 +433,9 @@ const App: React.FC = () => {
 
     let wellbeingSuggested = false;
     const now = Date.now();
-    const levelKey = selectedIsland && selectedLevel ? `${selectedIsland.id}-${selectedLevel.id}` : null;
-    let levelFailCount = 0;
-    if (levelKey) {
-      levelFailCountsRef.current[levelKey] = (levelFailCountsRef.current[levelKey] || 0) + 1;
-      levelFailCount = levelFailCountsRef.current[levelKey];
-    }
+    const levelKey = `${selectedIsland.id}-${selectedLevel.id}`;
+    const levelFailCount = (levelFailCountsRef.current[levelKey] || 0) + 1;
+    levelFailCountsRef.current[levelKey] = levelFailCount;
     setWellbeingSignals((prev) => {
       const nextSignals = {
         ...prev,
@@ -411,18 +447,16 @@ const App: React.FC = () => {
         ? { ...nextSignals, lastSuggestionTime: now }
         : nextSignals;
     });
-    if (!selectedIsland || !selectedLevel) return;
-
     const totalAttempts = sessionMetrics.correct + sessionMetrics.incorrect;
     const accuracy = totalAttempts > 0 ? sessionMetrics.correct / totalAttempts : 0;
-    const timeMs = Math.max(0, (sessionState.totalTime - sessionState.timeLeft) * 1000);
+    const timeMs = getElapsedMs();
     const progressionResult = completeProgressionLevel({
-      levelId: levelKey!,
+      levelId: levelKey,
       completed: false,
       score: XP,
       accuracy,
       hintsUsed: sessionMetrics.hintsUsed,
-      livesRemaining: sessionState.lives,
+      livesRemaining: getLives(),
       mistakes: sessionMetrics.incorrect,
       timeMs,
     });
@@ -453,7 +487,7 @@ const App: React.FC = () => {
       achievementsUnlocked: [],
       wellbeingSuggested,
     });
-  }, [buildPracticeLevelResult, completeProgressionLevel, resolveLevelTitle, selectedIsland, selectedLevel, sessionMetrics.correct, sessionMetrics.hintsUsed, sessionMetrics.incorrect, sessionState.lives, sessionState.timeLeft, sessionState.totalTime, setLevelResult]);
+  }, [buildPracticeLevelResult, completeProgressionLevel, resolveLevelTitle, selectedIsland, selectedLevel, attempt, getLives, getElapsedMs, setLevelResult]);
 
   useEffect(() => {
     handleGameOverRef.current = handleGameOver;
@@ -464,13 +498,6 @@ const App: React.FC = () => {
     const levelKey = `${selectedIsland.id}-${selectedLevel.id}`;
     levelFailCountsRef.current[levelKey] = 0;
   }, [selectedIsland, selectedLevel]);
-
-  useEffect(() => {
-    if (screen === 'gameplay' && selectedLevel) {
-      resetSessionMetrics();
-      setFocusStreak(0);
-    }
-  }, [gameplayRestartKey, resetSessionMetrics, screen, selectedLevel?.id]);
 
   const selectedRuleSet = useMemo(
     () => (
@@ -483,6 +510,7 @@ const App: React.FC = () => {
 
   const buildKidRules = useCallback((rules: GameRuleSet | null) => {
     if (!rules) return null;
+    if (rules.literalInstructions) return rules;
     const combined = `${rules.summary} ${rules.bullets.join(' ')}`.toLowerCase();
     const line1 = 'Read the question at the top.';
     let line2 = 'Use the tools on screen to find the answer.';
@@ -568,14 +596,14 @@ const App: React.FC = () => {
 
   useEffect(() => {
     const updateStageScale = () => {
-      const viewportWidth = window.visualViewport?.width ?? window.innerWidth;
-      const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+      const viewportWidth = safeViewport.width;
+      const viewportHeight = safeViewport.height;
       const baseWidth = IPHONE_STAGE_WIDTH;
       const baseHeight = IPHONE_STAGE_HEIGHT;
       const isTabletViewport = Math.min(viewportWidth, viewportHeight) >= 700;
       const isDesktopViewport = Math.min(viewportWidth, viewportHeight) >= 1100;
-      const shouldUseUnboundedStage = !isTabletViewport && !isDesktopViewport
-        || screen === 'gameplay' || screen === 'world_map' || screen === 'island_levels';
+      const shouldUseUnboundedStage = IS_IOS_APP || !isTabletViewport && !isDesktopViewport
+        || screen === 'splash' || screen === 'gameplay' || screen === 'world_map' || screen === 'island_levels';
       const renderMultiplier = isDesktopViewport ? 1.25 : isTabletViewport ? 1.12 : 1;
       const rawScale = Math.min(
         viewportWidth / (baseWidth * renderMultiplier),
@@ -589,20 +617,8 @@ const App: React.FC = () => {
       setUseUnboundedStageShell(shouldUseUnboundedStage);
     };
 
-    const visualViewport = window.visualViewport;
     updateStageScale();
-    window.addEventListener('resize', updateStageScale);
-    window.addEventListener('orientationchange', updateStageScale);
-    visualViewport?.addEventListener('resize', updateStageScale);
-    visualViewport?.addEventListener('scroll', updateStageScale);
-
-    return () => {
-      window.removeEventListener('resize', updateStageScale);
-      window.removeEventListener('orientationchange', updateStageScale);
-      visualViewport?.removeEventListener('resize', updateStageScale);
-      visualViewport?.removeEventListener('scroll', updateStageScale);
-    };
-  }, [screen]);
+  }, [screen, safeViewport]);
 
   useEffect(() => {
     const allowVerticalPan = screen === 'world_map' || screen === 'island_levels';
@@ -644,13 +660,20 @@ const App: React.FC = () => {
   };
 
   const handleGameVictory = (stars: number, XP: number) => {
+    const sessionMetrics = terminalRun.current;
+    if (!selectedIsland || !selectedLevel || sessionMetrics.attempt !== attempt || sessionMetrics.result) return;
+    if (!selectedLevel.isPractice && !selectedLevel.isBoss && (getLives() === 0 || (XP <= 0 && !sessionMetrics.correct && sessionMetrics.incorrect > 0))) {
+      handleGameOver(XP);
+      return;
+    }
+    sessionMetrics.result = true;
     playGameSound('complete');
     triggerHaptic('success');
     if (selectedLevel?.isPractice) {
       const totalAttempts = sessionMetrics.correct + sessionMetrics.incorrect;
       const fallbackAccuracy = stars >= 3 ? 1 : stars === 2 ? 0.85 : stars === 1 ? 0.65 : 0.5;
       const accuracy = totalAttempts > 0 ? sessionMetrics.correct / totalAttempts : fallbackAccuracy;
-      const timeMs = Math.max(0, (sessionState.totalTime - sessionState.timeLeft) * 1000);
+      const timeMs = getElapsedMs();
       const practiceResult = buildPracticeLevelResult('victory', XP, accuracy, timeMs);
       if (practiceResult) setLevelResult(practiceResult);
       return;
@@ -662,12 +685,10 @@ const App: React.FC = () => {
       gamesPlayedSinceBreak: prev.gamesPlayedSinceBreak + 1,
     }));
     handleResetFailCount();
-    if (!selectedIsland || !selectedLevel) return;
-
     const totalAttempts = sessionMetrics.correct + sessionMetrics.incorrect;
     const fallbackAccuracy = stars >= 3 ? 1 : stars === 2 ? 0.85 : stars === 1 ? 0.65 : 0.5;
     const accuracy = totalAttempts > 0 ? sessionMetrics.correct / totalAttempts : fallbackAccuracy;
-    const timeMs = Math.max(0, (sessionState.totalTime - sessionState.timeLeft) * 1000);
+    const timeMs = getElapsedMs();
     const levelKey = `${selectedIsland.id}-${selectedLevel.id}`;
     const progressionResult = completeProgressionLevel({
       levelId: levelKey,
@@ -675,7 +696,7 @@ const App: React.FC = () => {
       score: XP,
       accuracy,
       hintsUsed: sessionMetrics.hintsUsed,
-      livesRemaining: sessionState.lives,
+      livesRemaining: getLives(),
       mistakes: sessionMetrics.incorrect,
       timeMs,
     });
@@ -725,13 +746,6 @@ const App: React.FC = () => {
 
     const isPlaceValuePanic = selectedLevel.blueprintKey === 'place_value_panic';
 
-    const laneNextLevel = selectedLevel.miniGameKey && selectedLevel.miniGameLevel
-      ? selectedIsland.levels.find((level) => (
-        level.miniGameKey === selectedLevel.miniGameKey
-        && level.miniGameLevel === selectedLevel.miniGameLevel! + 1
-      ))
-      : undefined;
-
     const placeValueNextLevel = isPlaceValuePanic
       ? selectedIsland.levels
           .filter((level) => level.blueprintKey === 'place_value_panic')
@@ -742,8 +756,7 @@ const App: React.FC = () => {
           ))
       : undefined;
 
-    const sequentialNextLevel = selectedIsland.levels.find(level => level.id === selectedLevel.id + 1);
-    const nextLevel = placeValueNextLevel || laneNextLevel || sequentialNextLevel;
+    const nextLevel = placeValueNextLevel || getNextIslandLevel(selectedIsland.levels, selectedLevel);
     setLevelResult(null);
 
     if (nextLevel) {
@@ -753,16 +766,7 @@ const App: React.FC = () => {
             .every(level => isLevelConsideredComplete(level.id))
           && (player.stats?.totalCoinsEarned || 0) >= (nextLevel.bossUnlockCoins || 0)
         : isSequentialIsland
-          ? nextLevel.miniGameKey && nextLevel.miniGameLevel
-            ? selectedIsland.levels
-                .filter((level) => (
-                  level.miniGameKey === nextLevel.miniGameKey
-                  && (level.miniGameLevel || 0) < (nextLevel.miniGameLevel || 0)
-                ))
-                .every(level => isLevelConsideredComplete(level.id))
-            : selectedIsland.levels
-                .filter(level => level.id < nextLevel.id)
-                .every(level => isLevelConsideredComplete(level.id))
+          ? getEarlierIslandLevels(selectedIsland.levels, nextLevel).every(level => isLevelConsideredComplete(level.id))
           : true;
 
       if (!canEnterNextLevel) {
@@ -788,9 +792,7 @@ const App: React.FC = () => {
   };
 
   const buildTelemetryContext = useCallback((event?: GameplaySessionEventPayload) => {
-    const durationSec = sessionState.totalTime && sessionState.timeLeft >= 0
-      ? Math.max(0, Math.round(sessionState.totalTime - sessionState.timeLeft))
-      : undefined;
+    const durationSec = Math.round(getElapsedMs() / 1000);
     return {
       gameType: event?.gameType ?? selectedLevel?.gameType,
       levelId: event?.levelId ?? selectedLevel?.id,
@@ -799,9 +801,13 @@ const App: React.FC = () => {
       score: typeof event?.score === 'number' ? event?.score : undefined,
       durationSec,
     };
-  }, [selectedLevel?.blueprintKey, selectedLevel?.gameType, selectedLevel?.id, selectedLevel?.skillTags, sessionState.timeLeft, sessionState.totalTime]);
+  }, [selectedLevel?.blueprintKey, selectedLevel?.gameType, selectedLevel?.id, selectedLevel?.skillTags, getElapsedMs]);
 
   const recordTelemetryEvent = useCallback((type: 'correct_answer' | 'incorrect_answer' | 'game_complete' | 'game_failed', event?: GameplaySessionEventPayload) => {
+    if (type === 'game_complete' || type === 'game_failed') {
+      if (terminalRun.current.telemetry) return;
+      terminalRun.current.telemetry = true;
+    }
     const context = buildTelemetryContext(event);
     setPlayer((prev) => {
       const next = applyTelemetryEvent(prev, type, context);
@@ -816,19 +822,18 @@ const App: React.FC = () => {
 
   const sessionEvents: GameplaySessionEventHandlers = useMemo(() => ({
     onCorrectAnswer: (event) => {
+      if (terminalRun.current.attempt !== attempt || terminalRun.current.result) return;
+      terminalRun.current.correct++;
       playGameSound('correct');
       triggerHaptic('selection');
-      setFocusStreak((previous) => previous + 1);
-      setSessionMetrics((prev) => ({ ...prev, correct: prev.correct + 1 }));
+      if (screen === 'gameplay' && !selectedLevel?.isBoss && !selectedLevel?.isPractice && !event.metadata?.revision) {
+        resolveMove(true);
+      }
       recordTelemetryEvent('correct_answer', event);
     },
     onIncorrectAnswer: (event) => {
-      playGameSound('incorrect');
-      triggerHaptic('error');
-      setFocusStreak(0);
-      setSessionMetrics((prev) => ({ ...prev, incorrect: prev.incorrect + 1 }));
-      recordTelemetryEvent('incorrect_answer', event);
-      if (screen === 'gameplay' && !selectedLevel?.isBoss && !selectedLevel?.isPractice) {
+      if (terminalRun.current.attempt !== attempt || terminalRun.current.result) return;
+      if (screen === 'gameplay' && !selectedLevel?.isBoss && !selectedLevel?.isPractice && !event?.metadata?.revision) {
         const metadataKey = JSON.stringify(event.metadata ?? {});
         const signature = `${event.gameType ?? 'unknown'}:${event.levelId ?? 'unknown'}:${metadataKey}`;
         const now = Date.now();
@@ -839,19 +844,26 @@ const App: React.FC = () => {
         if (isDuplicateBurst) return;
 
         lastIncorrectLifeLossRef.current = { signature, at: now };
-        consumeLife(1);
+        resolveMove(false);
       }
+      terminalRun.current.incorrect++;
+      playGameSound('incorrect');
+      triggerHaptic('error');
+      recordTelemetryEvent('incorrect_answer', event);
     },
     onPuzzleComplete: () => {
       triggerHaptic('selection');
     },
     onGameComplete: (event) => {
-      recordTelemetryEvent('game_complete', event);
+      if (terminalRun.current.attempt !== attempt) return;
+      const failed = !selectedLevel?.isBoss && !selectedLevel?.isPractice &&
+        (getLives() === 0 || (event?.score === 0 && !terminalRun.current.correct && terminalRun.current.incorrect > 0));
+      recordTelemetryEvent(failed ? 'game_failed' : 'game_complete', event);
     },
     onGameFailed: (event) => {
-      recordTelemetryEvent('game_failed', event);
+      if (terminalRun.current.attempt === attempt) recordTelemetryEvent('game_failed', event);
     },
-  }), [consumeLife, recordTelemetryEvent, screen, setSessionMetrics]);
+  }), [resolveMove, recordTelemetryEvent, screen, selectedLevel?.isPractice, selectedLevel?.isBoss, attempt, getLives]);
 
   const screenBehavior = SCREEN_BEHAVIOR[screen];
   const backgroundIntensityClass = screenBehavior.family === 'hub'
@@ -869,8 +881,8 @@ const App: React.FC = () => {
   const selectedGameType = selectedLevel?.gameType;
   const gameplayTypeClass = selectedGameType ? `game-type-${selectedGameType.replace(/_/g, '-')}` : '';
   const usesQuestionMatchFrame = Boolean(selectedGameType && QUESTION_MATCH_FRAME_GAMES.includes(selectedGameType));
-  const globalDockOffsetClass = screen !== 'splash' && !isGameplayScreen && screen !== 'avatar_selection' && screen !== 'profile_setup'
-    ? 'pb-[calc((4.35rem+env(safe-area-inset-bottom))/var(--game-stage-scale))] md:pb-[calc((4.65rem+env(safe-area-inset-bottom))/var(--game-stage-scale))]'
+  const globalDockOffsetClass = screen !== 'splash' && !isGameplayScreen && !isWellbeingScreen && screen !== 'avatar_selection' && screen !== 'profile_setup'
+    ? 'pb-[var(--shared-shell-bottom,76px)]'
     : '';
   const viewportShellClass = isGameplayScreen
     ? 'sat-shell-standard bg-transparent'
@@ -890,19 +902,36 @@ const App: React.FC = () => {
       : isMapLayoutScreen
       ? 'sat-screen-map-content'
       : 'sat-screen-standard-content items-stretch';
-  const useFlatScreenScaleTransition = isAvatarSelectionScreen || screen === 'profile_setup';
+  // Fade straight into the measured playfield. Scaling the parent on mount
+  // also scaled the hit areas before the HUD and game read their bounds.
+  const useFlatScreenScaleTransition = isGameplayScreen || isAvatarSelectionScreen || screen === 'profile_setup';
   const screenEnterScale = useFlatScreenScaleTransition ? 1 : 0.98;
   const screenExitScale = useFlatScreenScaleTransition ? 1 : 1.02;
+  // Preserve the completed run across shell renders. Rebuilding its object on
+  // every rotation restarted the medals, XP animation and action delay.
+  const resultForDisplay = useMemo(() => levelResult ? {
+    ...levelResult,
+    stars: levelResult.stars as 0 | 1 | 2 | 3,
+    subtitle: levelResult.type === 'victory' && !levelResult.practice
+      ? campaignFor(selectedLevel?.blueprintKey)?.success ?? levelResult.subtitle
+      : levelResult.subtitle,
+  } : null, [levelResult, selectedLevel?.blueprintKey]);
   const hideShellTimer = LEVEL_TIMERS_DISABLED || !isGameplayScreen || selectedLevel?.isPractice;
+  useShellMusic(
+    (screen === 'world_map' || screen === 'island_levels' || isGameplayScreen)
+      && !gameplayHelpOpen && !gameplayWorkpadOpen && !levelResult && !nativeBackgrounded,
+    isMuted,
+    isGameplayScreen ? 'gameplay' : 'map',
+  );
   const goToProfile = useCallback(() => {
     setScreen('profile');
   }, [setScreen]);
-  const mapDockButtonClass = 'lexcoria-map-dock-button';
-  const mapDockIconClass = 'lexcoria-map-dock-icon';
+  const mapDockButtonClass = 'legend-map-dock-button';
+  const mapDockIconClass = 'legend-map-dock-icon';
     const mapHudDock = screen === 'world_map'
       ? (
         <div className="mt-0.5 flex w-full max-w-[calc(100vw-0.7rem)] shrink-0 items-center justify-center overflow-hidden">
-          <div className="lexcoria-map-dock">
+          <div className="legend-map-dock">
             <div className="relative flex flex-nowrap items-center justify-center gap-1.5">
               <button
                 type="button"
@@ -910,7 +939,7 @@ const App: React.FC = () => {
                 className={`${mapDockButtonClass} shrink-0`}
                 aria-label="Open player profile"
               >
-                <AssetIcon name="user" className={mapDockIconClass} /><span>Profile</span>
+                <DockTile/><AssetIcon name="user" className={mapDockIconClass} /><span>Profile</span>
               </button>
               <button
                 type="button"
@@ -918,15 +947,15 @@ const App: React.FC = () => {
                 className={`${mapDockButtonClass} shrink-0`}
                 aria-label="Open achievements"
               >
-                <AssetIcon name="trophy" className={mapDockIconClass} /><span>Rewards</span>
+                <DockTile/><AssetIcon name="trophy" className={mapDockIconClass} /><span>Rewards</span>
               </button>
               <button
                 type="button"
-                onClick={goToParentDashboard}
+                onClick={IS_IOS_APP ? () => navigate('/account') : goToParentDashboard}
                 className={`${mapDockButtonClass} shrink-0`}
                 aria-label="Open parent portal"
               >
-                <AssetIcon name="doc" className={mapDockIconClass} /><span>Parent</span>
+                <DockTile/><AssetIcon name="doc" className={mapDockIconClass} /><span>Parent</span>
               </button>
               <button
                 type="button"
@@ -935,7 +964,7 @@ const App: React.FC = () => {
                 aria-label="Open Calm Grove"
                 title="Open Calm Grove"
               >
-                <TreePine className={mapDockIconClass} /><span>Calm</span>
+                <DockTile/><TreePine className={mapDockIconClass} /><span>Calm</span>
               </button>
             </div>
           </div>
@@ -944,31 +973,44 @@ const App: React.FC = () => {
     : null;
   const stageWidth = IPHONE_STAGE_WIDTH;
   const stageHeight = IPHONE_STAGE_HEIGHT;
+  const selectedAvatar = CHARACTER_AVATARS.find((avatar) => avatar.id === player.avatarId)
+    ?? CHARACTER_AVATARS.find((avatar) => avatar.id === DEFAULT_AVATAR_ID);
+  const selectedAvatarArt = selectedAvatar?.image;
   const stageStyle = {
     '--game-stage-width': `${Math.round(stageWidth * stageRenderMultiplier)}px`,
     '--game-stage-height': `${Math.round(stageHeight * stageRenderMultiplier)}px`,
     '--game-stage-scale': `${useUnboundedStageShell ? 1 : stageScale}`,
     '--question-card-scale': `${questionCardScale}`,
     '--potion-cauldron-shift': potionCauldronShift,
+    '--lexcoria-character-art': selectedAvatarArt ? `url("${selectedAvatarArt}")` : 'none',
+    '--lexcoria-character-thinking': `url("${selectedAvatar?.poses?.thinking?.[0] ?? selectedAvatarArt}")`,
+    '--lexcoria-character-victory': `url("${selectedAvatar?.poses?.victory?.[0] ?? selectedAvatarArt}")`,
   } as React.CSSProperties;
 
   return (
-    <div className="iphone-game-viewport">
-      <div className={`iphone-game-stage${useUnboundedStageShell ? ' iphone-game-stage-unbounded' : ''}`} style={stageStyle}>
+    <div className="iphone-game-viewport" data-screen-orientation={safeViewport.width > safeViewport.height ? 'landscape' : 'portrait'}>
+      <div className={`iphone-game-stage${useUnboundedStageShell ? ' iphone-game-stage-unbounded' : ''}`} style={stageStyle} data-stage-layout={useUnboundedStageShell ? 'responsive' : 'portrait'}>
         <div className="iphone-game-stage-inner">
-          <div
+          <AnimatePresence mode="wait"><PresentationScreenFrame
+            key={screen}
+            initial={{ opacity: 0, scale: screenEnterScale }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: screenExitScale }}
             data-screen-family={screenBehavior.family}
+            data-native-shell={!isStartScreen || undefined}
+            data-measured-scene={isGameplayScreen ? 'lexcoria' : undefined}
+            data-move={isGameplayScreen ? adventure.move : undefined}
+            data-primed={isGameplayScreen && adventure.streak % runLength === runLength-1 || undefined}
+            data-last-heart={isGameplayScreen && adventure.lives===1 || undefined}
+            data-active-game={isGameplayScreen ? selectedLevel?.blueprintKey : undefined}
             className={`app-viewport sat-theme-bluegold app-background-intensity ${backgroundIntensityClass} app-shell-family-${screenBehavior.family} screen-${screen.replace(/_/g, '-')} ${isGameplayScreen ? gameplayTypeClass : ''} relative w-full flex flex-col items-center overflow-hidden ${viewportShellClass}`}
           >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={screen}
-                initial={{ opacity: 0, scale: screenEnterScale }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: screenExitScale }}
+              <div
                 data-qa-root="screen"
                 data-qa-screen={screen}
                 data-qa-scrollable={screenBehavior.scrollable ? 'true' : 'false'}
+                inert={nativeBackgrounded ? true : undefined}
+                data-native-paused={nativeBackgrounded}
                 className={`app-screen-content relative z-10 flex min-h-0 w-full flex-1 justify-center pointer-events-auto ${screenBehavior.scrollable ? 'overflow-y-auto overflow-x-hidden' : 'overflow-hidden'} ${contentShellClass} ${globalDockOffsetClass}`}
                 style={screenBehavior.scrollable ? { WebkitOverflowScrolling: 'touch' } : undefined}
               >
@@ -993,7 +1035,6 @@ const App: React.FC = () => {
                   onAvatarSelect={(id) => setPlayer(prev => ({ ...prev, avatarId: id }))}
                   onAvatarConfirm={handleAvatarConfirm}
                   onGoHome={goToHome}
-                  onBackToSplash={() => setScreen('splash')}
                   onSelectIsland={handleIslandSelect}
                   onSelectLevel={handleLevelSelect}
                   onBackToIslandLevels={goToIslandLevels}
@@ -1005,31 +1046,59 @@ const App: React.FC = () => {
                   calmTokens={player.calmTokens || 0}
                   onGameplayVictory={handleGameVictory}
                   onGameplayOver={handleGameOver}
-                  onOpenShop={goToProfile}
-                  onOpenAchievements={goToAchievements}
-                  onOpenParentReport={goToParentDashboard}
                   onUpdatePlayer={handleUpdatePlayer}
                 />
 
                 {null}
-              </motion.div>
-            </AnimatePresence>
+              </div>
 
             {!isStartScreen ? (
               <UnifiedMiniGameHud
                 avatarId={player.avatarId}
+                title={isGameplayScreen ? canonicalGameTitle : 'Lexcoria'}
+                levelLabel={selectedLevel ? selectedLevel.isPractice ? 'Practice' : selectedLevel.isBoss ? 'Mock adventure' : `Level ${selectedLevel.difficultyTier ?? selectedLevel.miniGameLevel ?? 1}` : 'Adventure'}
+                isPractice={Boolean(isGameplayScreen && selectedLevel?.isPractice)}
+                assessment={Boolean(isGameplayScreen && selectedLevel?.isBoss)}
+                onHelp={isGameplayScreen ? () => {
+                  setGameplayHelpPrompt(document.querySelector('.game-screen-layout .game-question-card-copy')?.textContent?.trim() || selectedRuleSet?.summary || 'Read the mission and use the tools in the playfield.');
+                  setGameplayWorkpadOpen(false);
+                  setGameplayHelpOpen(true);
+                } : undefined}
+                onWork={isGameplayScreen && !selectedLevel?.isBoss ? () => { setGameplayHelpOpen(false); setGameplayWorkpadOpen(true); } : undefined}
                 timeLeft={globalMiniGameHudTimeLeft}
                 totalTime={GLOBAL_MINIGAME_HUD_DURATION_SECONDS}
                 lives={globalMiniGameLives}
-                streak={isGameplayScreen ? focusStreak : 0}
+                streak={isGameplayScreen ? adventure.streak : 0}
+                answerFeedback={isGameplayScreen ? answerFeedback : null}
                 hideTimer={hideShellTimer}
                 hideTopBar={screen === 'world_map' || screen === 'island_levels' || screen === 'profile' || screen === 'achievements_tracker' || screen === 'parent_dashboard'}
                 onBack={isGameplayScreen ? goToIslandLevels : handleGlobalDockBack}
                 variant={isGameplayScreen ? 'gameplay' : 'hub'}
-                showActions={!isGameplayScreen}
                 bottomContent={mapHudDock || undefined}
               />
             ) : null}
+
+            <div className="shell-overlay-host" data-shell-overlay-host />
+            <PracticeIntroPopup
+              avatarId={player.avatarId}
+              gameKey={selectedLevel?.blueprintKey}
+              open={gameplayHelpOpen && isGameplayScreen}
+              kind="help"
+              title={canonicalGameTitle || 'Your mission'}
+              body={gameplayHelpPrompt}
+              briefing={{ title: canonicalGameTitle, summary: campaignFor(selectedLevel?.blueprintKey)?.story ?? gameplayHelpPrompt, bullets: selectedRuleSet?.bullets ?? [
+                'Follow the mission instructions using the tools and choices in the playfield.',
+                'Use the main action button when you are ready to check your choice.',
+              ] }}
+              actionLabel="Back to mission"
+              onAction={() => setGameplayHelpOpen(false)}
+            />
+            <GlobalWorkpadDialog
+              open={gameplayWorkpadOpen && isGameplayScreen}
+              value={gameplayWorkpadValue}
+              onChange={setGameplayWorkpadValue}
+              onClose={() => setGameplayWorkpadOpen(false)}
+            />
 
             <DailyQuestsModal
               isOpen={showQuests}
@@ -1045,26 +1114,18 @@ const App: React.FC = () => {
             />
 
             <LevelResultsModal
+              avatarId={player.avatarId}
+              gameKey={selectedLevel?.blueprintKey}
+              islandName={selectedIsland?.name}
               isOpen={Boolean(levelResult)}
-              result={levelResult ? {
-                type: levelResult.type,
-                title: levelResult.title,
-                subtitle: levelResult.subtitle,
-                stars: levelResult.stars as 0 | 1 | 2 | 3,
-                xpGained: levelResult.xpGained,
-                bonuses: levelResult.bonuses,
-                previousLevel: levelResult.previousLevel,
-                newLevel: levelResult.newLevel,
-              previousXp: levelResult.previousXp,
-              currentXp: levelResult.currentXp,
-              xpRequiredForNextLevel: levelResult.xpRequiredForNextLevel,
-              leveledUp: levelResult.leveledUp,
-              accuracy: levelResult.accuracy,
-              timeMs: levelResult.timeMs,
-            } : null}
+              result={resultForDisplay}
               onRetry={handleRetryLevel}
               onNext={levelResult?.type === 'victory' ? handleAdvanceAfterVictory : undefined}
-              onMap={handleCloseLevelResult}
+              onClose={handleCloseLevelResult}
+              onMap={() => {
+                setLevelResult(null);
+                goToHome();
+              }}
               calmBreakLabel={levelResult?.type === 'gameover' && levelResult.wellbeingSuggested ? 'Take A Calm Break' : undefined}
               onCalmBreak={levelResult?.type === 'gameover' && levelResult.wellbeingSuggested
                 ? () => openWellbeingHub({ origin: 'post_fail', islandId: selectedIsland?.id ?? null, suggested: true })
@@ -1090,10 +1151,9 @@ const App: React.FC = () => {
 
             {null}
 
-          </div>
+          </PresentationScreenFrame></AnimatePresence>
         </div>
       </div>
-      {import.meta.env.VITE_SITE_EMBED === 'true' && !isGameplayScreen && <a className="english-site-return" href="/" aria-label="Return to SATs Legends website">← Website</a>}
     </div>
   );
 };

@@ -1,0 +1,100 @@
+/* English playfields and reading/overlay regions inside the native iOS shell. */
+.shell-overlay-host { position: absolute; z-index: 140; top: var(--shared-shell-top, 0px); bottom: var(--shared-shell-bottom, 0px); left: var(--shell-safe-left); right: var(--shell-safe-right); pointer-events: none; min-height: 0; overflow: hidden; }
+.shell-overlay-host > * { pointer-events: auto; }
+.shell-overlay-scrim { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px; overflow: hidden; background: #031123e8; }
+.shell-overlay-panel { max-width: 100%; max-height: 100%; min-height: 0; }
+.global-workpad-scrim { position: absolute; z-index: 1; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px; background: #031123e8; }
+.global-workpad-dialog { width: min(520px, 100%); max-height: 100%; overflow-y: auto; padding: 16px; touch-action: pan-y; }
+.global-workpad-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.global-workpad-heading h2 { margin: 0; font-size: 25px; }
+.global-workpad-heading button { min-height: 48px; padding: 7px 12px; font-size: 14px; }
+.global-workpad-dialog p { margin: 8px 0; font-size: 14px; line-height: 1.4; }
+.legend-workpad-label { display: block; font-size: 14px; margin: 8px 0 4px; }
+.global-workpad-dialog .working-notes-preview { display: block; width: 100%; min-height: 88px; max-height: 25dvh; overflow: auto; overflow-wrap: anywhere; white-space: pre-wrap; padding: 12px; border: 2px solid var(--legend-edge); border-radius: 12px; background: #071b37; color: white; font-size: 17px; }
+.sats-workpad-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); gap: 6px; margin-top: 10px; }
+.sats-workpad-tiles button { min-height: 48px; border: 2px solid var(--legend-edge); border-radius: 10px; background: #164a7e; color: white; font-size: 20px; }
+.sats-workpad-tiles button:nth-last-child(-n+2) { font-size: 13px; }
+.global-workpad-dialog :is(button, textarea):focus-visible { outline: 3px solid var(--legend-gold); outline-offset: 2px; }
+.adventure-landscape-source { display: none; }
+.game-screen-layout:has(> .reading-book-overlay) { position: relative; }
+.reading-book-overlay .lexcoria-book-cover-top { flex-basis: 48px; }
+.reading-book-overlay .lexcoria-book-close { width: 48px; height: 48px; }
+.reading-book-overlay .lexcoria-book-controls button { min-height: 48px; }
+.punctuation-chip-bank { grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); }
+.lexcoria-statement-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#root .screen-gameplay .punctuation-chip-bank .sats-answer-btn { height: 48px !important; min-height: 48px !important; padding: 6px !important; }
+
+@media (max-width: 340px) and (orientation: portrait) {
+  .lexcoria-connection-workspace, .lexcoria-statement-table { padding: 6px; }
+  .lexcoria-connection-headings { margin-bottom: 4px; }
+  .lexcoria-connection-column { gap: 8px; }
+}
+
+@media (orientation: landscape) and (max-height: 430px) {
+  .lexcoria-connection-workspace { padding: 2px; }
+  .lexcoria-connection-headings { display: none; }
+  .lexcoria-connection-column { gap: 2px; }
+  .lexcoria-connection-workspace > .lexcoria-paper-puzzle-status { min-height: 16px; margin-top: 2px; font-size: 11px; }
+  .lexcoria-statement-table { padding: 2px; }
+  .lexcoria-statement-headings,
+  .english-paper-puzzle-layout .game-screen-main .lexcoria-paper-puzzle-status { display: none; }
+  .lexcoria-statement-row { padding-block: 0; }
+  .lexcoria-statement-choice svg { display: none; }
+  .lexcoria-statement-choice .lexcoria-statement-label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; font-size: 16px; }
+  #root .screen-gameplay [data-game='noun_phrase_builder'] .game-screen-main > div:has(> .lexcoria-phrase-slots) { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); grid-template-rows: auto minmax(0, 1fr); gap: 4px !important; }
+  #root .screen-gameplay [data-game='noun_phrase_builder'] .lexcoria-phrase-slots { grid-column: 2; grid-row: 1; padding: 3px; gap: 3px; }
+  #root .screen-gameplay [data-game='noun_phrase_builder'] .game-screen-main > div > .grid.grid-cols-2 { grid-column: 2; grid-row: 2; }
+  #root .screen-gameplay [data-game='noun_phrase_builder'] .game-question-card { grid-column: 1; grid-row: 1 / -1; }
+  #root .screen-gameplay [data-game='noun_phrase_builder'] .game-question-card-title-strip { display: none; }
+}
+
+@media (orientation: portrait) and (max-height: 560px) {
+  #root .screen-gameplay .english-dictation-layout .game-question-card-title-strip { display: none; }
+  #root .screen-gameplay .revision-dictation-bench { grid-template-columns: minmax(0, 1fr) 116px; gap: 4px; padding: 4px; }
+  #root .screen-gameplay .revision-dictation-bench > .revision-answer-label { grid-column: 1; grid-row: 2 / 4; justify-content: center; }
+  #root .screen-gameplay .revision-dictation-bench > .revision-listen { grid-column: 2; grid-row: 2; height: 48px !important; min-height: 48px !important; }
+  #root .screen-gameplay .revision-dictation-bench > .revision-reader-toggle { grid-column: 2; grid-row: 3; min-height: 48px; max-width: none; }
+  #root .screen-gameplay .revision-dictation-bench > .revision-rule-label,
+  #root .screen-gameplay .revision-dictation-bench > .adventure-spelling-runes { display: none; }
+}
+
+@media (max-width: 360px), (max-height: 540px) {
+  .iphone-game-stage { --legend-label-size: 14px; --legend-body-size: 17px; --legend-question-size: 19px; }
+  .global-workpad-dialog { padding: 12px; }
+}
+
+@media (max-width: 600px) and (max-height: 650px) {
+  #root .screen-gameplay .game-screen-layout > .game-screen-top { padding-top: 0 !important; }
+  #root .screen-gameplay .game-question-card-inner { gap: 3px; }
+  #root .screen-gameplay .adventure-workbench-heading { display: none; }
+  #root .screen-gameplay .adventure-workbench { padding: 8px; }
+  #root .screen-gameplay .adventure-board-status { margin-top: 5px; min-height: 24px; font-size: 10px; }
+  #root .screen-gameplay .adventure-letter-preview { padding: 7px 28px 7px 8px; }
+  #root .screen-gameplay .adventure-letter-preview > p { font-size: var(--legend-body-size); line-height: 1.25; }
+  #root .screen-gameplay [data-game='story_sequencer'] .lexcoria-draggable-choice { min-height: 48px !important; padding: 6px !important; }
+  #root .screen-gameplay [data-game='story_sequencer'] .lexcoria-draggable-choice > .flex { display: none; }
+  #root .screen-gameplay [data-game='story_sequencer'] .lexcoria-draggable-choice > .text-base { margin-top: 0; font-size: var(--legend-body-size) !important; line-height: 1.2; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  #root .screen-gameplay [data-game='story_sequencer'] .game-question-card { padding: 4px 8px !important; }
+  #root .screen-gameplay [data-game='story_sequencer'] .game-question-card-inner { gap: 3px; }
+  #root .screen-gameplay [data-game='story_sequencer'] .game-question-card-copy .space-y-2 > :first-child { display: none; }
+  #root .screen-gameplay .game-screen-layout:not(.detective-quote-layout) .game-screen-main > div:has(> .lexcoria-book-launch):has(> .game-question-card):not(:has(> .grid.grid-cols-2)) { display: grid; grid-template-columns: minmax(100px, .6fr) minmax(0, 1.4fr); grid-template-rows: minmax(0, 1fr); align-items: center; gap: 8px; }
+  #root .screen-gameplay .game-screen-layout:not(.detective-quote-layout) .game-screen-main > div:has(> .lexcoria-book-launch):not(.revision-assessment-main, :has(> .grid.grid-cols-2)) > .lexcoria-book-launch { grid-column: 1; grid-row: 1; }
+  #root .screen-gameplay .game-screen-layout:not(.detective-quote-layout) .game-screen-main > div:has(> .lexcoria-book-launch):not(:has(> .grid.grid-cols-2)) > .game-question-card { grid-column: 2; grid-row: 1; }
+  #root .screen-gameplay .game-screen-layout:has(> .game-screen-top) { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); grid-template-rows: minmax(0, 1fr) 48px; gap: 8px !important; }
+  #root .screen-gameplay .game-screen-layout:has(> .game-screen-top) > .game-screen-top { grid-column: 1; grid-row: 1; align-self: start; min-width: 0; max-height: none; }
+  #root .screen-gameplay .game-screen-layout:has(> .game-screen-top) > .game-screen-main { grid-column: 2; grid-row: 1; width: 100%; height: 100%; min-width: 0; }
+  #root .screen-gameplay .game-screen-layout:has(> .game-screen-top) > .game-screen-bottom { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
+  #root .screen-gameplay .adventure-main[data-adventure-kind='order'] .adventure-source-sentence { display: none; }
+  #root .screen-gameplay .word-class-drop-zone { min-height: 72px; padding: 2px 3px; gap: 1px; border-top-width: 2px; }
+  #root .screen-gameplay .word-class-drop-zone > strong { line-height: 1.2; }
+  #root .screen-gameplay .adventure-workbench-heading { display: none; }
+  #root .screen-gameplay .adventure-main[data-adventure-kind='repair'] .adventure-token-bank { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #root .screen-gameplay .adventure-main[data-adventure-kind='repair'] .adventure-token { font-size: var(--legend-body-size); }
+  .adventure-landscape-source { display: block; margin-top: 8px; color: var(--legend-gold); font-size: var(--legend-body-size); line-height: 1.25; }
+  #root .screen-gameplay .adventure-main[data-adventure-kind='sort'] :is(.adventure-workbench-heading, .adventure-source-sentence) { display: none; }
+  #root .screen-gameplay .adventure-main[data-adventure-kind='sort'] .adventure-board-status { min-height: 14px; margin-top: 2px; font-size: 10px; line-height: 1.2; }
+  #root .screen-gameplay .adventure-main[data-adventure-kind='sort'] .adventure-workbench { padding: 2px 5px; }
+}

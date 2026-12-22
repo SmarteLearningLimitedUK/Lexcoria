@@ -1,0 +1,75 @@
+.passage-quote-picker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  max-height: 100%;
+  margin-top: 0;
+  color: #fff3d6;
+}
+
+.revision-assessment-main > .passage-quote-picker {
+  flex: 1 1 auto;
+}
+
+.passage-quote-picker > p { margin: 0; font-size: 14px; line-height: 1.2; }
+.passage-quote-words {
+  --quote-target: 48px;
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 4px 2px;
+  min-height: 0;
+  padding: 2px 5px;
+  border-radius: 6px;
+  background: linear-gradient(115deg, #f0dcb0, #fff1d0 18%, #f7e4bc);
+  color: var(--parchment-ink);
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-padding-block: 2px;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+.passage-quote-words::-webkit-scrollbar { display: none; }
+
+/* The indicator occupies the margin beside the parchment. It cannot
+   cover a word or intercept a tap while the pupil chooses a quote. */
+.passage-quote-picker[data-scrollable]::after {
+  content: '';
+  position: absolute;
+  top: var(--marker-top);
+  right: 3px;
+  height: var(--marker-height);
+  width: 3px;
+  border-radius: 3px;
+  background: #ffda82;
+  pointer-events: none;
+}
+
+.passage-quote-picker .passage-quote-words button {
+  min-width: var(--quote-target);
+  scroll-snap-align: start;
+  height: var(--quote-line, var(--quote-target));
+  min-height: var(--quote-target);
+  padding: 3px 5px;
+  border: 0;
+  border-radius: 3px;
+  color: inherit;
+  background: transparent;
+  font-family: var(--font-inscription);
+  font-size: 16px;
+  line-height: 1.15;
+  touch-action: manipulation;
+}
+
+.passage-quote-words button[aria-pressed='true'] {
+  background: #e8b74e54;
+  color: var(--parchment-ink-accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.passage-quote-words button:focus-visible { outline: 2px solid #725022; outline-offset: -3px; }

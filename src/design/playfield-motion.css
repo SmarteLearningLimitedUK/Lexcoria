@@ -1,0 +1,188 @@
+#root .screen-gameplay .punctuation-adventure-layout [data-punctuation-value].sats-answer-btn--selected {
+  border-color: #ffe0a4 !important;
+  box-shadow: inset 0 0 0 2px #ffdc9f76, inset 0 0 17px #ffcb8466, 0 3px #51374c !important;
+}
+
+.punctuation-adventure-layout .english-phantom-encounter--hit .english-phantom-details {
+  border-color: #ffd695;
+}
+
+.punctuation-adventure-layout .english-phantom-encounter--miss .english-phantom-details {
+  border-color: #ffb2a6;
+}
+
+.punctuation-mark-flight { display: none; }
+
+.grammar-adventure-main:has(.manuscript-choices .sats-answer-btn--selected) .manuscript-book,
+.variety-main--surgery:has(.mission-diagnosis-board .sats-answer-btn--selected) .mission-diagnosis-board,
+.variety-main--circuit .mission-circuit-node:has(.mission-socket.sats-answer-btn--selected),
+.variety-main--summit:has(.mission-pack-slot.sats-answer-btn--selected) .mission-backpack,
+.clause-construction-main .clause-plan-drop[data-filled='true'][data-outcome='waiting'],
+.adventure-order-track[data-vault-state='loading'],
+.lexcoria-phrase-slots:has(.lexcoria-phrase-slot.sats-answer-btn--selected),
+.lexcoria-sequence-rail:has(.lexcoria-sequence-slot--filled),
+.lexcoria-statement-row:has(.lexcoria-statement-choice[aria-pressed='true']) {
+  outline: 1px solid #f6cf90;
+  outline-offset: -3px;
+}
+
+[data-game='punctuation_mastery']:has(.punctuation-chip-bank .sats-answer-btn--selected, .revision-written-input:focus) .setpiece-scenery-prop,
+[data-game='text_detective']:has([data-drag-stage] .lexcoria-draggable-choice.sats-answer-btn--selected) .setpiece-scenery-prop,
+[data-game='evidence_hunter']:has(.lexcoria-book-mark-count) .setpiece-scenery-prop,
+.royal-mail-scene[data-ready='true'] .royal-mail-outbox,
+.word-class-drop-zone[data-loaded='true'] .word-class-tower-art,
+[data-game='spellbound_forge']:has([data-forge-state='ready']) .lexcoria-forge-prop {
+  filter: drop-shadow(0 4px 3px #101b2796) drop-shadow(0 0 5px #ffc982ab) brightness(1.13);
+}
+
+.reading-mission-main:is([data-mission-step='evidence'], [data-mission-step='comparison'], [data-mission-step='reject'])
+  .reading-mission-scene:is([data-kind='inference'], [data-kind='author'], [data-kind='compare'])[data-outcome='playing']::before {
+  filter: drop-shadow(0 4px 4px #06192480) drop-shadow(0 0 5px #87e3ddb0);
+}
+
+[data-game='tense_trials'] .tense-battle-scene[data-time='past']::before { transform: rotate(-9deg); }
+[data-game='tense_trials'] .tense-battle-scene[data-time='future']::before { transform: rotate(9deg); }
+
+.variety-main--runes:has(.mission-memory-card.sats-answer-btn--correct) .variety-objective::before {
+  filter: drop-shadow(0 4px 4px #091f17d1) drop-shadow(0 0 7px #94e5aeaf);
+}
+
+.variety-main--summit:has(.mission-pack-slot.sats-answer-btn--selected) .variety-ledge {
+  background: linear-gradient(#fff3c9 0 2px, #c2b486 3px 5px, #56677b 6px);
+}
+
+[data-game='trial_of_reading'] .english-passage-line--marked,
+[data-game='evidence_hunter'] .reading-scroll-panel .sats-answer-btn--selected {
+  box-shadow: inset 4px 0 #9b6238;
+}
+
+[data-game='trial_of_gps'] .revision-paper-options:has([aria-pressed='true']),
+[data-game='trial_of_reading'] .revision-paper-options:has([aria-pressed='true']) {
+  outline: 1px solid #f6cf90;
+  outline-offset: -3px;
+}
+
+.evidence-verdict-layout:has(.evidence-verdict-options [aria-pressed='true']) .reading-mission-scene:not([data-outcome='miss']) > svg {
+  border-color: #fff0ba;
+  filter: brightness(1.26);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .punctuation-mark-flight {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid #fff3c1;
+    border-radius: 50%;
+    color: #3a2242;
+    background: radial-gradient(circle at 40% 37%, #fff3cf 35%, #f7ba5d 90%);
+    box-shadow: 0 0 10px #ffce83c2;
+    font: 800 18px/1 'Fredoka Variable', sans-serif;
+    pointer-events: none;
+    animation: punctuation-mark-arrive 330ms cubic-bezier(.28,.65,.54,1) both;
+  }
+
+  #root .screen-gameplay .punctuation-adventure-layout .english-phantom-encounter--hit .english-phantom-portrait img {
+    transform-origin: center;
+    animation: punctuation-phantom-recoil 475ms 330ms cubic-bezier(.18,.66,.32,1) both;
+  }
+
+  #root .screen-gameplay .punctuation-adventure-layout .english-phantom-encounter--hit .english-phantom-health > div {
+    transition-delay: 330ms;
+    transition-duration: 320ms;
+  }
+
+  .punctuation-adventure-layout:has(.english-phantom-encounter--hit) .manuscript-guide .legend-action-hero {
+    animation: playfield-bow-nod 410ms ease-out;
+  }
+
+  [data-game='tense_trials'] .tense-battle-scene::before {
+    transition: transform 280ms cubic-bezier(.27,.72,.32,1);
+  }
+
+  .grammar-adventure-main[data-result='success'] .manuscript-book-heading > svg:last-child,
+  .variety-main--surgery[data-result='correct'] .surgery-stitch-tool,
+  [data-game='punctuation_mastery']:has(.sats-answer-btn--correct) .setpiece-scenery-prop,
+  [data-game='text_detective']:has(.sats-answer-btn--correct) .setpiece-scenery-prop,
+  [data-game='spellbound_forge']:has([data-forge-state='forged']) .lexcoria-forge-prop,
+  .royal-mail-scene[data-outcome='sent'] .royal-mail-outbox {
+    animation: playfield-metal-strike 420ms ease-out both;
+  }
+
+  [data-game='tense_trials'] .tense-battle-scene[data-outcome='success']::before,
+  [data-game='inference_island'] .reading-mission-scene[data-outcome='success']::before,
+  [data-game='author_intent_arena'] .reading-mission-scene[data-outcome='success']::before,
+  [data-game='compare_contrast_canyon'] .reading-mission-scene[data-outcome='success']::before,
+  .variety-main--circuit[data-result='correct'] .variety-objective::before {
+    animation: playfield-object-charge 550ms ease-out both;
+  }
+
+  .reading-mission-scene[data-kind='compare'][data-outcome='success']::before {
+    animation-name: playfield-bridge-join;
+  }
+
+  .variety-main--runes .mission-memory-card[data-face-up='true'] .mission-revealed-rune,
+  .variety-main--summit .mission-pack-slot.sats-answer-btn--selected svg,
+  .adventure-order-slot.is-filled > span,
+  .lexcoria-phrase-slot.sats-answer-btn--selected > strong,
+  .lexcoria-sequence-slot--filled > small,
+  .word-class-drop-zone[data-loaded='true'] .word-class-tower-art,
+  .clause-plan-drop[data-filled='true'] > svg {
+    animation: playfield-seat-piece 270ms cubic-bezier(.26,.68,.32,1) both;
+  }
+
+  .english-assessment-layout .lexcoria-book-open:active,
+  .lexcoria-statement-choice[aria-pressed='true'],
+  [data-game='evidence_hunter'] .reading-scroll-panel .sats-answer-btn--selected,
+  .english-passage-line--marked {
+    animation: playfield-ink-settle 280ms ease-out both;
+  }
+
+  @keyframes punctuation-mark-arrive {
+    0% { opacity: .4; transform: translate(-50%,-50%) scale(.5); }
+    21% { opacity: 1; }
+    84% { opacity: 1; }
+    100% { opacity: 0; transform: translate(calc(var(--cast-x) - 50%),calc(var(--cast-y) - 50%)) scale(.76); }
+  }
+
+  @keyframes punctuation-phantom-recoil {
+    0%, 100% { transform: none; }
+    27% { transform: translate(6%, -5%) rotate(7deg) scale(.94,1.04); filter: drop-shadow(0 2px 5px #00101bb4) brightness(1.38); }
+    61% { transform: translate(-2%, 1%) rotate(-3deg); }
+  }
+
+  @keyframes playfield-bow-nod {
+    0%, 100% { transform: none; }
+    28% { transform: rotate(-4deg) scale(.97,1.03); }
+    56% { transform: rotate(3deg) scale(1.03,.97); }
+  }
+
+  @keyframes playfield-metal-strike {
+    0%,100% { opacity: 1; transform: none; }
+    30% { transform: scale(.96,1.04); filter: brightness(1.4) drop-shadow(0 0 6px #ffbe7d); }
+    62% { transform: scale(1.025,.98); }
+  }
+
+  @keyframes playfield-object-charge {
+    0%,100% { opacity: 1; }
+    34% { filter: brightness(1.32) drop-shadow(0 0 8px #b8f3d2c0); }
+  }
+
+  @keyframes playfield-bridge-join {
+    0% { transform: scaleX(.88); }
+    48% { transform: scaleX(1.02); filter: brightness(1.25) drop-shadow(0 0 7px #fae0a7); }
+    100% { transform: none; }
+  }
+
+  @keyframes playfield-seat-piece {
+    0% { translate: 0 -3px; opacity: .7; }
+    100% { translate: none; opacity: 1; }
+  }
+
+  @keyframes playfield-ink-settle {
+    from { filter: brightness(1.17); }
+    to { filter: none; }
+  }
+}

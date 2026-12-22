@@ -1,70 +1,42 @@
 .iphone-game-viewport { background: #062e38; }
 .app-viewport.sat-theme-bluegold {
-  --sat-blue-950: #082d36;
-  --sat-blue-900: #0f3c4a;
-  --sat-blue-800: #155565;
-  --sat-blue-700: #1e7788;
-  --sat-gold-300: #ffc9ad;
-  --sat-gold-400: #ffa975;
-  --sat-gold-500: #ed855b;
+  --sat-blue-950: #071d42;
+  --sat-blue-900: #0b3264;
+  --sat-blue-800: #11599a;
+  --sat-blue-700: #1689c8;
+  --sat-gold-300: #fff1a0;
+  --sat-gold-400: #ffd04c;
+  --sat-gold-500: #f6a318;
   --sat-ink: #1e2931;
-  --sat-surface: #124755;
-  --sat-surface-dark: #092d3b;
-  --sat-button-primary-skin: linear-gradient(160deg,#ffddba,#ffb587 48%,#f08a66);
-  --sat-button-secondary-skin: linear-gradient(160deg,#397d9d,#245975 52%,#164662);
+  --sat-surface: #0e5377;
+  --sat-surface-dark: #082d53;
+  --sat-button-primary-skin: linear-gradient(160deg,#fff1a0,#ffc93e 48%,#f4a11b);
+  --sat-button-secondary-skin: linear-gradient(160deg,#309cda,#176baa 52%,#104981);
   --sat-button-success-skin: linear-gradient(160deg,#baf4d9,#73d5b1 55%,#37ac89);
-  --sat-button-accent-skin: linear-gradient(160deg,#49a3a5,#1a697b);
-  --sat-button-cta-skin: linear-gradient(160deg,#ffddba,#ffb587 48%,#f08a66);
+  --sat-button-accent-skin: linear-gradient(160deg,#39c9d8,#1879b6);
+  --sat-button-cta-skin: linear-gradient(160deg,#fff1a0,#ffc93e 48%,#f4a11b);
 }
 
-#root .app-viewport.sat-theme-bluegold :is(.licensed-board-frame,.licensed-overlay-card,.licensed-game-card,.licensed-game-card-dark,.mission-panel-shell,.shared-game-interaction-panel,.aaa-objective-shell) {
-  border: 2px solid #75bead99 !important;
-  border-radius: 18px !important;
-  background: linear-gradient(145deg,#195363,#0c3546 62%,#092a38) !important;
-  box-shadow: inset 0 2px #ffffff27,0 9px 24px #041d2a66 !important;
-  color: #f1fcf8 !important;
-}
-#root .app-viewport.sat-theme-bluegold :is(.ui-button-primary,.ui-action-button,.game-button-primary,.licensed-submit-button,.mission-action-btn-primary) {
-  min-height: 48px !important;
-  border: 2px solid #cf7659 !important;
-  border-radius: 14px !important;
-  background: var(--sat-button-primary-skin) !important;
-  box-shadow: inset 0 2px #fff3df,0 4px #954d40,0 8px 18px #071f2966 !important;
-  color: #2f2728 !important;
-  font-weight: 700;
-}
-#root .app-viewport.sat-theme-bluegold :is(.ui-button-secondary,.game-button-secondary,.licensed-answer-button,.mission-action-btn-secondary,.ui-icon-button,.ui-close-button) {
-  min-height: 44px !important;
-  border: 2px solid #83c3c7 !important;
-  border-radius: 14px !important;
-  background: var(--sat-button-secondary-skin) !important;
-  box-shadow: inset 0 2px #ffffff30,0 3px #0b344b !important;
-  color: #f4fcfc !important;
-}
-#root .app-viewport.sat-theme-bluegold .screen-gameplay .game-question-card,
-#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-question-card {
-  border: 2px solid #80c9bd !important;
-  border-radius: 18px !important;
-  background: linear-gradient(145deg,#1b5966,#103c4e 65%,#0a3142) !important;
-  box-shadow: inset 0 2px #ffffff24,0 8px 22px #041b2980 !important;
-  color: #f5fcf8 !important;
-}
-.sat-theme-bluegold .game-question-card-shell { display: none; }
-.sat-theme-bluegold .game-question-card-title-strip { background: none !important; min-height: 0; }
-.sat-theme-bluegold .game-question-card .question-title { color: #a9f0d2 !important; }
-.sat-theme-bluegold .game-question-card .question-subtitle { color: #dcf9ee !important; }
 .sat-theme-bluegold .game-question-card-copy { line-height: 1.32; overflow-wrap: anywhere; }
 
 #root .app-viewport.sat-theme-bluegold .sats-answer-btn {
   display: flex; flex-direction: column; justify-content: center;
   min-width: 0; min-height: 48px; height: 100%;
-  border: 2px solid #80c3ed !important; border-radius: 14px !important;
-  background: linear-gradient(160deg,#398bd0,#226aa8 52%,#184f86) !important;
-  box-shadow: inset 0 2px #ffffff39,0 4px #103d6d !important;
+  border: 2px solid #90ddff !important; border-radius: 14px !important;
+  background: linear-gradient(160deg,#319de5,#1774c4 52%,#124b98) !important;
+  box-shadow: inset 0 2px #ffffff59,0 4px #08376e !important;
   color: #fff !important; padding: clamp(7px,1.4vh,12px) clamp(9px,2vw,14px);
   overflow-wrap: anywhere; text-align: left;
 }
-#root .app-viewport.sat-theme-bluegold .sats-answer-btn--selected { border-color: #ffe6a2 !important; background: linear-gradient(160deg,#ffedb9,#ffd268 54%,#f5b947) !important; color: #34280e !important; }
+#root .app-viewport.sat-theme-bluegold .game-screen-main .sats-answer-btn.inline-flex {
+  display: inline-flex;
+  flex-direction: row;
+  width: auto;
+  height: 48px;
+  vertical-align: middle;
+  text-align: center;
+}
+#root .app-viewport.sat-theme-bluegold .sats-answer-btn--selected { border-color: #fff4a9 !important; background: linear-gradient(160deg,#fff3a2,#ffd044 54%,#f3a51b) !important; color: #34280e !important; }
 #root .app-viewport.sat-theme-bluegold .sats-answer-btn--correct { border-color: #b6ffd5 !important; background: linear-gradient(160deg,#bbf5cc,#65d89b 55%,#2ca976) !important; color: #103826 !important; }
 #root .app-viewport.sat-theme-bluegold .sats-answer-btn--incorrect { border-color: #ffb8b8 !important; background: linear-gradient(160deg,#ff9fa5,#ef5a6a 55%,#c33855) !important; color: #fff !important; }
 #root .app-viewport.sat-theme-bluegold :is(.sats-answer-btn--selected,.sats-answer-btn--correct) :is(div,span) { color: inherit !important; }
@@ -74,12 +46,12 @@
 .screen-gameplay .english-game-layout { gap: clamp(5px,1vh,9px) !important; }
 .screen-gameplay .english-game-layout .game-screen-top { flex: 0 0 auto; max-height: 38%; }
 .screen-gameplay .english-game-layout .game-question-card { padding: clamp(8px,1.2vh,12px) clamp(10px,2vw,16px) !important; text-align: left; transform: none; }
-.screen-gameplay .english-game-layout .game-question-card :is(.text-base,.text-lg) { font-size: clamp(14px,2.1vh,18px); line-height: 1.3; }
+.screen-gameplay .english-game-layout .game-question-card :is(.text-base,.text-lg) { font-size: var(--legend-body-size); line-height: 1.3; }
 .screen-gameplay .english-game-layout .game-screen-main { flex: 1 1 auto; min-height: 0; }
 .screen-gameplay .english-game-layout .game-screen-main > div { min-height: 0; }
 .screen-gameplay .english-game-layout .game-screen-main .grid.grid-cols-2 { flex: 1 1 auto; min-height: 0; grid-template-rows: repeat(2,minmax(0,1fr)); align-content: stretch; }
 .screen-gameplay .game-screen-layout .game-screen-main > div > .grid.grid-cols-2 { flex: 1 1 auto; min-height: 0; grid-template-rows: repeat(2,minmax(0,1fr)); align-content: stretch; }
-.screen-gameplay .english-game-layout .sats-answer-btn :is(.text-lg,.text-xl) { font-size: clamp(13px,2.2vh,18px); line-height: 1.2; }
+.screen-gameplay .english-game-layout .sats-answer-btn :is(.text-lg,.text-xl) { font-size: var(--legend-body-size); line-height: 1.2; }
 .screen-gameplay .english-game-layout .game-screen-bottom { flex: 0 0 auto; min-height: 48px; margin-top: 0; }
 .screen-gameplay .english-game-layout .game-screen-bottom button { min-height: 48px !important; height: clamp(48px,7vh,58px) !important; }
 .screen-gameplay .english-reading-layout .game-question-card { flex: 0 0 auto; }
@@ -115,21 +87,11 @@
 }
 .sat-theme-bluegold.screen-gameplay .game-shell-contract { position: relative; z-index: 1; }
 
-.english-focus-hud { height: clamp(40px,10vw,54px); }
-.english-focus-hud-icon { color: #ffd6a2; filter: drop-shadow(0 0 6px #ffab7590); }
-.english-focus-hud-value { animation: english-focus-pop 220ms ease-out; }
-.english-focus-hud-pips span { width: 5px; height: 13px; border-radius: 3px; background: #85bbb777; box-shadow: inset 0 1px #ffffff35; }
-.english-focus-hud-pips span.is-charged { background: linear-gradient(#ffe1b2,#ee936f); box-shadow: 0 0 7px #ffa67988; }
-
-#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-question-card {
-  background: radial-gradient(ellipse at 94% 0%,#98f7d521,transparent 44%),linear-gradient(145deg,#1b5966,#103c4e 65%,#0a3142) !important;
-  box-shadow: inset 3px 0 #9de9d0,inset 0 2px #ffffff24,0 8px 22px #041b2980 !important;
-}
 #root .app-viewport.sat-theme-bluegold .sats-answer-btn {
   transition: background 160ms ease,box-shadow 160ms ease,filter 160ms ease,transform 160ms ease;
   touch-action: manipulation;
 }
-#root .app-viewport.sat-theme-bluegold .sats-answer-btn:not(:disabled):active { transform: scale(.985); }
+#root .app-viewport.sat-theme-bluegold .sats-answer-btn:not(:disabled):active { filter: brightness(1.18); }
 #root .app-viewport.sat-theme-bluegold .sats-answer-btn--selected { box-shadow: inset 0 2px #fff8da,0 0 0 2px #ffdc8680,0 6px 18px #f6af564a !important; }
 #root .app-viewport.sat-theme-bluegold .sats-answer-btn--correct { opacity: 1 !important; animation: english-answer-success 400ms ease-out; }
 #root .app-viewport.sat-theme-bluegold .sats-answer-btn--incorrect { opacity: 1 !important; animation: english-answer-error 360ms ease-out; }
@@ -169,6 +131,8 @@
 .english-phantom-health > div { height: 100%; border-radius: inherit; background: linear-gradient(90deg,#f49c74,#f8c68c 55%,#f8e2ab); box-shadow: inset 0 2px #ffffff70,0 0 10px #ffae77; transition: width 500ms cubic-bezier(.2,.8,.2,1); }
 .english-phantom-caption { min-height: 23px; margin-top: 5px; color: #bce8df; font-size: clamp(10px,2.4vw,12px); font-weight: 700; line-height: 1.1; }
 .english-punctuation-playfield .english-punctuation-sentence { display: flex; flex: 1 1 56%; min-height: 156px; flex-direction: column; overflow: hidden; }
+.screen-gameplay .english-punctuation-playfield { gap: 8px !important; }
+.screen-gameplay .english-punctuation-playfield > .game-question-card { flex-shrink: 0; }
 .english-punctuation-instruction { color: #a9f0d2; font-size: 10px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
 .english-punctuation-line { width: 100%; margin-block: auto; overflow-wrap: anywhere; font-size: clamp(17px,4.5vw,21px); line-height: 1.55; }
 #root .app-viewport.sat-theme-bluegold .english-punctuation-line .sats-answer-btn { display: inline-flex !important; width: auto !important; height: 48px !important; max-height: 48px; vertical-align: middle; font-size: clamp(17px,4.5vw,21px) !important; }
@@ -188,10 +152,91 @@
 .screen-island-levels .premium-page-root { background: #082e3a !important; }
 .screen-island-levels .premium-page-root h1 { color: #f7fff8; }
 .screen-island-levels .premium-page-root .text-cyan-100 { color: #d9faed !important; }
-
-.screen-gameplay .unified-minigame-hud-enabled {
-  --shared-minigame-reserved-bottom: max(5px, env(safe-area-inset-bottom));
+.lexcoria-avatar-name {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 19%;
+  z-index: 15;
+  color: #ffd5b1;
+  font-family: 'Baloo 2', 'Fredoka', sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: 0 3px 12px #062a39;
+  pointer-events: none;
 }
+@media (orientation: landscape) and (max-height: 520px) {
+  .lexcoria-avatar-name { bottom: 28%; }
+}
+.lexcoria-island-root { isolation: isolate; }
+#root .app-viewport.sat-theme-bluegold .lexcoria-island-root > .lexcoria-island-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-position: center;
+  background-size: cover;
+  opacity: .22;
+  pointer-events: none;
+}
+.lexcoria-island-root::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(#0b3c4655, #082c3dee 78%);
+  pointer-events: none;
+}
+.lexcoria-island-header h1 { font-size: clamp(20px, 5vw, 27px); line-height: 1.1; }
+.lexcoria-island-category { color: #a3d9cf; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.lexcoria-next-mission {
+  border: 2px solid #f2bd94;
+  background: linear-gradient(140deg, #285b64, #123d4b);
+  box-shadow: inset 0 2px #ffffff30, 0 8px 24px #041d2a66;
+}
+.lexcoria-next-eyebrow { color: #ffdab9; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.lexcoria-next-title { line-height: 1.2; overflow-wrap: anywhere; }
+.lexcoria-island-group[data-next='true'] { border-color: #f2bd94 !important; }
+.lexcoria-island-group { border: 2px solid #62b9ca; background: linear-gradient(145deg,#155d72,#0d4157); box-shadow: inset 0 1px #ffffff30,0 7px 18px #031e2f80; color: #f5fffc; }
+.lexcoria-island-group[data-availability='next'] { background: linear-gradient(145deg,#266879,#175065); box-shadow: inset 0 1px #fff3c14d,0 0 18px #f2c36d38; }
+.lexcoria-island-group[data-availability='locked'] { border-color: #7b9dab; background: linear-gradient(145deg,#294857,#1e3d4b); }
+.lexcoria-island-group[data-availability='completed'] { border-color: #86d8ae; }
+.lexcoria-island-group:hover { filter: brightness(1.08); }
+.lexcoria-island-game-name { overflow-wrap: anywhere; line-height: 1.2; }
+.lexcoria-island-availability { display: inline-flex; min-width: 65px; min-height: 27px; flex: 0 0 auto; align-items: center; justify-content: center; padding: 3px 6px; border: 1px solid #b5efdf; border-radius: 999px; background: #b9f6da; color: #164a3b; font-size: 10px; font-weight: 900; line-height: 1; text-align: center; text-transform: uppercase; }
+.lexcoria-island-availability--next { border-color: #fff1a7; background: #ffdf70; color: #64400b; }
+.lexcoria-island-availability--completed { border-color: #9fe9c5; background: #3a9875; color: #f2fff7; }
+.lexcoria-island-availability--locked { border-color: #b0c6cf; background: #405b6a; color: #eff6f9; }
+.lexcoria-island-expand { font-size: 17px; line-height: 1; }
+@media (max-width: 359px) {
+  .lexcoria-island-header { display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 6px 8px; }
+  .lexcoria-island-header > button { grid-column: 1; grid-row: 1; }
+  .lexcoria-island-header > div:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  .lexcoria-island-header > div:last-child { grid-column: 2; grid-row: 1; justify-self: end; }
+}
+.lexcoria-profile { color: #f2fff9; font-family: 'Fredoka', sans-serif; }
+.lexcoria-profile-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 2px solid #88ccbb;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #1a5963, #0b3444);
+  box-shadow: inset 0 2px #ffffff29, 0 10px 26px #031c2d80;
+  text-align: center;
+}
+.lexcoria-profile-portrait { width: 100px; height: 110px; flex-shrink: 0; object-fit: contain; filter: drop-shadow(0 5px 7px #021923); }
+.lexcoria-profile-heading { margin: 6px 0; font-family: 'Baloo 2', 'Fredoka', sans-serif; font-size: 28px; line-height: 1.1; overflow-wrap: anywhere; }
+.lexcoria-profile-label { color: #a6e2d3; font-size: 14px; font-weight: 700; }
+.lexcoria-profile-copy { margin: 0; color: #d8f0e9; font-size: 16px; line-height: 1.4; }
+.lexcoria-profile-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.lexcoria-profile-stat { min-width: 0; padding: 10px; border: 1px solid #8ad1c16b; border-radius: 14px; background: #113d4c; }
+.lexcoria-profile-stat strong { display: block; color: #f4fff9; font-size: 24px; overflow-wrap: anywhere; }
+.lexcoria-profile-achievements { display: grid; gap: 10px; }
+.lexcoria-profile-achievement { display: flex; gap: 12px; padding: 14px; border: 1px solid #8ad1c15e; border-radius: 12px; background: #103847; }
+.lexcoria-profile-achievement h3 { margin: 0 0 4px; color: #f4fff9; font-size: 19px; }
+
 .screen-gameplay .game-screen-layout .game-screen-bottom { min-height: 48px; }
 .screen-gameplay .game-screen-layout .game-screen-bottom > div { display: flex; flex-direction: row !important; gap: 8px; }
 .screen-gameplay .game-screen-layout .game-screen-bottom button:first-child { flex: 1 1 auto; width: auto !important; min-width: 0; }
@@ -279,13 +324,33 @@
   .screen-gameplay .english-punctuation-playfield > .english-phantom-encounter { grid-column: 1; grid-row: 2; min-height: 0; }
   .screen-gameplay .english-punctuation-playfield > .english-punctuation-sentence { grid-column: 2; grid-row: 1 / -1; min-height: 0; }
   .screen-gameplay .english-punctuation-playfield > :not(.game-question-card, .english-phantom-encounter, .english-punctuation-sentence) { grid-column: 1; grid-row: 3; }
+  .screen-gameplay .english-punctuation-mastery-playfield {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: clamp(5px, 1vw, 14px);
+  }
+  .screen-gameplay .english-punctuation-mastery-playfield > .game-question-card { grid-column: 1; grid-row: 1; align-self: start; }
+  .screen-gameplay .english-punctuation-mastery-playfield > div:nth-child(2) { grid-column: 2; grid-row: 1 / -1; align-self: start; }
+  .screen-gameplay .english-punctuation-mastery-playfield > div:nth-child(3) { grid-column: 1; grid-row: 2; }
+  .screen-gameplay .english-gps-paper-playfield:not(:has(> .grid.grid-cols-2)) {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: clamp(5px, 1vw, 14px);
+  }
+  .screen-gameplay .english-gps-paper-playfield:not(:has(> .grid.grid-cols-2)) > .game-question-card { grid-column: 1; grid-row: 1; align-self: start; }
+  .screen-gameplay .english-gps-paper-playfield:not(:has(> .grid.grid-cols-2)) > div:nth-child(2) { grid-column: 2; grid-row: 1 / -1; align-self: start; }
+  .screen-gameplay .english-gps-paper-playfield:not(:has(> .grid.grid-cols-2)) > div:nth-child(3) { grid-column: 1; grid-row: 2; }
 }
 @media (min-width: 600px) and (orientation: landscape) and (max-height: 520px) {
   .screen-gameplay .game-screen-layout { padding: 6px; border-radius: 12px; }
   .screen-gameplay .game-screen-layout .game-question-card { padding: 6px 9px !important; }
-  .screen-gameplay .game-screen-layout .game-question-card :is(.text-base, .text-lg) { font-size: 13px !important; line-height: 1.2; }
+  .screen-gameplay .game-screen-layout .game-question-card :is(.text-base, .text-lg) { font-size: var(--legend-body-size) !important; line-height: 1.2; }
   .screen-gameplay .game-screen-layout .sats-answer-btn { padding: 4px 8px !important; }
-  .screen-gameplay .game-screen-layout .sats-answer-btn :is(.text-lg, .text-xl) { font-size: 13px !important; line-height: 1.15; }
+  .screen-gameplay .game-screen-layout .sats-answer-btn :is(.text-lg, .text-xl) { font-size: var(--legend-body-size) !important; line-height: 1.15; }
+  .screen-gameplay .english-reading-layout .game-screen-main > div:has(> div > .game-question-card) .sats-answer-btn > .text-xs.font-black.uppercase { display: none; }
+  .screen-gameplay .english-reading-layout .game-screen-main > div:has(> div > .game-question-card) { grid-template-columns: minmax(0, .45fr) minmax(0, 1.55fr); }
   .screen-gameplay .english-phantom-encounter { grid-template-columns: 74px minmax(0, 1fr); padding: 4px 6px; }
   .screen-gameplay .english-phantom-portrait { width: 74px; height: 74px; }
   .screen-gameplay .english-phantom-heading { font-size: 11px; }
@@ -293,90 +358,26 @@
   .screen-gameplay .english-phantom-caption { font-size: 10px; }
   .screen-gameplay .english-punctuation-sentence { padding: 8px; }
 }
-
-.sat-theme-bluegold .lexcoria-hud-bar > div:first-child {
-  border: 2px solid #8ad1c1;
-  background: linear-gradient(145deg, #1b5762, #0c3645 60%, #082a39);
-  box-shadow: inset 0 2px #d6fff533, 0 10px 24px #031c2d80;
-}
-.sat-theme-bluegold .lexcoria-hud-avatar {
-  border-color: #ffc29b;
-  background: linear-gradient(150deg, #327f86, #155065);
-}
-.sat-theme-bluegold .lexcoria-hud-lives {
-  border-color: #8ad1c1;
-  background: linear-gradient(145deg, #287682, #124456);
-}
-
-.lexcoria-map-dock {
-  display: inline-flex;
-  max-width: 100%;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 8px;
-  border: 2px solid #8ad1c1;
-  border-radius: 18px;
-  background: linear-gradient(145deg, #1b5762, #0c3645 60%, #082a39);
-  box-shadow: inset 0 2px #d6fff533, 0 10px 24px #031c2d80;
-}
-.lexcoria-map-dock-button {
-  display: flex;
-  flex: 0 0 62px;
-  width: 62px;
-  height: 54px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  border: 2px solid #8acbd1;
-  border-radius: 13px;
-  background: linear-gradient(145deg, #318294, #155266);
-  box-shadow: inset 0 1px #dcfff744, 0 3px #082a39;
-  color: #f4fffa;
-  transition: transform 140ms ease, filter 140ms ease;
-  touch-action: manipulation;
-}
-.lexcoria-map-dock-button:hover { filter: brightness(1.1); }
-.lexcoria-map-dock-button:active { transform: translateY(2px); }
-.lexcoria-map-dock-button:focus-visible { outline: 3px solid #ffc992; outline-offset: 2px; }
-.lexcoria-map-dock-icon { width: 19px; height: 19px; }
-.lexcoria-map-dock-button span { font-size: 11px; font-weight: 700; line-height: 1.05; }
-
-.lexcoria-map-scene {
-  isolation: isolate;
-  background: radial-gradient(ellipse at 50% 30%, #246e71 0%, #0b3547 60%, #082736 100%);
-}
-.lexcoria-map-scene::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(90deg, #082736cc, #08273633 32%, #08273633 68%, #082736cc), url('./assets/maps/lexcoria-background.png') center top / cover no-repeat;
-  opacity: .42;
-  pointer-events: none;
-}
-.lexcoria-map-canvas {
-  width: min(100%, 768px);
-  box-shadow: 0 0 0 2px #a0dfca66, 0 24px 65px #031b2aad;
-}
-.lexcoria-island-label {
-  display: inline-flex;
-  min-height: 44px;
-  max-width: clamp(112px, 38vw, 190px);
-  align-items: center;
-  justify-content: center;
-  border: 2px solid #addec8;
-  background: linear-gradient(145deg, #165465eb, #0a3448f2);
-  box-shadow: inset 0 1px #ffffff40, 0 5px 0 #082834ad, 0 10px 20px #031b2a7a;
-  color: #f7fff8;
-  line-height: 1.15;
-  text-align: center;
-  text-wrap: balance;
-  touch-action: manipulation;
-}
-@media (max-width: 767px) {
-  .lexcoria-map-scene::before { display: none; }
-  .lexcoria-map-canvas { box-shadow: none; }
+@media (min-width: 800px) and (min-height: 540px) {
+  .screen-gameplay .english-game-layout { position: relative; }
+  .screen-gameplay .english-game-layout::before {
+    content: '';
+    position: absolute;
+    left: 2%;
+    bottom: 60px;
+    width: 40%;
+    height: clamp(240px, 45vh, 400px);
+    background: var(--lexcoria-character-art) center bottom / auto 150% no-repeat;
+    opacity: .9;
+    filter: drop-shadow(0 15px 20px #031b2a9e);
+    pointer-events: none;
+  }
+  .screen-gameplay .english-game-layout .game-screen-main .grid.grid-cols-2 {
+    height: min(100%, 430px);
+    max-height: 430px;
+    flex: 0 1 auto;
+    margin-block: auto;
+  }
 }
 
 .english-access-gate {
@@ -400,7 +401,7 @@
   position: fixed;
   inset: 0;
   z-index: -2;
-  background: url('./assets/maps/lexcoria-background.png') 72% 45% / cover no-repeat;
+  background: url('./assets/maps/lexcoria-background-mobile.webp') 72% 45% / cover no-repeat;
 }
 .english-access-gate::after {
   content: '';
@@ -421,7 +422,7 @@
   animation: english-access-reveal .42s ease-out both;
 }
 .english-access-brand { display: inline-block; width: clamp(155px, 26vw, 220px); height: auto; line-height: 0; }
-.english-access-brand svg { width: 100%; height: auto; overflow: visible; }
+.english-access-brand img { display: block; width: 100%; height: auto; }
 .english-access-eyebrow {
   margin: 20px 0 0;
   color: #fde161;
@@ -493,4 +494,661 @@
 }
 @media (max-width: 380px) { .english-access-card { padding: 20px; } .english-access-actions > :is(a,button) { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .english-access-card { animation: none; } .english-access-actions > :is(a,button) { transition: none; } }
-.english-save-status { position: fixed; z-index: 130; top: calc(env(safe-area-inset-top) + 12px); left: 50%; transform: translateX(-50%); max-width: min(46vw, 180px); overflow: hidden; padding: 5px 8px; border-radius: 8px; background: #0b3645; color: #eafbf4; font-size: 11px; font-weight: 700; pointer-events: none; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.legend-hud-label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.legend-save-status { color: #eafbf4; font-size: 13px; line-height: 1.2; font-weight: 500; letter-spacing: normal; text-transform: none; }
+.legend-dock-status { text-align: center; background: #071b37; }
+.legend-dock-status:empty { display: none; }
+
+.lexcoria-island-paper { margin-top: 3px; color: #ffd7a8; font-size: 11px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+.lexcoria-island-skills { margin: 6px 0 0; color: #e8f8ef; font-size: 12px; line-height: 1.25; text-align: center; }
+.lexcoria-island-header-skills { max-width: 32ch; margin: 4px auto 0; color: #dbf6e9; font-size: 11px; font-weight: 700; line-height: 1.2; text-wrap: balance; }
+
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-shell-host[data-island='1'] {
+  background: linear-gradient(90deg,#061a3880,#092b3b12 44%,#061a3859),url('./assets/maps/forect.jpg') center 40% / cover no-repeat !important;
+}
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-shell-host[data-island='2'] {
+  background: linear-gradient(90deg,#061a3880,#092b3b12 44%,#061a3859),url('./assets/maps/backgroundsforgames/forestbackground.png') center 45% / cover no-repeat !important;
+}
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-shell-host[data-island='3'] {
+  background: linear-gradient(90deg,#061a3880,#092b3b12 44%,#061a3859),url('./assets/maps/backgroundsforgames/castle.jpg') center 40% / cover no-repeat !important;
+}
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-shell-host[data-island='4'] {
+  background: linear-gradient(90deg,#061a3880,#092b3b12 44%,#061a3859),url('./assets/maps/backgroundsforgames/crystal core.jpg') center 36% / cover no-repeat !important;
+}
+
+.screen-gameplay .game-screen-layout .game-screen-main { position: relative; isolation: isolate; }
+.screen-gameplay .game-screen-layout .game-screen-main > :not(.lexcoria-encounter-scene) { position: relative; z-index: 1; }
+.screen-gameplay .game-screen-layout .game-screen-main > .lexcoria-encounter-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  min-height: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.lexcoria-encounter-glow {
+  position: absolute;
+  inset: 5% 0 7%;
+  background: radial-gradient(ellipse at 61% 48%,#84fbd675,transparent 31%),radial-gradient(ellipse at 42% 70%,#87c9fa38,transparent 50%);
+  opacity: .8;
+  animation: lexcoria-glow 4s ease-in-out infinite;
+}
+.lexcoria-encounter-motes { position: absolute; inset: 0; overflow: hidden; }
+.lexcoria-encounter-motes i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff1b1;
+  box-shadow: 0 0 8px 3px #91eafba8;
+  animation: lexcoria-mote-drift 5s ease-in-out infinite alternate;
+}
+.lexcoria-encounter-motes i:nth-child(1) { left: 12%; top: 25%; animation-delay: -.3s; }
+.lexcoria-encounter-motes i:nth-child(2) { left: 28%; top: 53%; animation-delay: -2.4s; }
+.lexcoria-encounter-motes i:nth-child(3) { left: 47%; top: 17%; animation-delay: -3.6s; }
+.lexcoria-encounter-motes i:nth-child(4) { left: 63%; top: 62%; animation-delay: -1.2s; }
+.lexcoria-encounter-motes i:nth-child(5) { left: 77%; top: 30%; animation-delay: -4.1s; }
+.lexcoria-encounter-motes i:nth-child(6) { left: 90%; top: 71%; animation-delay: -2.8s; }
+.lexcoria-encounter-motes i:nth-child(7) { left: 37%; top: 84%; animation-delay: -1.7s; }
+.lexcoria-encounter-character {
+  position: absolute;
+  left: max(-4%, -18px);
+  top: 21%;
+  width: clamp(145px,44vw,260px);
+  height: 70%;
+  background: var(--lexcoria-character-art) center bottom / contain no-repeat;
+  filter: drop-shadow(0 12px 10px #031523bb);
+  transform-origin: 50% 80%;
+  animation: lexcoria-character-idle 3.2s ease-in-out infinite;
+}
+.lexcoria-encounter-foe {
+  position: absolute;
+  top: 25%;
+  right: 4%;
+  width: clamp(140px,43vw,260px);
+  height: 53%;
+  filter: drop-shadow(0 14px 13px #031523b0);
+  transform-origin: 50% 70%;
+  animation: lexcoria-foe-idle 3s ease-in-out infinite;
+}
+.lexcoria-encounter-foe img { width: 100%; height: 100%; object-fit: contain; }
+.lexcoria-encounter-scene[data-foe='phantom'] .lexcoria-encounter-foe { top: 17%; height: 50%; }
+.lexcoria-encounter-scene[data-foe='phantom'] .lexcoria-encounter-health { top: 32%; }
+.lexcoria-encounter-spark { position: absolute; width: 18%; color: #ffe4aa; filter: drop-shadow(0 0 6px #fff4ca); }
+.lexcoria-encounter-spark--first { top: 2%; right: 8%; }
+.lexcoria-encounter-spark--second { bottom: 17%; left: 0; width: 13%; }
+.lexcoria-forge-prop { position: absolute; top: 16%; right: 10%; width: clamp(175px,42vw,315px); height: 38%; filter: drop-shadow(0 18px 13px #031523b0); transform-origin: 50% 76%; animation: lexcoria-forge-idle 3.2s ease-in-out infinite; }
+.lexcoria-forge-prop img { width: 100%; height: 100%; object-fit: contain; }
+.lexcoria-forge-spark { position: absolute; width: 16%; color: #ffe8aa; filter: drop-shadow(0 0 8px #ffda78); }
+.lexcoria-forge-spark--first { top: 4%; right: 16%; }
+.lexcoria-forge-spark--second { top: 18%; left: 8%; width: 10%; }
+.lexcoria-encounter-scene[data-scene='forge'][data-reaction='aim'] .lexcoria-forge-prop,
+.game-screen-main:has(.lexcoria-drag-rune--target) .lexcoria-forge-prop { filter: drop-shadow(0 0 20px #ffe898) drop-shadow(0 12px 13px #031523b0); }
+.lexcoria-encounter-scene[data-scene='forge'][data-reaction='success'] .lexcoria-forge-prop { animation: lexcoria-forge-strike .55s ease-out; }
+.lexcoria-encounter-scene[data-scene='forge'][data-reaction='miss'] .lexcoria-forge-prop { animation: lexcoria-foe-dodge .38s ease-out; }
+.game-screen-main:has(.lexcoria-drag-rune--target) .lexcoria-encounter-foe { filter: drop-shadow(0 0 20px #ffe898); }
+.lexcoria-encounter-beam { position: absolute; left: 31%; top: 66%; width: 46%; height: 7px; border-radius: 99px; background: linear-gradient(90deg,transparent,#fff1ba,#8cf8dc); filter: blur(1px) drop-shadow(0 0 10px #fff1ac); opacity: 0; transform: rotate(-13deg) scaleX(.3); transform-origin: left; transition: transform .25s, opacity .2s; }
+.lexcoria-encounter-health { position: absolute; top: 39%; right: 12%; display: flex; min-width: 112px; flex-direction: column; gap: 4px; padding: 5px 8px; border: 1px solid #f6d5a6; border-radius: 9px; background: #0b3147d9; box-shadow: 0 4px 12px #041927a8; color: #fff3ca; font-size: 9px; font-weight: 900; letter-spacing: .1em; text-align: center; }
+.lexcoria-encounter-health > div { display: flex; gap: 3px; }
+.lexcoria-encounter-health i { width: 20%; height: 5px; border-radius: 3px; background: #27475a; }
+.lexcoria-encounter-health i.is-lit { background: #ffbd70; box-shadow: 0 0 5px #ffbe7b; }
+.lexcoria-encounter-impact {
+  --impact-color: #ffe17b;
+  position: absolute;
+  top: 19%;
+  right: 11%;
+  width: min(40%, 320px);
+  height: 55%;
+  pointer-events: none;
+}
+.lexcoria-encounter-impact[data-outcome='miss'] { --impact-color: #ff759b; }
+.lexcoria-encounter-impact span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 35%;
+  aspect-ratio: 1;
+  border: 3px solid var(--impact-color);
+  border-radius: 50%;
+  box-shadow: 0 0 20px var(--impact-color), inset 0 0 16px var(--impact-color);
+  animation: lexcoria-impact-ring .7s ease-out both;
+}
+.lexcoria-encounter-impact i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--impact-color);
+  box-shadow: 0 0 11px 2px var(--impact-color);
+  animation: lexcoria-impact-spark .68s ease-out both;
+}
+.lexcoria-encounter-scene[data-reaction='success'] .lexcoria-encounter-health { animation: lexcoria-health-hit .55s ease-out; }
+.lexcoria-encounter-scene[data-reaction='miss'] .lexcoria-encounter-glow { animation: lexcoria-miss-glow .5s ease-out; }
+.lexcoria-encounter-scene[data-reaction='aim'] .lexcoria-encounter-foe { filter: drop-shadow(0 0 14px #85f3e5); }
+.lexcoria-encounter-scene[data-reaction='aim'] .lexcoria-encounter-beam,
+.lexcoria-encounter-scene[data-reaction='success'] .lexcoria-encounter-beam { opacity: .95; transform: rotate(-13deg) scaleX(1); }
+.lexcoria-encounter-scene[data-reaction='success'] .lexcoria-encounter-foe { animation: lexcoria-foe-hit .55s ease-out; }
+.lexcoria-encounter-scene[data-reaction='miss'] .lexcoria-encounter-foe { animation: lexcoria-foe-dodge .38s ease-out; }
+.screen-gameplay .game-screen-layout:has(.english-phantom-encounter) .lexcoria-encounter-scene { display: none; }
+.screen-gameplay .game-screen-layout:has(.english-punctuation-mastery-playfield) .lexcoria-encounter-health { display: none; }
+.screen-gameplay .game-screen-layout .game-screen-main > .lexcoria-cast-button {
+  position: absolute;
+  top: 57%;
+  right: 10%;
+  z-index: 3;
+  display: flex;
+  min-width: 96px;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border: 2px solid #fff2ae;
+  border-radius: 999px;
+  background: linear-gradient(#ffe894,#ffbc53 55%,#dd7d43);
+  box-shadow: inset 0 2px #fffad2,0 4px #9b4b31,0 7px 15px #041b2bb0;
+  color: #513223;
+  font-size: 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  transition: transform .16s, filter .16s;
+}
+.lexcoria-cast-button svg { width: 17px; height: 17px; }
+.lexcoria-cast-button:not(:disabled) { animation: lexcoria-cast-ready 1.6s ease-in-out infinite; }
+.lexcoria-cast-button:not(:disabled):hover { transform: translateY(-3px); filter: brightness(1.1); }
+.lexcoria-cast-button:disabled { opacity: .62; filter: saturate(.55); }
+.screen-gameplay .game-screen-main:has(.reading-book-overlay) > .lexcoria-cast-button { display: none; }
+.lexcoria-draggable-choice { touch-action: none; user-select: none; -webkit-user-select: none; }
+.lexcoria-gesture-hint { flex: 0 0 auto; align-self: center; max-width: min(100%, 360px); padding: 5px 10px; border: 1px solid #a5e8df7b; border-radius: 999px; background: #0b3953b8; box-shadow: 0 4px 12px #031b2a66; color: #e4ffef; font-size: clamp(9px,1.8vh,11px); font-weight: 900; letter-spacing: .02em; text-align: center; }
+.lexcoria-drag-rune { position: absolute; z-index: 30; display: grid; place-items: center; width: min(150px, 42vw); min-height: 48px; padding: 7px 11px; border: 2px solid #fff3b3; border-radius: 14px; background: linear-gradient(150deg,#fff1b9,#ffc562 62%,#db8842); box-shadow: 0 10px 24px #041526bd,0 0 19px #fff2a7a0; color: #342714; font-size: 14px; font-weight: 900; line-height: 1.15; text-align: center; pointer-events: none; transform: translate(-50%,-50%) rotate(-3deg); }
+.lexcoria-drag-rune--target { box-shadow: 0 10px 24px #041526bd,0 0 24px 8px #8bfff1; transform: translate(-50%,-50%) rotate(0deg) scale(1.08); }
+.screen-gameplay .game-screen-layout .game-screen-main > .lexcoria-interaction-effects {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lexcoria-interaction-burst {
+  --burst-color: #ffe27c;
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.lexcoria-interaction-burst[data-kind='ink'] { --burst-color: #7ff6d4; }
+.lexcoria-interaction-burst[data-kind='book'] { --burst-color: #ffb96c; }
+.lexcoria-interaction-ring {
+  position: absolute;
+  inset: -9px;
+  border: 2px solid var(--burst-color);
+  border-radius: 50%;
+  box-shadow: 0 0 13px var(--burst-color);
+  animation: lexcoria-tap-ring .55s ease-out both;
+}
+.lexcoria-interaction-spark {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--burst-color);
+  box-shadow: 0 0 7px var(--burst-color);
+  animation: lexcoria-tap-spark .6s ease-out both;
+}
+.lexcoria-spell-shot {
+  --shot-color: #ffe98d;
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  border: 2px solid #fff9d2;
+  border-radius: 50%;
+  background: var(--shot-color);
+  box-shadow: 0 0 9px 5px var(--shot-color), 0 0 22px 8px #8af3faad;
+  animation: lexcoria-spell-flight .68s cubic-bezier(.23,.7,.28,1) both;
+}
+.lexcoria-spell-shot[data-outcome='miss'] { --shot-color: #ff86a6; }
+.lexcoria-spell-shot::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 48px;
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(90deg,transparent,var(--shot-color));
+  transform: translateY(-50%) rotate(var(--cast-angle));
+  transform-origin: right center;
+  filter: drop-shadow(0 0 5px var(--shot-color));
+}
+.screen-gameplay .game-screen-main .grid.grid-cols-2 > .sats-answer-btn { animation: lexcoria-choice-arrive .36s ease-out both; }
+.screen-gameplay .game-screen-main .grid.grid-cols-2 > .sats-answer-btn:nth-child(2) { animation-delay: 45ms; }
+.screen-gameplay .game-screen-main .grid.grid-cols-2 > .sats-answer-btn:nth-child(3) { animation-delay: 90ms; }
+.screen-gameplay .game-screen-main .grid.grid-cols-2 > .sats-answer-btn:nth-child(4) { animation-delay: 135ms; }
+.screen-gameplay .game-screen-main .grid.grid-cols-2 > .sats-answer-btn.sats-answer-btn--selected { animation: lexcoria-choice-charge 1.4s ease-in-out infinite; }
+.screen-gameplay .game-screen-main .grid.grid-cols-2 > .sats-answer-btn.sats-answer-btn--correct { animation: english-answer-success .45s ease-out; }
+.screen-gameplay .game-screen-main .grid.grid-cols-2 > .sats-answer-btn.sats-answer-btn--incorrect { animation: english-answer-error .38s ease-out; }
+.screen-gameplay .game-screen-layout .game-question-card { animation: lexcoria-question-reveal .38s ease-out both; }
+.lexcoria-sequence-rail { position: relative; }
+.lexcoria-sequence-rail::before { content: ''; position: absolute; top: 50%; right: 7%; left: 7%; height: 3px; background: linear-gradient(90deg,#71d7f3,#ffdc84,#71d7f3); box-shadow: 0 0 8px #ffe3a4aa; transform: translateY(-50%); }
+.lexcoria-sequence-slot { position: relative; z-index: 1; }
+.lexcoria-sequence-slot--filled { animation: lexcoria-slot-lock .38s ease-out; }
+.english-passage-line--marked { animation: lexcoria-ink-mark .36s ease-out; }
+.sat-theme-bluegold .reading-book-overlay { animation: lexcoria-book-unfurl .32s ease-out; transform-origin: 50% 20%; }
+.lexcoria-book-open:hover .lexcoria-book-open-icon svg { animation: lexcoria-book-wiggle .48s ease-out; }
+.lexcoria-sequence-rail { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; flex: 0 0 auto; width: 100%; }
+.lexcoria-sequence-slot { display: flex; min-width: 0; min-height: 48px; align-items: center; gap: 5px; padding: 5px; border: 2px solid #9bd8e8b0; border-radius: 10px; background: linear-gradient(150deg,#164d67e8,#0a344de8); box-shadow: inset 0 1px #ffffff3d,0 3px #062c42; color: #e8fbff; text-align: left; }
+.lexcoria-sequence-slot:disabled { opacity: 1; }
+.lexcoria-sequence-slot > .story-slot-number { display: grid; width: 20px; height: 20px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #1b4c5e; color: #fff7dd; font-size: 12px; font-weight: 900; }
+.lexcoria-sequence-slot small { overflow: hidden; font-size: 10px; font-weight: 800; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
+.lexcoria-sequence-slot--filled { border-color: #ffe29a; background: linear-gradient(150deg,#e5a258,#a85f46); color: #fff6d4; }
+.lexcoria-sequence-slot--filled > .story-slot-number { background: #fff1bb; color: #67432d; }
+.lexcoria-paper-question { position: relative; }
+.lexcoria-paper-progress { position: absolute; right: 10px; bottom: 3px; left: 10px; height: 4px; overflow: hidden; border-radius: 999px; background: #13394dbb; }
+.lexcoria-paper-progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#ffe19d,#ff9d6e); box-shadow: 0 0 7px #ffe8a2; transition: width .25s ease; }
+
+.screen-gameplay .game-screen-layout .game-screen-main .grid.grid-cols-2:not(.revision-paper-options) {
+  flex: 0 0 auto !important;
+  grid-template-rows: none !important;
+  grid-auto-rows: minmax(64px,auto);
+  align-content: end !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin-top: auto;
+}
+.screen-gameplay .game-screen-layout .game-screen-main .grid.grid-cols-2:not(.revision-paper-options) > .sats-answer-btn { height: 100%; }
+#root .app-viewport.sat-theme-bluegold .game-screen-main .grid.grid-cols-2 > .sats-answer-btn {
+  position: relative;
+  min-height: 64px;
+  padding: 9px 11px 9px 47px;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px #cbeeff75,0 3px 0 #0a3b68,0 6px 12px #0416268c !important;
+  text-align: left;
+}
+#root .app-viewport.sat-theme-bluegold .game-screen-main .grid.grid-cols-2 > .sats-answer-btn::before {
+  content: '✦';
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid #e6f8ff91;
+  border-radius: 50%;
+  background: #c7edff2b;
+  color: #fff2be;
+  font-size: 15px;
+  transform: translateY(-50%);
+}
+#root .app-viewport.sat-theme-bluegold .game-screen-main .grid.grid-cols-2 > .sats-answer-btn:is(.sats-answer-btn--selected,.sats-answer-btn--correct)::before { border-color: #634d22aa; background: #fff7cb77; color: #4d391d; }
+#root .app-viewport.sat-theme-bluegold .game-screen-main .grid.grid-cols-2 > .sats-answer-btn.sats-answer-btn--incorrect::before { border-color: #fff8; color: #fff; }
+.screen-gameplay .game-screen-main .grid.grid-cols-2 .text-xs.font-black.uppercase { font-size: 9px; line-height: 1.1; }
+.screen-gameplay .game-screen-main .grid.grid-cols-2 :is(.text-lg,.text-xl) { font-size: clamp(13px,1.8vh,18px); line-height: 1.2; }
+.screen-gameplay .game-screen-layout .game-question-card { background: linear-gradient(150deg,#124459ea,#0b3349e8) !important; backdrop-filter: blur(7px); }
+.screen-gameplay .game-screen-main .sats-answer-btn:not(:disabled):hover { filter: brightness(1.1); }
+
+.lexcoria-book-launch { display: flex; justify-content: flex-end; flex: 0 0 auto; }
+.sat-theme-bluegold .lexcoria-book-open {
+  position: relative;
+  display: flex;
+  width: min(100%, 265px);
+  min-height: 54px;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 10px;
+  border: 2px solid #ffe5b6;
+  border-radius: 11px;
+  background: linear-gradient(145deg,#ffdda9,#eca46e);
+  box-shadow: inset 0 2px #fff7d9,0 4px #8c5540,0 8px 16px #041e2f88;
+  color: #3e2b25;
+  text-align: left;
+  transition: transform .18s, filter .18s;
+}
+.sat-theme-bluegold .lexcoria-book-open:hover { filter: brightness(1.06); }
+.lexcoria-book-open-icon { display: grid; width: 39px; height: 39px; flex: 0 0 auto; place-items: center; border: 2px solid #ae684b; border-radius: 7px; background: #3b6780; color: #fff0c4; }
+.lexcoria-book-open-icon svg { width: 23px; height: 23px; }
+.lexcoria-book-open-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; line-height: 1.15; }
+.lexcoria-book-open-copy strong { font-size: 13px; }
+.lexcoria-book-open-copy small { font-size: 10px; overflow-wrap: anywhere; }
+.lexcoria-book-open-arrow { font-size: 27px; font-weight: 800; line-height: 1; }
+.lexcoria-book-mark-count { position: absolute; top: -8px; right: -6px; display: inline-flex; min-width: 31px; height: 27px; align-items: center; justify-content: center; gap: 2px; padding: 2px 5px; border: 2px solid #fff1bb; border-radius: 999px; background: #ffbb54; box-shadow: 0 3px 8px #57392d9c; color: #4b3027; font-size: 11px; font-weight: 900; }
+.lexcoria-book-mark-count svg { width: 13px; height: 13px; }
+.sat-theme-bluegold .reading-book-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  gap: 7px;
+  overflow: hidden;
+  padding: 8px;
+  border: 3px solid #bd8659;
+  border-radius: 17px;
+  background: radial-gradient(circle at 50% 42%,#916e51,#614b47 52%,#254457);
+  box-shadow: inset 0 2px #ffdbacaa,0 22px 46px #031524cf;
+}
+.lexcoria-book-cover-top { display: flex; flex: 0 0 44px; align-items: center; justify-content: space-between; padding-inline: 8px; }
+.lexcoria-book-eyebrow { color: #ffe5b3; font-size: 11px; font-weight: 900; letter-spacing: .18em; }
+.lexcoria-book-cover-title { display: none; }
+.lexcoria-book-close { display: grid; width: 44px; height: 44px; place-items: center; border: 2px solid #e7bd85; border-radius: 12px; background: #295466; color: #fff8e8; }
+.lexcoria-book-close svg { width: 23px; height: 23px; }
+.lexcoria-book-paper {
+  position: relative;
+  display: flex;
+  width: min(100%, 740px);
+  flex: 0 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  align-self: center;
+  overflow: hidden;
+  margin-block: auto;
+  padding: clamp(15px,3vw,25px);
+  border: 1px solid #f8dfb1;
+  border-left: 8px solid #c99b6f;
+  border-radius: 5px 14px 14px 5px;
+  background: linear-gradient(112deg,#f8e9c6,#fff9e9 12%,#fff8e3 88%,#eed8ac);
+  box-shadow: inset 5px 0 12px #6e49333f,inset -4px 0 8px #9c6d4130,5px 4px #e3b887,9px 7px 20px #3427259c;
+  color: #332b29;
+  transform-origin: left center;
+}
+.lexcoria-book-paper[data-turning='next'] { animation: lexcoria-page-next .24s ease-in forwards; }
+.lexcoria-book-paper[data-turning='previous'] { animation: lexcoria-page-previous .24s ease-in forwards; }
+.lexcoria-book-paper-header { display: flex; flex: 0 0 auto; align-items: center; gap: 10px; padding-bottom: 11px; border-bottom: 1px solid #c6aa82; }
+.lexcoria-book-paper-header > svg { width: 28px; height: 28px; color: #856145; }
+.lexcoria-book-paper-header small { color: #8d6349; font-size: 9px; font-weight: 900; letter-spacing: .16em; }
+.lexcoria-book-paper-header h2 { margin: 0; color: #493526; font-family: var(--font-inscription); font-size: clamp(17px,4vw,25px); line-height: 1.12; }
+.sat-theme-bluegold .reading-book-overlay .reading-scroll-panel { flex: 0 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; padding: 15px 2px 2px; background: none; color: var(--parchment-ink); font-family: var(--font-inscription); font-size: clamp(14px,2.2vh,17px); font-weight: 500; line-height: 1.55; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.reading-book-overlay .reading-scroll-panel { animation: lexcoria-page-arrive .23s ease-out; transform-origin: left center; }
+.reading-book-overlay .reading-scroll-panel h3 { margin: 0 0 10px; color: #7c4e32; font-size: 12px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+.reading-book-overlay .reading-scroll-panel p { margin: 0 0 14px; }
+.reading-book-overlay .english-passage-guide { margin-bottom: 9px; color: #79503b; }
+.reading-book-overlay .english-passage-line { min-height: 52px; margin: 0; padding: 10px 12px; border: 0; border-bottom: 1px solid #d5bc97; border-radius: 0; background: transparent; box-shadow: none; color: #332b29; }
+.reading-book-overlay .english-passage-line:hover { background: #f4e2bc; }
+.reading-book-overlay .english-passage-line--marked { border-bottom-color: #c38e43; border-radius: 7px; background: #ffe195; box-shadow: inset 4px 0 #d49b49; color: #332b29; }
+.lexcoria-book-controls { display: grid; width: min(100%, 740px); flex: 0 0 52px; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; align-self: center; gap: 6px; }
+.lexcoria-book-controls button { display: flex; min-width: 0; min-height: 48px; align-items: center; justify-content: center; gap: 3px; padding: 5px; border: 2px solid #ffe0a7; border-radius: 10px; background: linear-gradient(#f8cb89,#c8835e); color: #342b2b; font-size: 12px; font-weight: 900; }
+.lexcoria-book-controls button:disabled { opacity: .45; }
+.lexcoria-book-controls button svg { width: 18px; height: 18px; }
+.lexcoria-book-pagination { min-width: 86px; color: #fff2d3; font-size: 11px; font-weight: 900; text-align: center; }
+
+@media (max-height: 430px) and (orientation: landscape) {
+  .sat-theme-bluegold .reading-book-overlay { gap: 4px; padding: 4px 6px; }
+  .lexcoria-book-cover-top { flex-basis: 44px; padding-inline: 5px; }
+  .lexcoria-book-eyebrow { display: flex; min-width: 0; align-items: center; gap: 9px; }
+  .lexcoria-book-cover-title { display: block; overflow: hidden; max-width: 40vw; color: #fff8df; font-size: 13px; letter-spacing: 0; text-overflow: ellipsis; white-space: nowrap; }
+  .lexcoria-book-paper { padding: 8px 12px; }
+  .lexcoria-book-paper-header { display: none; }
+  .sat-theme-bluegold .reading-book-overlay .reading-scroll-panel { padding: 4px 0 0; font-size: 14px; line-height: 1.4; }
+  .reading-book-overlay .english-passage-guide { margin-bottom: 4px; }
+  .reading-book-overlay .english-passage-line { min-height: 48px; padding: 7px 10px; }
+  .lexcoria-book-controls { flex-basis: 48px; }
+  .lexcoria-book-controls button { min-height: 44px; }
+}
+
+@keyframes lexcoria-glow { 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes lexcoria-character-idle { 50% { transform: translateY(-4px) rotate(-1deg); } }
+@keyframes lexcoria-foe-idle { 50% { transform: translateY(-5px) rotate(2deg); } }
+@keyframes lexcoria-foe-hit { 35% { transform: translateX(8px) rotate(9deg) scale(.87); filter: brightness(1.7); } }
+@keyframes lexcoria-foe-dodge { 30% { transform: translateX(-8px) rotate(-7deg); } 70% { transform: translateX(4px) rotate(4deg); } }
+@keyframes lexcoria-cast-ready { 50% { box-shadow: inset 0 2px #fffad2,0 4px #9b4b31,0 0 18px #ffe28ec9; } }
+@keyframes lexcoria-forge-idle { 50% { transform: translateY(-4px); filter: drop-shadow(0 0 12px #ffcc64b8); } }
+@keyframes lexcoria-forge-strike { 35% { transform: scale(.94) rotate(-2deg); filter: drop-shadow(0 0 28px #fff1a7); } 70% { transform: scale(1.08) rotate(2deg); } }
+@keyframes lexcoria-page-next { to { transform: perspective(700px) rotateY(-72deg); opacity: .3; } }
+@keyframes lexcoria-page-previous { to { transform: perspective(700px) rotateY(72deg); opacity: .3; } }
+@keyframes lexcoria-page-arrive { from { opacity: .25; transform: perspective(700px) rotateY(22deg); } to { opacity: 1; transform: none; } }
+@keyframes lexcoria-mote-drift { from { opacity: .25; transform: translate3d(-5px,8px,0) scale(.65); } to { opacity: .9; transform: translate3d(8px,-14px,0) scale(1.25); } }
+@keyframes lexcoria-impact-ring { from { opacity: .95; transform: translate(-50%,-50%) scale(.2); } to { opacity: 0; transform: translate(-50%,-50%) scale(2.3); } }
+@keyframes lexcoria-impact-spark { from { opacity: 1; transform: rotate(var(--ray)) translateY(0) scale(1); } to { opacity: 0; transform: rotate(var(--ray)) translateY(-75px) scale(.2); } }
+@keyframes lexcoria-health-hit { 40% { filter: brightness(2); transform: translateX(5px) scale(1.06); } 75% { transform: translateX(-3px); } }
+@keyframes lexcoria-miss-glow { 35% { opacity: 1; filter: hue-rotate(135deg) brightness(1.7); } }
+@keyframes lexcoria-tap-ring { from { opacity: .95; transform: scale(.4); } to { opacity: 0; transform: scale(3.6); } }
+@keyframes lexcoria-tap-spark { from { opacity: 1; transform: rotate(var(--ray)) translateY(0) scale(1); } to { opacity: 0; transform: rotate(var(--ray)) translateY(-26px) scale(.2); } }
+@keyframes lexcoria-spell-flight { from { opacity: 0; transform: translate(0,0) scale(.55); } 18%,80% { opacity: 1; } to { opacity: 0; transform: translate(var(--cast-x),var(--cast-y)) scale(1.6); } }
+/* Keep the hit area at its full size throughout the stagger, including when
+   a player turns Reduce Motion off while the question is already visible. */
+@keyframes lexcoria-choice-arrive { from { filter: brightness(.7); } to { filter: brightness(1); } }
+@keyframes lexcoria-choice-charge { 50% { filter: brightness(1.1) drop-shadow(0 0 8px #ffe69b); transform: scale(1.012); } }
+@keyframes lexcoria-question-reveal { from { filter: brightness(1.25); transform: scale(.985); } to { filter: brightness(1); transform: scale(1); } }
+@keyframes lexcoria-slot-lock { 45% { filter: brightness(1.35); transform: scale(1.04); } }
+@keyframes lexcoria-ink-mark { 50% { filter: brightness(1.35); box-shadow: inset 3px 0 #f29665, 0 0 13px #ffe29b; } }
+@keyframes lexcoria-book-unfurl { from { opacity: .6; transform: perspective(750px) rotateX(-8deg) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes lexcoria-book-wiggle { 40% { transform: rotate(-15deg) scale(1.12); } 75% { transform: rotate(5deg); } }
+
+@media (max-height: 620px) {
+  .lexcoria-encounter-character { width: clamp(95px,25vw,150px); top: 18%; }
+  .lexcoria-encounter-foe { width: clamp(95px,28vw,150px); top: 26%; }
+  .lexcoria-forge-prop { top: 21%; right: 5%; width: clamp(110px,29vw,155px); height: 38%; }
+  .lexcoria-gesture-hint { display: none; }
+  .lexcoria-sequence-rail { display: none; }
+  .lexcoria-encounter-health { display: none; }
+  .screen-gameplay .game-screen-layout .game-screen-main .grid.grid-cols-2 { grid-auto-rows: minmax(53px,auto); }
+  #root .app-viewport.sat-theme-bluegold .game-screen-main .grid.grid-cols-2 > .sats-answer-btn { min-height: 53px; padding-block: 5px; }
+  .screen-gameplay .game-screen-layout .game-screen-main > .lexcoria-cast-button { display: none; }
+}
+@media (max-width: 340px) {
+  .lexcoria-encounter-health { display: none; }
+}
+@media (max-width: 340px) and (orientation: portrait) {
+  .lexcoria-encounter-character { top: 0; left: 0; width: 110px; height: 57%; }
+}
+@media (orientation: landscape) and (max-height: 420px) {
+  .screen-gameplay .game-screen-layout .game-screen-main > .lexcoria-encounter-scene { display: none; }
+  .lexcoria-forge-prop { top: 0; right: 13%; width: 130px; height: 50%; }
+  .screen-gameplay .game-screen-layout .game-screen-main > div:not(.lexcoria-encounter-scene) { gap: 5px !important; }
+  .screen-gameplay .game-screen-layout .game-screen-main .grid.grid-cols-2 { gap: 5px !important; grid-auto-rows: minmax(48px,auto); }
+  #root .app-viewport.sat-theme-bluegold .game-screen-main .grid.grid-cols-2 > .sats-answer-btn { min-height: 48px; padding-block: 3px; }
+  .sat-theme-bluegold .lexcoria-book-open { min-height: 48px; padding-block: 3px; }
+  .lexcoria-book-open-icon { width: 34px; height: 34px; }
+}
+@media (min-width: 800px) and (min-height: 540px) {
+  .screen-gameplay .english-game-layout::before { content: none; }
+  .screen-gameplay .game-screen-layout:has(.lexcoria-paper-question) .lexcoria-encounter-health { top: 20%; }
+  .lexcoria-encounter-character { left: 10%; width: clamp(190px,25vw,330px); }
+  .lexcoria-encounter-foe { right: 16%; width: clamp(200px,24vw,340px); }
+  .lexcoria-encounter-health { right: 23%; }
+  .screen-gameplay .english-game-layout .game-screen-main .grid.grid-cols-2 { height: auto !important; max-height: none !important; margin-block: auto 0; }
+
+  .screen-gameplay .game-screen-layout {
+    max-width: min(1440px, calc(100vw - 24px));
+    background: linear-gradient(90deg,#061c3680,#0b304326 46%,#071d3552);
+  }
+  .screen-gameplay .english-game-layout:not(.english-reading-layout) {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: minmax(0,1fr) auto;
+  }
+  .screen-gameplay .english-game-layout:not(.english-reading-layout) > .game-screen-top {
+    position: absolute;
+    top: 8px;
+    left: clamp(8px,1.5vw,20px);
+    z-index: 3;
+    width: min(42%,470px);
+    height: auto;
+    max-height: none;
+  }
+  .screen-gameplay .english-game-layout:not(.english-reading-layout) > .game-screen-main {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+  }
+  .screen-gameplay .english-game-layout:not(.english-reading-layout) > .game-screen-bottom {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .screen-gameplay .english-game-layout .game-screen-main .lexcoria-gesture-hint {
+    align-self: flex-end;
+    margin: 8px 3% 0 0;
+  }
+  .screen-gameplay .english-game-layout .game-screen-main .grid.grid-cols-2 {
+    width: 48%;
+    margin-left: auto;
+  }
+  .screen-gameplay .english-game-layout .lexcoria-encounter-character {
+    top: max(190px,27%);
+    left: 10%;
+    width: clamp(240px,30vw,450px);
+    height: min(56%, calc(100% - 205px));
+  }
+  .screen-gameplay .english-game-layout .lexcoria-encounter-foe,
+  .screen-gameplay .english-game-layout .lexcoria-encounter-scene[data-foe='phantom'] .lexcoria-encounter-foe {
+    top: 23%;
+    right: 16%;
+    width: clamp(180px,22vw,320px);
+    height: 43%;
+  }
+  .screen-gameplay .english-game-layout .lexcoria-forge-prop {
+    top: 19%;
+    right: 16%;
+    width: clamp(180px,22vw,320px);
+    height: 42%;
+  }
+  .screen-gameplay .english-game-layout .lexcoria-encounter-health,
+  .screen-gameplay .english-game-layout .lexcoria-encounter-scene[data-foe='phantom'] .lexcoria-encounter-health {
+    top: 16%;
+    right: 22%;
+  }
+  .screen-gameplay .english-game-layout .game-screen-main > .lexcoria-cast-button {
+    top: auto;
+    right: 3%;
+    bottom: 158px;
+  }
+  .screen-gameplay .english-game-layout .game-screen-main:has(.sats-answer-btn--correct) > .lexcoria-cast-button,
+  .screen-gameplay .english-game-layout .game-screen-main:has(.sats-answer-btn--incorrect) > .lexcoria-cast-button { display: none; }
+  .screen-gameplay .english-reading-layout .game-screen-main > .lexcoria-cast-button {
+    top: 60%;
+    right: 3%;
+    bottom: auto;
+  }
+}
+@media (max-width: 599px) and (orientation: portrait) {
+  .lexcoria-encounter-motes i:nth-child(n+5) { display: none; }
+  .screen-gameplay .game-screen-layout .lexcoria-encounter-scene {
+    --lexcoria-mobile-foe-height: min(38%, calc(100% - 185px));
+  }
+  .screen-gameplay .game-screen-layout .lexcoria-encounter-character {
+    top: auto;
+    bottom: 146px;
+    left: -2%;
+    width: min(42vw, 170px);
+    height: var(--lexcoria-mobile-foe-height);
+  }
+  .screen-gameplay .game-screen-layout .lexcoria-encounter-foe,
+  .screen-gameplay .game-screen-layout .lexcoria-encounter-scene[data-foe='phantom'] .lexcoria-encounter-foe {
+    top: auto;
+    right: 1%;
+    bottom: 156px;
+    width: min(43vw, 180px);
+    height: var(--lexcoria-mobile-foe-height);
+  }
+  .screen-gameplay .game-screen-layout .lexcoria-encounter-health,
+  .screen-gameplay .game-screen-layout .lexcoria-encounter-scene[data-foe='phantom'] .lexcoria-encounter-health {
+    top: auto;
+    right: 6%;
+    bottom: calc(164px + var(--lexcoria-mobile-foe-height));
+  }
+  .screen-gameplay .game-screen-layout .game-screen-main > .lexcoria-cast-button { display: none; }
+  .screen-gameplay .game-screen-layout:not(.english-game-layout) .lexcoria-encounter-health,
+  .screen-gameplay .english-reading-layout .lexcoria-encounter-health { display: none; }
+}
+@media (max-width: 599px) and (min-height: 700px) and (orientation: portrait) {
+  .screen-gameplay .game-screen-layout .lexcoria-encounter-scene {
+    --lexcoria-mobile-foe-height: min(34%, calc(100% - 240px));
+  }
+  .screen-gameplay .game-screen-layout .lexcoria-encounter-character { bottom: 225px; }
+  .screen-gameplay .game-screen-layout .lexcoria-encounter-foe,
+  .screen-gameplay .game-screen-layout .lexcoria-encounter-scene[data-foe='phantom'] .lexcoria-encounter-foe { bottom: 235px; }
+  .screen-gameplay .game-screen-layout .lexcoria-encounter-health,
+  .screen-gameplay .game-screen-layout .lexcoria-encounter-scene[data-foe='phantom'] .lexcoria-encounter-health {
+    bottom: calc(243px + var(--lexcoria-mobile-foe-height));
+  }
+}
+@media (max-width: 340px) and (max-height: 620px) and (orientation: portrait) {
+  .screen-gameplay .game-screen-layout:not(.english-game-layout) .game-screen-main > .lexcoria-encounter-scene { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lexcoria-encounter-glow,.lexcoria-encounter-character,.lexcoria-encounter-foe,.lexcoria-forge-prop,.lexcoria-cast-button,.lexcoria-book-paper[data-turning],.reading-book-overlay .reading-scroll-panel { animation: none !important; }
+  .lexcoria-encounter-beam,.sat-theme-bluegold .lexcoria-book-open { transition: none !important; }
+  .lexcoria-encounter-motes,.lexcoria-encounter-impact,.lexcoria-interaction-effects { display: none !important; }
+  .screen-gameplay .game-screen-main .grid.grid-cols-2 > .sats-answer-btn,
+  .screen-gameplay .game-screen-layout .game-question-card,
+  .lexcoria-sequence-slot--filled,.english-passage-line--marked,
+  .sat-theme-bluegold .reading-book-overlay,
+  .lexcoria-book-open:hover .lexcoria-book-open-icon svg,
+  .lexcoria-encounter-health { animation: none !important; }
+}
+
+.screen-gameplay .english-paper-puzzle-layout .game-screen-main > .lexcoria-encounter-scene { display: none; }
+.lexcoria-paper-puzzle-intro { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; }
+.lexcoria-paper-puzzle-intro svg { width: 22px; height: 22px; flex: 0 0 auto; color: #ffdf80; }
+.lexcoria-statement-context { margin: 8px 0 0; padding: 8px; border-radius: 8px; background: #08283ad9; color: #fff3ce; font-size: 14px; line-height: 1.35; }
+.screen-gameplay .game-screen-layout .game-screen-main > .lexcoria-paper-puzzle-main { display: flex; height: 100%; min-height: 0; flex-direction: column; justify-content: center; gap: 8px; }
+.lexcoria-connection-workspace,.lexcoria-statement-table { width: min(100%,740px); margin-inline: auto; padding: 12px; border: 2px solid #e5b65f; border-radius: 16px; background: linear-gradient(155deg,#164c68ee,#082d46f5); box-shadow: inset 0 2px #fff4c638,0 8px 22px #00182a88; }
+.lexcoria-connection-headings { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-bottom: 8px; color: #ffebb1; font-size: 11px; font-weight: 800; text-align: center; text-transform: uppercase; letter-spacing: .08em; }
+.lexcoria-connection-board { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 36px; }
+.lexcoria-connection-column { display: grid; grid-template-rows: repeat(3,minmax(0,1fr)); gap: 10px; }
+#root .app-viewport.sat-theme-bluegold .sats-answer-btn.lexcoria-connection-choice { position: relative; display: flex; min-height: clamp(76px,10vh,105px); flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px; border-radius: 10px; font-size: clamp(13px,1.9vh,17px); font-weight: 700; line-height: 1.2; text-align: center; }
+.lexcoria-connection-source { touch-action: none; }
+.lexcoria-connection-source::after,.lexcoria-connection-target::before { content: ''; position: absolute; top: calc(50% - 5px); width: 10px; height: 10px; border: 2px solid #fff3c2; border-radius: 50%; background: #ffd568; }
+.lexcoria-connection-source::after { right: -6px; }
+.lexcoria-connection-target::before { left: -6px; }
+.lexcoria-connection-letter { position: absolute; top: 5px; left: 6px; font-size: 10px; opacity: .85; }
+.lexcoria-connection-lines { position: absolute; inset: 0; z-index: 2; overflow: visible; pointer-events: none; }
+.lexcoria-connection-lines path { fill: none; stroke-width: 3; stroke-linecap: round; }
+.lexcoria-connection-lines .is-linked { stroke: #ffdb68; stroke-dasharray: 600; animation: lexcoria-link-draw .35s ease-out; }
+.lexcoria-connection-lines .is-dragging { stroke: #fff1ac; stroke-dasharray: 5 6; }
+.lexcoria-connection-lines .is-correct,.lexcoria-connection-lines .is-correction { stroke: #7ef4a9; filter: drop-shadow(0 0 3px #36e394); }
+.lexcoria-connection-lines .is-incorrect { stroke: #ff7b91; stroke-dasharray: 4 5; }
+.lexcoria-connection-lines .is-correction { stroke-dasharray: 8 3; }
+.lexcoria-paper-puzzle-status { min-height: 20px; margin: 10px 0 0; color: #e5f6ff; font-size: 12px; font-weight: 600; line-height: 1.2; text-align: center; }
+.lexcoria-paper-puzzle-feedback { min-height: 20px; margin: 0; color: #ffefac; font-size: 14px; font-weight: 800; text-align: center; }
+.lexcoria-paper-puzzle-main > .lexcoria-paper-puzzle-status { margin-top: 0; }
+.lexcoria-statement-headings,.lexcoria-statement-row { display: grid; grid-template-columns: minmax(0,1fr) 56px 56px; align-items: center; gap: 8px; }
+.lexcoria-statement-headings { padding-bottom: 8px; color: #ffe4a3; font-size: 11px; font-weight: 900; text-align: center; }
+.lexcoria-statement-headings > span:first-child { text-align: left; }
+.lexcoria-statement-row { min-height: 90px; padding-block: 10px; border-top: 1px solid #a4dbed55; }
+.lexcoria-statement-row p { margin: 0; color: #f7fcff; font-size: var(--legend-body-size); font-weight: 600; line-height: 1.3; }
+#root .app-viewport.sat-theme-bluegold .sats-answer-btn.lexcoria-statement-choice { display: grid; width: 56px; height: 48px; min-height: 48px; place-items: center; padding: 8px; border-radius: 9px; }
+.lexcoria-statement-choice svg { width: 23px; height: 23px; opacity: .15; }
+.lexcoria-statement-choice:is(.sats-answer-btn--selected,.sats-answer-btn--correct,.sats-answer-btn--incorrect) svg { opacity: 1; }
+.lexcoria-paper-puzzle-actions > button { min-width: 64px; }
+@keyframes lexcoria-link-draw { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+@media (orientation: landscape) and (max-height: 520px), (min-width: 1000px) {
+  .screen-gameplay .game-screen-layout.english-paper-puzzle-layout { display: grid; grid-template-columns: minmax(0,.65fr) minmax(0,1.35fr); grid-template-rows: minmax(0,1fr) 48px; gap: 8px; }
+  .screen-gameplay .english-paper-puzzle-layout > .game-screen-top { grid-column: 1; grid-row: 1; max-height: none; height: auto; margin: 0; }
+  .screen-gameplay .english-paper-puzzle-layout > .game-screen-main { grid-column: 2; grid-row: 1; }
+  .screen-gameplay .english-paper-puzzle-layout > .game-screen-bottom { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (orientation: landscape) and (max-height: 430px) {
+  .lexcoria-connection-workspace,.lexcoria-statement-table { padding: 6px; }
+  .lexcoria-connection-headings { margin-bottom: 4px; font-size: 10px; }
+  .lexcoria-connection-column { gap: 5px; }
+  #root .app-viewport.sat-theme-bluegold .sats-answer-btn.lexcoria-connection-choice { min-height: 48px; padding: 4px; font-size: 12px; line-height: 1.15; gap: 2px; }
+  .lexcoria-connection-letter { position: absolute; top: 3px; left: 4px; font-size: 8px; }
+  .lexcoria-paper-puzzle-status { min-height: 16px; margin-top: 5px; font-size: 10px; }
+  .lexcoria-paper-puzzle-feedback { min-height: 16px; font-size: 12px; }
+  .lexcoria-statement-row { min-height: 48px; padding-block: 3px; }
+  .lexcoria-statement-row p { font-size: var(--legend-body-size); }
+  .lexcoria-statement-context { font-size: 12px; padding: 5px; }
+  .lexcoria-paper-puzzle-intro { font-size: 12px; }
+  .lexcoria-paper-puzzle-intro svg { display: none; }
+}
+@media (max-width: 340px) {
+  .lexcoria-connection-workspace,.lexcoria-statement-table { padding: 8px; }
+  .lexcoria-connection-headings,.lexcoria-connection-board { gap: 25px; }
+  #root .app-viewport.sat-theme-bluegold .sats-answer-btn.lexcoria-connection-choice { min-height: 64px; padding: 6px; }
+  .lexcoria-statement-headings,.lexcoria-statement-row { grid-template-columns: minmax(0,1fr) 48px 48px; gap: 5px; }
+  #root .app-viewport.sat-theme-bluegold .sats-answer-btn.lexcoria-statement-choice { width: 48px; }
+  .lexcoria-statement-row { min-height: 60px; padding-block: 6px; }
+  .lexcoria-statement-row p { font-size: 12.5px; line-height: 1.2; }
+  .lexcoria-statement-context { margin-top: 5px; padding: 5px; font-size: 13px; line-height: 1.25; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lexcoria-connection-lines .is-linked { animation: none; }
+}

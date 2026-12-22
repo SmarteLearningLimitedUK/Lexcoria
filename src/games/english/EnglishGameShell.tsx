@@ -1,10 +1,15 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { setGameplayTimeout, clearGameplayTimeout } from '../../platform/gameplayTimeout';
 import GameScreenLayout from '../../components/game-ui/GameScreenLayout';
-import { GameQuestionCard, FeedbackStrip } from '../../components/game-ui/GameUiKit';
+import { GameQuestionCard } from '../../components/game-ui/GameUiKit';
+import AnswerReviewDialog from '../../components/game-ui/AnswerReviewDialog';
 import { PrimaryActionButton, SecondaryActionButton } from '../../layout/ScreenPrimitives';
 import { emitMiniGameSessionEvent } from '../../app/gameplaySessionContract';
 import type { GameplaySessionEventHandlers, GameplaySessionState } from '../../app/gameplaySessionContract';
 import { shuffle, shuffleOptionsWithAnswerIndex } from '../../utils/questionShuffle';
+import { useDragCast } from '../../components/game-ui/useDragCast';
+import { GameExperienceContext } from '../../components/game-ui/GameExperienceContext';
+import { recordRevisionAttempt } from '../../systems/content/english/revisionProgress';
 
 export type EnglishMcqQuestion = {
   id: string;
@@ -12,6 +17,8 @@ export type EnglishMcqQuestion = {
   stem: React.ReactNode;
   choices: string[];
   answerIndex: number;
+  domain?: string;
+  explanation?: string;
 };
 
 type EnglishGameShellProps = {
@@ -25,6 +32,9 @@ type EnglishGameShellProps = {
   sessionEvents?: GameplaySessionEventHandlers;
   feedbackCorrect?: string;
   feedbackPrefixIncorrect?: string;
+  playMode?: 'duel' | 'forge';
+  alternateMode?: { label: string; onClick: () => void };
+  extraAction?: { label: string; onClick: () => void };
 };
 
 const MAX_LIVES = 3;
@@ -45,7 +55,12 @@ const EnglishGameShell: React.FC<EnglishGameShellProps> = ({
   sessionEvents,
   feedbackCorrect = 'Cleared.',
   feedbackPrefixIncorrect = 'Not quite.',
+  playMode: requestedPlayMode,
+  alternateMode,
+  extraAction,
 }) => {
+  const experience = useContext(GameExperienceContext);
+  const playMode = requestedPlayMode ?? (experience.kind === 'workshop' ? 'forge' : 'duel');
   const [status, setStatus] = useState<'playing' | 'resolved' | 'complete' | 'gameover'>('playing');
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -54,6 +69,9 @@ const EnglishGameShell: React.FC<EnglishGameShellProps> = ({
   const [localLives, setLocalLives] = useState(MAX_LIVES);
   const [score, setScore] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
+  const [review, setReview] = useState(false);
+  const advanceRef = useRef<number | null>(null);
+  useEffect(() => () => { if (advanceRef.current !== null) clearGameplayTimeout(advanceRef.current); }, []);
 
   const sessionQuestions = useMemo(() => {
     const randomized = shuffle<EnglishMcqQuestion>(questions);
@@ -100,8 +118,10 @@ const EnglishGameShell: React.FC<EnglishGameShellProps> = ({
     setStatus('playing');
   }, []);
 
-  const queueAdvance = useCallback((nextQuestionIndex: number, nextCorrect: number, nextScore: number, nextLives: number) => {
-    window.setTimeout(() => {
+  const queueAdvance = useCallback((nextQuestionIndex: number, nextCorrect: number, nextScore: number, nextLives: number, delay = 1200) => {
+    if (advanceRef.current !== null) clearGameplayTimeout(advanceRef.current);
+    advanceRef.current = setGameplayTimeout(() => {
+      advanceRef.current = null;
       if (nextLives <= 0) return;
 
       if (nextQuestionIndex >= questions.length) {
@@ -118,14 +138,16 @@ const EnglishGameShell: React.FC<EnglishGameShellProps> = ({
 
       setQuestionIndex(nextQuestionIndex);
       resetForNext();
-    }, 1200);
+    }, delay);
   }, [onVictory, questions.length, resetForNext, sessionEvents]);
 
-  const handleSubmit = useCallback(() => {
-    if (!activeQuestion || locked || selectedIndex === null) return;
+  const handleSubmit = useCallback((submittedIndex?: number) => {
+    const answerIndex = submittedIndex ?? selectedIndex;
+    if (!activeQuestion || locked || answerIndex === null) return;
     setLocked(true);
 
-    const isCorrect = selectedIndex === activeQuestion.answerIndex;
+    const isCorrect = answerIndex === activeQuestion.answerIndex;
+    if (activeQuestion.domain) recordRevisionAttempt(activeQuestion.domain, isCorrect);
     const nextScore = score + (isCorrect ? 120 : 0);
     setScore(nextScore);
 
@@ -142,7 +164,7 @@ const EnglishGameShell: React.FC<EnglishGameShellProps> = ({
       });
     } else {
       const correct = activeQuestion.choices[activeQuestion.answerIndex];
-      setFeedback(`${feedbackPrefixIncorrect} The correct answer was ${correct}.`);
+      setFeedback(activeQuestion.explanation ? `${feedbackPrefixIncorrect} Check the green answer.` : `${feedbackPrefixIncorrect} ${correct}.`);
       emitMiniGameSessionEvent(sessionEvents, 'incorrect_answer', {
         score: nextScore,
         metadata: { questionId: activeQuestion.id, questionIndex },
@@ -158,7 +180,7 @@ const EnglishGameShell: React.FC<EnglishGameShellProps> = ({
     });
 
     setStatus('resolved');
-    queueAdvance(nextQuestionIndex, nextCorrect, nextScore, nextLives);
+    if (!activeQuestion.explanation) queueAdvance(nextQuestionIndex, nextCorrect, nextScore, nextLives);
   }, [activeQuestion, correctCount, feedbackCorrect, feedbackPrefixIncorrect, lives, locked, questionIndex, queueAdvance, score, selectedIndex, sessionEvents, sessionState]);
 
   const headerSubtitle = useMemo(() => (
@@ -174,22 +196,40 @@ const EnglishGameShell: React.FC<EnglishGameShellProps> = ({
 
   const isResolved = status === 'resolved' || status === 'complete' || status === 'gameover';
   const canSubmit = status === 'playing' && selectedIndex !== null && !locked;
+  const { bindChoice, dragToken } = useDragCast({
+    targetSelector: playMode === 'forge' ? '.lexcoria-forge-prop' : '.lexcoria-encounter-foe',
+    disabled: status !== 'playing' || locked,
+    onSelect: setSelectedIndex,
+    onCast: (index) => {
+      setSelectedIndex(index);
+      handleSubmit(index);
+    },
+  });
 
   return (
     <GameScreenLayout
       className="english-game-layout"
+      quest={{ current: questionIndex, total: sessionQuestions.length, correct: correctCount }}
+      sceneSelection={selectedIndex === null ? undefined : activeQuestion?.choices[selectedIndex]}
+      onCast={() => handleSubmit()}
+      castReady={canSubmit}
+      sceneMode={playMode}
+      castLabel={playMode === 'forge' ? 'Forge' : 'Cast'}
       top={(
         <GameQuestionCard title={title} subtitle={headerSubtitle}>
           <div className="space-y-2">
             <div className="text-sm font-black text-cyan-100/85">{activeQuestion?.prompt}</div>
             <div className="text-base font-semibold text-white md:text-lg">
-              {activeQuestion?.stem}
+              {feedback || activeQuestion?.stem}
             </div>
           </div>
         </GameQuestionCard>
       )}
       main={(
-        <div className="flex h-full min-h-0 flex-col gap-3 overflow-hidden pb-1 md:gap-4">
+        <div data-drag-stage data-play-mode={playMode} className="relative flex h-full min-h-0 flex-col gap-3 overflow-hidden pb-1 md:gap-4">
+          <div className="lexcoria-gesture-hint" aria-hidden="true">
+            {experience.machine ? `Drag a choice to the ${experience.machine === 'press' ? 'scroll' : experience.machine} · or tap and Submit` : playMode === 'forge' ? 'Drag a word to the forge · or tap and Submit' : 'Drag a choice to the foe · or tap and Submit'}
+          </div>
           <div className="grid grid-cols-2 gap-2 md:gap-3">
             {(activeQuestion?.choices ?? []).map((choice, index) => {
               const isSelected = selectedIndex === index;
@@ -210,12 +250,10 @@ const EnglishGameShell: React.FC<EnglishGameShellProps> = ({
                   key={`${activeQuestion?.id ?? 'q'}-${choice}`}
                   type="button"
                   disabled={locked || status !== 'playing'}
-                  onClick={() => {
-                    if (locked || status !== 'playing') return;
-                    setSelectedIndex(index);
-                  }}
+                  {...bindChoice(index, choice)}
                   className={[
                     'sats-answer-btn',
+                    'lexcoria-draggable-choice',
                     'transition-[transform,filter] duration-150',
                     'disabled:cursor-not-allowed disabled:opacity-70',
                     surfaceClass,
@@ -231,23 +269,21 @@ const EnglishGameShell: React.FC<EnglishGameShellProps> = ({
               );
             })}
           </div>
+          {dragToken}
 
-          {feedback ? (
-            <FeedbackStrip tone={status === 'resolved' && selectedIndex === activeQuestion?.answerIndex ? 'success' : 'neutral'}>
-              {feedback}
-            </FeedbackStrip>
-          ) : null}
         </div>
       )}
       bottom={(
         <div className="flex w-full flex-col gap-2 md:flex-row md:gap-3">
           <PrimaryActionButton
-            onClick={status === 'playing' ? handleSubmit : undefined}
-            disabled={!canSubmit}
+            onClick={status === 'playing' ? handleSubmit : () => queueAdvance(questionIndex + 1, correctCount, score, lives, 0)}
+            disabled={status === 'playing' ? !canSubmit : !activeQuestion?.explanation}
             className="h-14 w-full rounded-2xl text-base md:h-16 md:flex-1 md:text-lg"
           >
-            {status === 'playing' ? 'Submit' : '...'}
+            {status === 'playing' ? 'Submit' : activeQuestion?.explanation ? 'Next' : '...'}
           </PrimaryActionButton>
+          {isResolved && activeQuestion?.explanation ? <SecondaryActionButton onClick={() => setReview(true)}>Review</SecondaryActionButton> : alternateMode ? <SecondaryActionButton onClick={alternateMode.onClick} disabled={locked}>{alternateMode.label}</SecondaryActionButton> : null}
+          {extraAction ? <SecondaryActionButton onClick={extraAction.onClick} disabled={locked}>{extraAction.label}</SecondaryActionButton> : null}
           <SecondaryActionButton
             onClick={onBack}
             className="h-14 w-full rounded-2xl text-base md:h-16 md:w-auto md:px-8 md:text-lg"
@@ -256,6 +292,7 @@ const EnglishGameShell: React.FC<EnglishGameShellProps> = ({
           </SecondaryActionButton>
         </div>
       )}
+      overlay={review ? <AnswerReviewDialog title="Rule explained" onClose={() => setReview(false)}>{activeQuestion?.explanation}</AnswerReviewDialog> : null}
     />
   );
 };

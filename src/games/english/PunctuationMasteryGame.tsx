@@ -1,280 +1,98 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import Folio from '../../folio/Folio';
+import { useEffect, useRef, useState } from 'react';
+import imprint from '../../folio/stills/imprint.webp';
 import GameScreenLayout from '../../components/game-ui/GameScreenLayout';
-import { GameQuestionCard, FeedbackStrip } from '../../components/game-ui/GameUiKit';
-import { PrimaryActionButton, SecondaryActionButton } from '../../layout/ScreenPrimitives';
+import { GameQuestionCard } from '../../components/game-ui/GameUiKit';
+import { useMissionDrag } from '../../components/game-ui/useMissionDrag';
+import { PrimaryActionButton } from '../../layout/ScreenPrimitives';
 import { emitMiniGameSessionEvent } from '../../app/gameplaySessionContract';
-import type { GameplaySessionEventHandlers, GameplaySessionState } from '../../app/gameplaySessionContract';
+import type { RevisionGameProps } from '../../systems/content/english/assessment';
+import { PUNCTUATION_MASTERY_QUESTIONS } from '../../systems/content/english/satsSpec';
 import { shuffle } from '../../utils/questionShuffle';
-import { PUNCTUATION_MASTERY_QUESTIONS, PunctuationSlot } from '../../systems/content/english/satsSpec';
+import './campaign-setpieces.css';
 
-type PunctuationMasteryGameProps = {
-  levelId: number;
-  avatarId: string;
-  useSharedTopHud?: boolean;
-  isPractice?: boolean;
-  gameTitle?: string;
-  onVictory: (stars: number, xpGained: number) => void;
-  onGameOver: (xpGained: number) => void;
-  onBack: () => void;
-  sessionState?: GameplaySessionState;
-  sessionEvents?: GameplaySessionEventHandlers;
-};
-
-const MAX_LIVES = 3;
-
-const starsForAccuracy = (correct: number, total: number, lives: number) => {
-  const accuracy = total > 0 ? correct / total : 0;
-  if (accuracy >= 0.9 && lives >= 2) return 3;
-  if (accuracy >= 0.7) return 2;
-  return 1;
-};
-
-const isSlot = (part: string | PunctuationSlot): part is PunctuationSlot => typeof part !== 'string';
-
-const PunctuationMasteryGame: React.FC<PunctuationMasteryGameProps> = ({
-  onVictory,
-  onGameOver,
-  onBack,
-  sessionState,
-  sessionEvents,
-}) => {
-  const sessionQuestions = useMemo(() => (
-    shuffle(PUNCTUATION_MASTERY_QUESTIONS).map((q) => ({
-      ...q,
-      parts: q.parts.map((part) => {
-        if (!isSlot(part)) return part;
-        const shuffled = shuffle([...part.options]);
-        return { ...part, options: shuffled };
-      }),
-    }))
-  ), []);
-
-  const [status, setStatus] = useState<'playing' | 'resolved' | 'complete' | 'gameover'>('playing');
-  const [questionIndex, setQuestionIndex] = useState(0);
-  const [slotValues, setSlotValues] = useState<Record<string, string>>({});
-  const [locked, setLocked] = useState(false);
-  const [feedback, setFeedback] = useState<string>('');
-  const [localLives, setLocalLives] = useState(MAX_LIVES);
-  const [score, setScore] = useState(0);
-  const [correctCount, setCorrectCount] = useState(0);
-
-  const activeQuestion = sessionQuestions[Math.min(questionIndex, Math.max(0, sessionQuestions.length - 1))];
-  const lives = sessionState?.lives ?? localLives;
-
-  const initialSlotState = useMemo(() => {
-    if (!activeQuestion) return {};
-    const state: Record<string, string> = {};
-    activeQuestion.parts.forEach((part) => {
-      if (!isSlot(part)) return;
-      state[part.id] = part.options[0] ?? '';
-    });
-    return state;
-  }, [activeQuestion]);
+export default function PunctuationMasteryGame({ sessionState, sessionEvents, onVictory, onGameOver }: RevisionGameProps) {
+  const [run] = useState(() => shuffle(PUNCTUATION_MASTERY_QUESTIONS).map(round => ({
+    ...round, parts: round.parts.map(part => typeof part === 'string' ? part : { ...part, options: shuffle(part.options) }),
+  })));
+  const [index, setIndex] = useState(0);
+  const [active, setActive] = useState(0);
+  const [placed, setPlaced] = useState<Record<number, string>>({});
+  const [result, setResult] = useState<boolean | null>(null);
+  const [printed, setPrinted] = useState(0);
+  const [mistakes, setMistakes] = useState(0);
+  const finished = useRef(false);
+  const stamped = useRef(false);
+  const root = useRef<HTMLDivElement>(null);
+  const round = run[index];
+  const slots = round.parts.filter(part => typeof part !== 'string');
+  const faces = slots[active].options;
+  const lives = sessionState?.lives ?? 3 - mistakes;
 
   useEffect(() => {
-    setSlotValues(initialSlotState);
-    setLocked(false);
-    setFeedback('');
-    setStatus('playing');
-  }, [initialSlotState]);
+    if (lives > 0 || finished.current) return;
+    finished.current = true;
+    emitMiniGameSessionEvent(sessionEvents, 'game_failed', { reason: 'lives', score: printed * 180 });
+    onGameOver(printed * 180);
+  }, [lives, onGameOver, printed, sessionEvents]);
 
-  useEffect(() => {
-    if (sessionState) {
-      if (sessionState.lives <= 0) {
-        setStatus('gameover');
-        emitMiniGameSessionEvent(sessionEvents, 'game_failed', {
-          score,
-          reason: 'lives',
-          metadata: { questionId: activeQuestion?.id, questionIndex },
-        });
-        onGameOver(score);
+  const setFace = (face: number, target: number) => {
+    if (stamped.current || !slots[target]?.options.includes(faces[face])) return;
+    const next = { ...placed, [target]: faces[face] };
+    setPlaced(next);
+    const empty = slots.findIndex((_slot, position) => position >= target && next[position] === undefined);
+    const remaining = slots.findIndex((_slot, position) => next[position] === undefined);
+    setActive(empty >= 0 ? empty : remaining >= 0 ? remaining : target);
+  };
+  const { bind, overlay } = useMissionDrag(root, result !== null || lives <= 0, setFace);
+  const stamp = () => {
+    if (finished.current || lives <= 0) return;
+    if (result !== null) {
+      if (index + 1 === run.length) {
+        finished.current = true;
+        const stars = printed === run.length ? 3 : printed >= 4 ? 2 : printed >= 2 ? 1 : 0;
+        emitMiniGameSessionEvent(sessionEvents, 'game_complete', { score: printed * 180, stars });
+        onVictory(stars, printed * 180);
+      } else {
+        setIndex(index + 1); setActive(0); setPlaced({}); setResult(null); stamped.current = false;
       }
       return;
     }
-
-    if (lives <= 0) {
-      setStatus('gameover');
-      emitMiniGameSessionEvent(sessionEvents, 'game_failed', {
-        score,
-        reason: 'lives',
-        metadata: { questionId: activeQuestion?.id, questionIndex },
-      });
-      onGameOver(score);
-    }
-  }, [activeQuestion?.id, lives, onGameOver, questionIndex, score, sessionEvents, sessionState]);
-
-  const resetForNext = useCallback(() => {
-    setLocked(false);
-    setFeedback('');
-    setStatus('playing');
-  }, []);
-
-  const queueAdvance = useCallback((nextQuestionIndex: number, nextCorrect: number, nextScore: number, nextLives: number) => {
-    window.setTimeout(() => {
-      if (nextLives <= 0) return;
-
-      if (nextQuestionIndex >= sessionQuestions.length) {
-        setStatus('complete');
-        const earnedStars = starsForAccuracy(nextCorrect, sessionQuestions.length, nextLives);
-        emitMiniGameSessionEvent(sessionEvents, 'game_complete', {
-          score: nextScore,
-          stars: earnedStars,
-          metadata: { correct: nextCorrect, total: sessionQuestions.length },
-        });
-        onVictory(earnedStars, nextScore);
-        return;
-      }
-
-      setQuestionIndex(nextQuestionIndex);
-      resetForNext();
-    }, 1200);
-  }, [onVictory, resetForNext, sessionEvents, sessionQuestions.length]);
-
-  const canSubmit = status === 'playing' && !locked && Boolean(activeQuestion);
-  const isResolved = status === 'resolved' || status === 'complete' || status === 'gameover';
-
-  const cycleSlot = useCallback((slot: PunctuationSlot) => {
-    if (locked || status !== 'playing') return;
-    setSlotValues((prev) => {
-      const current = prev[slot.id] ?? slot.options[0] ?? '';
-      const idx = slot.options.indexOf(current);
-      const next = slot.options[(idx + 1) % slot.options.length] ?? current;
-      return { ...prev, [slot.id]: next };
-    });
-  }, [locked, status]);
-
-  const buildSentence = useCallback((values: Record<string, string>) => {
-    if (!activeQuestion) return '';
-    return activeQuestion.parts.map((part) => {
-      if (typeof part === 'string') return part;
-      return values[part.id] ?? part.options[0] ?? '';
-    }).join('');
-  }, [activeQuestion]);
-
-  const correctSentence = useMemo(() => {
-    if (!activeQuestion) return '';
-    const values: Record<string, string> = {};
-    activeQuestion.parts.forEach((part) => {
-      if (!isSlot(part)) return;
-      values[part.id] = part.correct;
-    });
-    return buildSentence(values);
-  }, [activeQuestion, buildSentence]);
-
-  const currentSentence = useMemo(() => buildSentence(slotValues), [buildSentence, slotValues]);
-
-  const handleSubmit = useCallback(() => {
-    if (!activeQuestion || !canSubmit) return;
-    setLocked(true);
-
-    const allCorrect = activeQuestion.parts.every((part) => {
-      if (!isSlot(part)) return true;
-      return (slotValues[part.id] ?? '') === part.correct;
-    });
-
-    const nextScore = score + (allCorrect ? 180 : 0);
-    setScore(nextScore);
-
-    const nextCorrect = correctCount + (allCorrect ? 1 : 0);
-    setCorrectCount(nextCorrect);
-
-    const nextLives = sessionState ? lives : Math.max(0, lives - (allCorrect ? 0 : 1));
-    if (!sessionState && !allCorrect) setLocalLives(nextLives);
-
-    setFeedback(allCorrect ? 'Correct!' : `Incorrect. Correct answer: ${correctSentence}`);
-    setStatus('resolved');
-
-    emitMiniGameSessionEvent(sessionEvents, 'puzzle_complete', {
-      score: nextScore,
-      metadata: { questionId: activeQuestion.id, questionIndex, correct: allCorrect },
-    });
-
-    queueAdvance(questionIndex + 1, nextCorrect, nextScore, nextLives);
-  }, [activeQuestion, canSubmit, correctCount, correctSentence, lives, questionIndex, queueAdvance, score, sessionEvents, sessionState, slotValues]);
-
-  const headerSubtitle = useMemo(() => (
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <span className="font-black text-white/90">
-        Question {Math.min(questionIndex + 1, sessionQuestions.length)}/{sessionQuestions.length}
-      </span>
-      <span className="font-black text-white/80">
-        Lives: {lives}
-      </span>
-    </div>
-  ), [lives, questionIndex, sessionQuestions.length]);
-
-  return (
-    <GameScreenLayout
-      main={(
-        <div className="flex h-full min-h-0 flex-col gap-3 overflow-hidden pb-1 md:gap-4">
-          <GameQuestionCard title="Punctuation Mastery" subtitle={headerSubtitle}>
-            <div className="space-y-2">
-              <div className="text-[10px] font-black uppercase tracking-[0.22em] text-cyan-100/75">
-                {activeQuestion?.prompt}
-              </div>
-              <div className="rounded-2xl border border-white/15 bg-slate-950/35 px-4 py-3 text-base font-semibold text-white md:text-lg">
-                {currentSentence}
-              </div>
-              <div className="text-sm font-semibold text-white/80">Tap the chips to change punctuation.</div>
-            </div>
-          </GameQuestionCard>
-
-          <div className="rounded-[1.2rem] border border-white/15 bg-white/6 p-3">
-            <div className="text-[10px] font-black uppercase tracking-[0.22em] text-cyan-100/70">Punctuation chips</div>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {(activeQuestion?.parts ?? []).map((part) => {
-                if (!isSlot(part)) return null;
-                const value = slotValues[part.id] ?? part.options[0] ?? '';
-                const showCorrect = isResolved && value === part.correct;
-                const showIncorrect = isResolved && value !== part.correct;
-
-                return (
-                  <button
-                    key={`slot-${part.id}`}
-                    type="button"
-                    disabled={locked || status !== 'playing'}
-                    onClick={() => cycleSlot(part)}
-                    className={[
-                      'sats-answer-btn !min-h-[48px] !rounded-full !px-5 !py-2 !text-base !font-black !text-center',
-                      isResolved
-                        ? (showCorrect ? 'sats-answer-btn--correct' : (showIncorrect ? 'sats-answer-btn--incorrect' : ''))
-                        : '',
-                      'disabled:cursor-not-allowed disabled:opacity-70',
-                    ].join(' ')}
-                  >
-                    {value}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {feedback ? (
-            <FeedbackStrip tone={status === 'resolved' && feedback === 'Correct!' ? 'success' : 'neutral'}>
-              {feedback}
-            </FeedbackStrip>
-          ) : null}
-        </div>
-      )}
-      bottom={(
-        <div className="flex w-full flex-col gap-2 md:flex-row md:gap-3">
-          <PrimaryActionButton
-            onClick={status === 'playing' ? handleSubmit : undefined}
-            disabled={!canSubmit}
-            className="h-14 w-full rounded-2xl text-base md:h-16 md:flex-1 md:text-lg"
-          >
-            {status === 'playing' ? 'Submit' : '...'}
-          </PrimaryActionButton>
-          <SecondaryActionButton
-            onClick={onBack}
-            className="h-14 w-full rounded-2xl text-base md:h-16 md:w-auto md:px-8 md:text-lg"
-          >
-            Exit
-          </SecondaryActionButton>
-        </div>
-      )}
-    />
-  );
-};
-
-export default PunctuationMasteryGame;
+    if (stamped.current || Object.keys(placed).length !== slots.length) return;
+    stamped.current = true;
+    const success = slots.every((slot, position) => placed[position] === slot.correct);
+    const total = printed + Number(success);
+    setPrinted(total); setMistakes(mistakes + Number(!success)); setResult(success);
+    const payload = { score: total * 180, metadata: { questionId: round.id, questionIndex: index, correct: success } };
+    emitMiniGameSessionEvent(sessionEvents, success ? 'correct_answer' : 'incorrect_answer', payload);
+    if (success) emitMiniGameSessionEvent(sessionEvents, 'puzzle_complete', payload);
+  };
+  let slotIndex = 0;
+  const count = Object.keys(placed).length;
+  const ready = count === slots.length && result === null && lives > 0;
+  const headline = result !== null ? printed + (printed === 1 ? ' plate printed' : ' plates printed')
+    : ready ? 'Ready to stamp' : slots.length > 1 ? `Gap ${active + 1} of ${slots.length}` : 'Fill the gap';
+  return <GameScreenLayout className="engraving-layout" showEncounter={false}
+    top={<GameQuestionCard title="Engraving press" subtitle={headline}><p>{round.instruction}</p></GameQuestionCard>}
+    main={<div className="engraving-press" ref={root} data-question-id={round.id} data-stamp={result === null ? 'waiting' : result ? 'printed' : 'rejected'}>
+      <div className="engraving-apparatus">
+        <Folio load={count / slots.length} progress={printed / run.length} choice={active} outcome={result}
+          action={ready && {move:'die', label:'Pull the press handle', perform:stamp}} />
+      </div>
+      <div className="engraving-plate" data-workbench>
+        {result === true ? <span className="engraving-imprint">{round.parts.map(part => typeof part === 'string' ? part : part.correct).join('')}</span> : round.parts.map((part, partIndex) => {
+          if (typeof part === 'string') return <span key={partIndex}>{part}</span>;
+          const position = slotIndex++;
+          return <button key={part.id} type="button" data-button-skin="none" data-placement-target={position} aria-label={`Slot ${position + 1}${placed[position] !== undefined ? `: ${placed[position] || 'no mark'}` : ''}`}
+            data-filled={placed[position] !== undefined}
+            disabled={result !== null} aria-pressed={position === active} onClick={() => setActive(position)}>{placed[position] === undefined ? '□' : placed[position] || '∅'}</button>;
+        })}
+        <img className="engraving-seal" src={imprint} alt="" draggable={false} />
+      </div>
+      {result === null ? <div className="engraving-faces" role="group" aria-label="Engraving dies">{faces.map((face, tile) => <button key={face} type="button" data-button-skin="none" data-glyph={face.length === 1}
+         aria-pressed={placed[active] === face} {...bind(tile, face || 'No mark', () => setFace(tile, active))}>{face || 'No mark'}</button>)}</div>
+        : <p className="engraving-feedback" role="status">{result ? 'Plate printed.' : round.parts.map(part => typeof part === 'string' ? part : part.correct).join('')}</p>}
+      {overlay}
+    </div>}
+    bottom={<div className="revision-footer"><PrimaryActionButton onClick={stamp} disabled={lives <= 0 || (result === null && Object.keys(placed).length !== slots.length)}>{result === null ? 'Stamp plate' : index + 1 === run.length ? 'Finish' : 'Next plate'}</PrimaryActionButton></div>} />;
+}

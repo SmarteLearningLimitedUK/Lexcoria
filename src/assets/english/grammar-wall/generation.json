@@ -1,0 +1,29 @@
+{
+  "mode": "Built-in image generation",
+  "referenceUse": "Original artwork using the user's two wall images for structure and ground contact, matched to the current repository's fantasy materials.",
+  "assets": [
+    {
+      "file": "courtyard.png",
+      "promptBrief": "Portrait fantasy garden courtyard in a polished storybook 3D game style. Substantial warm terracotta brick wall on a stone foundation meeting sandstone paving. Staggered weathered brick courses, pale mortar, stone coping and taller side piers. Broad central wall face for live word bricks. Garden foliage, restrained flowers, distant castle architecture, warm sunlight and believable depth. No text, UI, characters or watermarks."
+    },
+    {
+      "file": "word-brick.png",
+      "promptBrief": "Single wide rectangular warm terracotta masonry word brick matching the courtyard. Straight-on face, fine baked-clay texture, worn corners, thin pale mortar edge and broad calm centre for live lettering. Polished fantasy game raster sprite. No text, UI, gold frame or symbols. Genuine transparency."
+    },
+    {
+      "file": "brick-recess.png",
+      "promptBrief": "Single empty horizontal brick recess matching the courtyard. Rough broken terracotta and mortar border, dark cavity, convincing physical depth and small fragments at the bottom. Straight-on fantasy game raster sprite. No text, UI, dashed outline or gold frame. Genuine transparency outside the recess."
+    },
+    {
+      "file": "repair-hammer.png",
+      "prompt": "Use case: stylized-concept. Asset type: transparent fantasy game sprite, a mason's repair hammer. Create a single beautifully rendered small masonry hammer in the same polished warm storybook 3D game style as the referenced terracotta brick. Dark forged steel rectangular double-ended head with worn silver edges, a sturdy brown wooden handle with tasteful gold collars. The head is in the upper left and handle extends down towards the lower right, slight three-quarter view, believable materials and rich dimensional light. Keep the entire hammer visible and isolated, no hands, no characters, no anvil, no text, no effects, no scene, no shadows outside the object. Genuine transparent background. This will swing to break a word brick in a children's fantasy game."
+    }
+  ],
+  "integration": {
+    "wall": "Live text occupies individual masonry bricks in continuous staggered courses.",
+    "repair": "A hammer strike exposes the brick recess. Tap or drag seats the replacement in the same position. Submission is explicit.",
+    "compact": "Decorative courses are omitted while retaining at least 44-point interaction targets.",
+    "progression": "Existing question IDs, scoring, judgement and save logic are retained."
+  },
+  "externalLegacyAssumptionsUsed": false
+}

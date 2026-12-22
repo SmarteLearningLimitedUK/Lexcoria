@@ -1,0 +1,100 @@
+@media (orientation: landscape) and (max-height: 520px) {
+  /* The prompt shares a column with the progress bar above the anvil.
+     Use the short edge so a wider phone doesn't enlarge the text. */
+  html[data-presentation="matharia"] #root .app-viewport.screen-gameplay[data-measured-scene]
+  .game-screen-layout.english-dictation-layout:not(.spelling-compose) .game-question-card .game-question-copy {
+    font-size:clamp(16px, 4.8dvh, 20px) !important;
+    line-height:1.16 !important;
+  }
+}
+
+/* A soft keyboard may cover most of the scene while CSS still reports the
+   original screen size. Show the same input and submit control in the actual
+   visible area. Restore the normal dock as soon as composition finishes. */
+html[data-presentation="matharia"] #root .app-viewport.screen-gameplay[data-measured-scene]:has(.spelling-compose) {
+  .concept-hud-bottom, .legend-dock-base { display: none !important; }
+  .unified-minigame-hud-enabled .structured-game-layout {
+    padding-bottom: max(6px, var(--shell-safe-bottom, 0px)) !important;
+  }
+  &:has(.spelling-short) {
+    .concept-hud-top { display: none !important; }
+    .unified-minigame-hud-enabled .structured-game-layout {
+      padding-top: max(4px, var(--shell-safe-top, 0px)) !important;
+    }
+  }
+
+  .game-screen-layout.spelling-compose {
+    display: flex !important;
+    flex-flow: column;
+    gap: 6px !important;
+    margin: auto;
+    padding: 0 !important;
+    width: min(100%, 760px);
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    .game-screen-top, .revision-paper-note, .revision-rule-label,
+    .adventure-spelling-runes, .revision-rule-tip, .revision-reader-toggle { display: none !important; }
+    .game-screen-main, .revision-written-main {
+      flex: 1 1 0 !important;
+      width: 100%;
+      display: flex !important;
+      flex-flow: column;
+      justify-content: flex-end;
+      gap: 0;
+      min-height: 0 !important;
+      padding: 0 !important;
+      margin: 0;
+    }
+    .game-screen-bottom { flex: 0 0 auto; margin: 0 !important; padding: 0 !important; }
+    .revision-footer {
+      display: grid !important;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 7px;
+      padding: 0;
+      width: 100%;
+    }
+    .revision-footer button { min-width: 0; width: 100%; max-width: none; }
+    .revision-dictation-bench {
+      display: grid;
+      flex: none;
+      padding: 12px;
+      gap: 9px;
+      grid-template-columns: minmax(0, 1fr) 111px;
+      grid-template-rows: auto auto;
+      align-items: end;
+      margin: 0;
+      max-height: none;
+      .spelling-context { grid-column: 1 / -1; grid-row: 1; font-size: 17px; line-height: 1.24; margin: 0; }
+      .revision-answer-label { grid-row: 2; grid-column: 1; min-width: 0; gap: 10px; }
+      .revision-written-input { height: 48px; font-size: 18px; }
+      .revision-listen {
+        grid-row: 2; grid-column: 2; font-size: 15px; line-height: 1.15;
+        width: 100%; height: 48px !important; min-height: 48px !important;
+        padding: 4px 8px !important;
+        svg { display: none; }
+      }
+      [role="status"] { grid-column: 1 / -1; font-size: 14px; margin: 0; }
+    }
+    &.spelling-strip {
+      flex-direction: row;
+      align-items: center;
+      gap: 8px !important;
+      .setpiece-scenery, .revision-answer-label > span { display: none; }
+      .game-screen-main, .revision-written-main {
+        min-width: 0 !important;
+        height: 100%;
+        justify-content: center;
+      }
+      .revision-dictation-bench {
+        width: 100%;
+        padding: 8px;
+        gap: 7px;
+        .spelling-context { font-size: 15px; line-height: 1.15; }
+      }
+      .game-screen-bottom { width: min(27%, 160px) !important; height: auto; }
+      .revision-footer { grid-template-columns: 1fr; gap: 5px; }
+      .revision-footer button { min-height: 44px !important; height: 44px !important; }
+    }
+  }
+}

@@ -38,6 +38,7 @@ const WordMorphGame: React.FC<WordMorphGameProps> = ({
   return (
     <EnglishGameShell
       title="Word Morph"
+      playMode="forge"
       levelId={levelId}
       questions={questions}
       onVictory={onVictory}

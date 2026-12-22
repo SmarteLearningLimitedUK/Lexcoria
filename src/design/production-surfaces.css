@@ -1,0 +1,75 @@
+#root .app-viewport.sat-theme-bluegold {
+  --legend-surface: linear-gradient(155deg, var(--fantasy-plum-light), var(--fantasy-plum));
+  --legend-edge: var(--fantasy-edge);
+  --legend-cyan: #e2d4ef;
+  --legend-gold: var(--fantasy-gold-light);
+  --legend-sheen: inset 0 1px 0 #ffffff25;
+  --lexcoria-play-surface: linear-gradient(155deg, #194b5b, #102f43);
+  --lexcoria-play-edge: #8dbfc7;
+}
+
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-shell-host[data-experience] {
+  --lexcoria-scene-art: var(--lexcoria-scene-portrait, var(--lexcoria-scene-background));
+  background: var(--lexcoria-scene-art) center bottom / cover no-repeat !important;
+  background-color: var(--fantasy-night) !important;
+}
+
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-question-card {
+  padding: 10px 14px !important;
+  background: linear-gradient(145deg, #37316e, #171c48 70%, #10273d) !important;
+  border: 1px solid #a88bde !important;
+  border-radius: var(--fantasy-radius-panel) !important;
+  box-shadow: inset 0 1px #ffffff38, 0 3px 0 #100e30, 0 8px 18px #06132666 !important;
+  color: var(--fantasy-white);
+}
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-question-card-inner { padding: 0 !important; gap: 4px; }
+#root .screen-gameplay .game-question-card-title-strip { padding: 0; background: none; min-height: 0; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-question-card .question-title { color: #bdeff3 !important; font: 600 12px / 1.25 var(--font-ui); letter-spacing: .05em; }
+#root .screen-gameplay .game-question-card .game-question-copy { color: var(--fantasy-white) !important; font-family: var(--font-ui); font-weight: 500; line-height: 1.3; }
+#root .screen-gameplay .game-question-card .game-question-copy :is(p, strong, span, div):not(button *):not(button) { color: inherit !important; }
+#root .screen-gameplay .game-question-card .game-question-copy :is(.lexcoria-statement-context, .lexcoria-phrase-preview, [class*='bg-slate-950/']) { background: #102c45 !important; border-color: #6fbac8; }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-question-card .question-subtitle { color: #eadcb9 !important; font: 500 14px / 1.25 var(--font-ui); }
+#root .screen-gameplay .game-question-card .question-subtitle :is(span, div) { color: inherit !important; }
+
+#root .screen-gameplay :is(.variety-main > [data-workbench], .adventure-workbench, .revision-dictation-bench, .lexcoria-connection-workspace, .lexcoria-statement-table) {
+  background: var(--lexcoria-play-surface) !important;
+  border: 1px solid #8dbfc7 !important;
+  border-radius: var(--fantasy-radius-panel);
+  box-shadow: inset 0 1px #cef9ff25, 0 4px #082938 !important;
+}
+#root .screen-gameplay :is(.mission-circuit-node, .mission-opening, .adventure-source-sentence) { background: #123744; border-color: var(--lexcoria-play-edge); }
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .sats-answer-btn:not(.sats-answer-btn--selected):not(.sats-answer-btn--correct):not(.sats-answer-btn--incorrect) {
+  background: var(--setpiece-answer-background, linear-gradient(155deg, #2785b1, #125475 65%, #103d5d)) !important;
+  border: 1px solid var(--setpiece-answer-edge, #80cce5) !important;
+  border-radius: var(--fantasy-radius-control) !important;
+  box-shadow: var(--fantasy-control-shadow) !important;
+  color: var(--setpiece-answer-ink, var(--fantasy-white)) !important;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  text-shadow: none !important;
+}
+#root .app-viewport.sat-theme-bluegold .ui-button-primary:not(:disabled) {
+  background: linear-gradient(var(--fantasy-gold-light), var(--fantasy-gold)) !important;
+  border: 1px solid #ffe7a8 !important;
+  box-shadow: inset 0 1px #fff9db, 0 3px #8a5a24 !important;
+  color: var(--fantasy-ink) !important;
+}
+#root .app-viewport.sat-theme-bluegold.screen-gameplay .game-shell-host :is(.ui-button-primary, .ui-button-secondary) { min-height: var(--fantasy-touch); font-size: 16px !important; letter-spacing: .01em; padding-block: 7px; }
+#root .screen-gameplay :is(button, textarea, input):focus-visible { outline: 3px solid var(--fantasy-focus); outline-offset: 3px; }
+#root .screen-gameplay :is(.variety-objective > span, .variety-relics) { background: var(--fantasy-plum); border-color: var(--fantasy-edge); color: var(--fantasy-gold-light); }
+#root .screen-gameplay .mission-memory-card:not(.sats-answer-btn--selected):not(.sats-answer-btn--correct):not(.sats-answer-btn--incorrect) { background: var(--lexcoria-play-surface); border-color: var(--lexcoria-play-edge); }
+#root .screen-gameplay .revision-paper-options { background: transparent; border-radius: 0; }
+
+@media (orientation: landscape) {
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-shell-host[data-experience] { --lexcoria-scene-art: var(--lexcoria-scene-landscape, var(--lexcoria-scene-background)); }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #root .app-viewport.sat-theme-bluegold.screen-gameplay .game-question-card { padding: 8px 10px !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #root .screen-gameplay .game-screen-layout { animation: fantasy-scene-enter var(--fantasy-motion-enter) var(--fantasy-ease); }
+  @keyframes fantasy-scene-enter { from { opacity: 0; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root .screen-gameplay *, #root .screen-gameplay *::before, #root .screen-gameplay *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
+}
