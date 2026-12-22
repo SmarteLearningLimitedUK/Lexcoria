@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import { readIOSReleaseEnv, validateIOSReleaseConfig } from './ios-release-config.mjs';
 import { minimumIOSVersion } from './verify-ios-sdk.mjs';
 
@@ -15,6 +15,8 @@ assert.equal(config.server?.appStartPath, undefined, 'Launch must resolve the bu
 assert.equal(config.server?.cleartext, undefined);
 assert.equal(config.server?.allowNavigation, undefined);
 await stat('native/ios/App/App/public/index.html');
+const publicRoot = await readdir('native/ios/App/App/public');
+assert.ok(!publicRoot.includes('reference-assets'), 'Design references are not part of the iOS package');
 
 const project = await read('native/ios/App/App.xcodeproj/project.pbxproj');
 assert.ok(project.includes('PRODUCT_BUNDLE_IDENTIFIER = com.smartelearning.lexcoria;'));
